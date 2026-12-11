@@ -16,3 +16,8 @@ body{overflow:visible}
 #itk .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media(max-width:900px){#itk .wr{width:calc(100% - 32px)}}
 @media(prefers-reduced-motion:reduce){#itk *{animation:none!important;transition:none!important}}
+/* 시안 1(애플 스타일): 본문 밖에 붙는 견적함 버튼·서랍도 같은 모양으로 */
+body:has(.itk-1) #itk-fab{background:#0066cc;border:0;font-weight:400;box-shadow:none}
+body:has(.itk-1) #itk-drawer{color:#1d1d1f}
+body:has(.itk-1) #itk-drawer aside footer a{background:#0066cc;border-color:#0066cc;border-radius:999px;color:#fff}
+body:has(.itk-1) #itk-drawer aside footer button{border-color:#0066cc;color:#0066cc;border-radius:999px}

@@ -236,64 +236,98 @@
   }, true);
 })();
 </script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="shared/base.css">
 <style>
-#itk{--ink:#102038;--paper:#fff;--mist:#eef3f9;--line:#d7e0ec;--blue:#1f55e0;--gray:#55657d}
-#itk{background:var(--mist);color:var(--ink);font-family:'IBM Plex Sans KR','Pretendard Variable',sans-serif}
-#itk .ask{padding:56px 0 40px;display:grid;grid-template-columns:5fr 7fr;gap:40px;align-items:start}
-#itk .ask h1{font-size:clamp(30px,3.6vw,48px);line-height:1.25;letter-spacing:-.025em}
-#itk .ask .lead{margin-top:14px;color:var(--gray);font-size:17px;line-height:1.7}
-#itk .jobs{margin-top:28px;display:grid;gap:8px}
-#itk .jobs button{display:flex;justify-content:space-between;gap:12px;align-items:center;width:100%;text-align:left;padding:16px 18px;background:var(--paper);border:1px solid var(--line);border-radius:10px;font-weight:700;font-size:17px}
-#itk .jobs button small{font-weight:400;font-size:13px;color:var(--gray);text-align:right}
-#itk .jobs button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
-#itk .jobs button[aria-pressed=true] small{color:#dbe5ff}
-#itk .rx{background:var(--paper);border-radius:18px;border:1px solid var(--line);overflow:hidden}
-#itk .rx .why{padding:22px 28px;background:var(--ink);color:#fff;line-height:1.7}
-#itk .rx .why strong{display:block;font-size:20px;margin-bottom:4px}
-#itk .rx .main{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:28px}
-#itk .rx .main img{width:100%;aspect-ratio:1;object-fit:contain}
-#itk .rx h2{font-size:21px;line-height:1.45}
-#itk .rx dl{margin:18px 0}
-#itk .rx dl div{padding:9px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.5}
-#itk .go{display:inline-block;padding:12px 20px;border-radius:8px;border:1px solid var(--blue);background:var(--blue);color:#fff;font-weight:700}
-#itk .go.line{background:#fff;color:var(--blue)}
-#itk .go[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
-#itk .alts{border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr)}
-#itk .alts article{padding:18px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
-#itk .alts article:first-child{border-left:0}
-#itk .alts img{height:96px;object-fit:contain}
-#itk .alts h3{font-size:14px;line-height:1.5;font-weight:500;flex:1}
-#itk .alts button{padding:8px;border-radius:6px;font-size:13px}
-#itk .flow{background:var(--paper);padding:64px 0}
-#itk .flow h2,#itk .sec h2{font-size:28px;letter-spacing:-.02em}
-#itk .flow ol{margin-top:28px;display:grid;grid-template-columns:repeat(4,1fr);counter-reset:s}
-#itk .flow li{counter-increment:s;border-top:3px solid var(--blue);padding:18px 20px 0 0;line-height:1.7;color:var(--gray)}
-#itk .flow li strong{display:block;color:var(--ink);font-size:18px}
-#itk .flow li strong::before{content:counter(s) ". "}
-#itk .sec{padding:64px 0}
-#itk .cases{margin-top:24px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-#itk .cases a{background:var(--paper);border-radius:12px;overflow:hidden;border:1px solid var(--line)}
-#itk .cases img{width:100%;aspect-ratio:4/3;object-fit:cover}
-#itk .cases p{padding:14px 16px;font-size:14px;line-height:1.55}
-#itk .cust{margin-top:24px;display:grid;grid-template-columns:repeat(8,1fr);gap:10px}
-#itk .cust li{background:var(--paper);border-radius:8px;padding:14px;display:grid;place-items:center;height:62px}
-#itk .cust img{max-height:34px;object-fit:contain}
-@media(max-width:1000px){#itk .ask{grid-template-columns:1fr;padding-top:32px}
-#itk .cases{grid-template-columns:1fr 1fr}
-#itk .cust{grid-template-columns:repeat(4,1fr)}
-#itk .flow ol{grid-template-columns:1fr 1fr;row-gap:24px}
+#itk{--ink:#1d1d1f;--sub:#6e6e73;--parch:#f5f5f7;--line:#e0e0e0;--blue:#0066cc;--ring:#0071e3;--sky:#2997ff;--tile:#272729;--tile2:#333336}
+#itk{background:#fff;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,'Pretendard Variable',Pretendard,system-ui,sans-serif;font-size:17px;line-height:1.47;letter-spacing:-.022em}
+#itk h1,#itk h2,#itk h3,#itk strong{font-weight:600}
+#itk :focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+#itk button{border:0;background:none;padding:0}
+#itk .pill{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 22px;border-radius:999px;border:1px solid var(--blue);background:var(--blue);color:#fff;font-size:17px;line-height:1.2;white-space:nowrap;transition:transform .15s}
+#itk a.pill{color:#fff}
+#itk .pill.line{background:transparent;color:var(--blue)}
+#itk a.pill.line{color:var(--blue)}
+#itk .pill:active,#itk .chev:active,#itk .arrow:active,#itk .tabs button:active{transform:scale(.95)}
+#itk .pill[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+#itk .more{color:var(--blue);white-space:nowrap}
+#itk a.more{color:var(--blue)}
+#itk .more::after{content:" ›"}
+#itk .more:hover{text-decoration:underline}
+#itk .hero{background:#000;color:#fff;text-align:center;padding:156px 0 40px}
+#itk .hero h1{font-size:clamp(34px,4.6vw,56px);line-height:1.12;letter-spacing:-.03em}
+#itk .hero p{margin-top:16px;color:#ccc;font-size:clamp(17px,1.8vw,21px);line-height:1.5}
+#itk .tabs{display:inline-flex;gap:4px;max-width:100%;overflow-x:auto;margin-top:36px;padding:5px;border-radius:999px;background:var(--tile);scrollbar-width:none}
+#itk .tabs button{flex:none;min-height:44px;padding:8px 22px;border-radius:999px;color:#fff;font-size:15px;transition:background .25s,color .25s,transform .15s}
+#itk .tabs button:hover{background:var(--tile2)}
+#itk .tabs button[aria-pressed=true]{background:#fff;color:var(--ink);font-weight:600}
+#itk .hint{margin-top:14px;color:#86868b;font-size:14px;min-height:21px}
+#itk .local{position:sticky;top:0;z-index:50;background:rgba(245,245,247,.8);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(0,0,0,.08)}
+#itk .local .wr{display:flex;align-items:center;gap:24px;height:52px}
+#itk .local strong{font-size:21px;margin-right:auto;white-space:nowrap}
+#itk .local a,#itk .local button{font-size:13px;color:var(--ink);white-space:nowrap}
+#itk .local a:hover{color:var(--blue)}
+#itk .local .pill{min-height:30px;padding:5px 14px;font-size:13px;color:#fff}
+#itk .anchor{scroll-margin-top:52px}
+#itk .tile{padding:80px 0;text-align:center}
+#itk .parch{background:var(--parch)}
+#itk .dark{background:var(--tile);color:#fff}
+#itk .tile h2{font-size:clamp(28px,3.4vw,40px);line-height:1.15;letter-spacing:-.028em}
+#itk .lead{margin-top:12px;font-size:clamp(17px,1.9vw,21px);color:var(--sub);line-height:1.5}
+#itk .dark .lead{color:#ccc}
+#itk .pick{transition:opacity .45s ease,transform .45s ease}
+#itk .pick.swap{opacity:0;transform:translateY(14px);transition:none}
+#itk .pick .shot{width:min(460px,100%);aspect-ratio:1;object-fit:contain;margin:32px auto 0;border-radius:18px}
+#itk .pick h3{max-width:720px;margin:24px auto 0;font-size:24px;line-height:1.35}
+#itk .price{margin-top:8px;font-size:17px;color:var(--ink)}
+#itk .acts{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:22px}
+#itk .specs{display:flex;flex-wrap:wrap;justify-content:center;margin-top:56px;border-top:1px solid #d2d2d7;padding-top:32px;row-gap:28px}
+#itk .specs div{flex:1 1 180px;max-width:260px;padding:0 16px}
+#itk .specs dt{font-size:12px;color:var(--sub)}
+#itk .specs dd{margin:6px 0 0;font-size:15px;font-weight:600;line-height:1.45}
+#itk .lineup{margin-top:48px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+#itk .card{display:flex;flex-direction:column;align-items:center;border:1px solid var(--line);border-radius:18px;padding:24px;background:#fff}
+#itk .card img{width:100%;height:200px;object-fit:contain;border-radius:8px;mix-blend-mode:multiply}
+#itk .card h3{flex:1;margin-top:20px;font-size:17px;line-height:1.4}
+#itk .card .price{font-size:15px}
+#itk .card .acts{margin-top:16px;align-items:center;gap:16px}
+#itk .card .pill{min-height:36px;padding:7px 16px;font-size:14px}
+#itk .card .more{font-size:14px}
+#itk .steps{margin-top:48px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;text-align:left}
+#itk .steps li{background:var(--tile2);border-radius:18px;padding:28px 24px 32px}
+#itk .steps b{display:block;color:var(--sky);font-size:40px;font-weight:600;line-height:1}
+#itk .steps strong{display:block;margin:40px 0 8px;font-size:21px}
+#itk .steps p{color:#ccc;font-size:15px;line-height:1.55}
+#itk .rail{margin-top:48px;display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;text-align:left;padding:0 max(24px,calc((100% - 1200px) / 2)) 4px;scroll-padding:0 max(24px,calc((100% - 1200px) / 2))}
+#itk .rail::-webkit-scrollbar{display:none}
+#itk .rail a{flex:0 0 min(376px,82vw);scroll-snap-align:start;background:#fff;border-radius:18px;overflow:hidden;transition:transform .3s ease}
+#itk .rail a:hover{transform:scale(1.015)}
+#itk .rail img{width:100%;aspect-ratio:4/3;object-fit:cover}
+#itk .rail div{padding:20px 24px 28px}
+#itk .rail small{display:block;font-size:12px;color:var(--sub)}
+#itk .rail p{margin-top:6px;font-weight:600;line-height:1.45}
+#itk .arrows{display:flex;justify-content:flex-end;gap:12px;margin-top:24px}
+#itk .arrow{width:44px;height:44px;border-radius:50%;background:rgba(210,210,215,.64);color:var(--ink);font-size:22px;line-height:1;transition:opacity .2s,transform .15s}
+#itk .arrow:disabled{opacity:.36;cursor:default}
+#itk .cust{margin-top:48px;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));row-gap:36px;column-gap:24px}
+#itk .cust li{display:grid;place-items:center;height:48px}
+#itk .cust img{max-height:34px;object-fit:contain;filter:grayscale(1);opacity:.7}
+#itk .end .acts{align-items:center;gap:24px;margin-top:28px}
+#itk .end a.more{color:var(--sky)}
+#itk .rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+#itk .rv.in{opacity:1;transform:none}
+@media(max-width:1000px){#itk .hero{padding:64px 0 32px}
+#itk .steps{grid-template-columns:1fr 1fr}
+#itk .cust{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
-@media(max-width:620px){#itk .rx .main{grid-template-columns:1fr;padding:20px}
-#itk .alts{grid-template-columns:1fr}
-#itk .alts article{border-left:0;border-top:1px solid var(--line)}
-}
-#itk .ask{background:var(--ink);color:#fff;box-shadow:0 0 0 100vmax var(--ink);clip-path:inset(0 -100vmax);padding-top:165px;padding-bottom:56px}
-#itk .ask .lead{color:#c3cfe4}
-#itk .jobs button,#itk .rx{color:var(--ink)}
-#itk .jobs button[aria-pressed=true]{color:#fff}
-@media(max-width:1000px){#itk .ask{padding-top:40px}
+@media(max-width:734px){#itk .tile{padding:48px 0}
+#itk .local .jump{display:none}
+#itk .local .wr{gap:14px}
+#itk .local strong{font-size:17px}
+#itk .lineup,#itk .steps{grid-template-columns:minmax(0,1fr)}
+#itk .steps strong{margin-top:24px}
+#itk .rail{padding:0 16px 4px;scroll-padding:0 16px}
+#itk .hero .br{display:block}
 }
 </style>
 </head>
@@ -1748,34 +1782,77 @@ document.addEventListener("DOMContentLoaded", function() {
 <link type="text/css" rel="stylesheet" href="assets/www.itket.com/data/skin/front/designbook_air_RES/_dbook/css/main.css" />
 <div id="itk" class="itk-1">
 <main>
-  <section class="wr ask">
-    <div>
-      <h1>어떤 일에<br>쓸 장비인가요?</h1>
-      <p class="lead">하는 일을 고르면 맞는 장비를 먼저 보여 드립니다. 정확한 사양은 견적요청을 남기면 평일 2시간 안에 회신합니다.</p>
-      <div class="jobs" id="jobs"></div>
+  <section class="hero">
+    <div class="wr">
+      <h1>어떤 일에 <span class="br">쓸 장비인가요?</span></h1>
+      <p>하는 일을 고르면 맞는 장비를 먼저 보여 드립니다.</p>
+      <div class="tabs" id="jobs" role="group" aria-label="하는 일"></div>
+      <div class="hint" id="hint"></div>
     </div>
-    <div class="rx" id="rx" aria-live="polite"></div>
   </section>
 
-  <section class="flow">
+  <nav class="local" aria-label="구성 상담실">
     <div class="wr">
-      <h2>견적부터 유지보수까지 한 곳에서</h2>
-      <ol>
-        <li><strong>견적요청</strong>용도와 수량만 적어 주셔도 됩니다.</li>
-        <li><strong>구성 상담</strong>HP 공식 파트너가 사양을 맞춰 제안합니다.</li>
-        <li><strong>납품·설치</strong>서버실과 업무 환경에 맞춰 설치합니다.</li>
-        <li><strong>유지보수</strong>200곳이 넘는 고객사의 IT 유지보수를 맡고 있습니다.</li>
+      <strong>구성 상담실</strong>
+      <a class="jump" href="#itk-pick">추천 장비</a>
+      <a class="jump" href="#itk-flow">진행 절차</a>
+      <a class="jump" href="#itk-cases">구축 현장</a>
+      <button type="button" data-open-basket>견적함 <span data-count>0</span></button>
+      <a class="pill" data-estimate href="#">견적요청</a>
+    </div>
+  </nav>
+
+  <section class="tile parch anchor" id="itk-pick">
+    <div class="wr pick" id="rx" aria-live="polite"></div>
+  </section>
+
+  <section class="tile">
+    <div class="wr rv">
+      <h2>함께 비교해 보세요.</h2>
+      <div class="lineup" id="alts"></div>
+    </div>
+  </section>
+
+  <section class="tile dark anchor" id="itk-flow">
+    <div class="wr rv">
+      <h2>견적부터 유지보수까지. 한 곳에서.</h2>
+      <p class="lead">정확한 사양은 견적요청을 남기면 평일 2시간 안에 회신합니다.</p>
+      <ol class="steps">
+        <li><b>1</b><strong>견적요청</strong><p>용도와 수량만 적어 주셔도 됩니다.</p></li>
+        <li><b>2</b><strong>구성 상담</strong><p>HP 공식 파트너가 사양을 맞춰 제안합니다.</p></li>
+        <li><b>3</b><strong>납품·설치</strong><p>서버실과 업무 환경에 맞춰 설치합니다.</p></li>
+        <li><b>4</b><strong>유지보수</strong><p>200곳이 넘는 고객사의 IT 유지보수를 맡고 있습니다.</p></li>
       </ol>
     </div>
   </section>
 
-  <section class="wr sec">
-    <h2>최근에 구축한 현장</h2>
-    <div class="cases" id="cases"></div>
+  <section class="tile parch anchor" id="itk-cases">
+    <div class="rv">
+      <div class="wr"><h2>최근에 구축한 현장.</h2></div>
+      <div class="rail" id="cases"></div>
+      <div class="wr arrows">
+        <button type="button" class="arrow" data-dir="-1" aria-label="이전 현장">‹</button>
+        <button type="button" class="arrow" data-dir="1" aria-label="다음 현장">›</button>
+      </div>
+    </div>
   </section>
-  <section class="wr sec" style="padding-top:0">
-    <h2>750곳이 넘는 고객사와 함께했습니다</h2>
-    <ul class="cust" id="logos"></ul>
+
+  <section class="tile">
+    <div class="wr rv">
+      <h2>750곳이 넘는 고객사와 함께했습니다.</h2>
+      <ul class="cust" id="logos"></ul>
+    </div>
+  </section>
+
+  <section class="tile dark end">
+    <div class="wr rv">
+      <h2>필요한 장비, 말씀만 해 주세요.</h2>
+      <p class="lead">용도와 수량만으로 상담을 시작할 수 있습니다.</p>
+      <div class="acts">
+        <a class="pill" data-estimate href="#">견적요청 하기</a>
+        <a class="more" href="#itk-pick">추천 장비 다시 보기</a>
+      </div>
+    </div>
   </section>
 </main>
 </div>
@@ -1784,32 +1861,87 @@ document.addEventListener("DOMContentLoaded", function() {
 <script>document.addEventListener('DOMContentLoaded', function () {
 (function(){
   var esc = ITKShop.esc, P = ITK.products;
+  var $ = function(id){return document.getElementById(id);};
   var JOBS = [
-    {key:'ai', name:'AI 개발·학습', hint:'모델 학습, 추론', group:'gpu', title:'GPU 메모리와 전력부터 정합니다', why:'책상 위에서 시작하면 AI Station, 여러 명이 함께 쓰면 GPU 서버가 맞습니다.'},
-    {key:'cad', name:'설계·해석·영상', hint:'CAD, CAE, 렌더링', group:'ws', title:'프로그램에 맞는 그래픽 카드를 고릅니다', why:'인증 그래픽 카드와 ECC 메모리를 갖춘 HP Z 워크스테이션을 권합니다.'},
-    {key:'srv', name:'사내 업무 서버', hint:'파일, ERP, 백업', group:'server', title:'사용자 수와 저장 용량이 기준입니다', why:'작은 사무실은 MicroServer, 늘어날 계획이 있으면 랙형 서버가 맞습니다.'},
-    {key:'go', name:'이동하며 하는 작업', hint:'현장, 발표, 출장', group:'mws', title:'성능과 무게 사이를 정합니다', why:'워크스테이션급 성능이 필요하면 ZBook 계열을 권합니다.'},
-    {key:'office', name:'사무용 PC 교체', hint:'문서, 회의, 전사 도입', group:'pc', title:'수량과 보증 기간을 함께 봅니다', why:'여러 대를 한 번에 바꾸면 사양을 통일해야 관리가 쉽습니다.'}
+    {key:'ai', name:'AI 개발·학습', hint:'모델 학습, 추론', group:'gpu', title:'GPU 메모리와 전력부터 정합니다.', why:'책상 위에서 시작하면 AI Station, 여러 명이 함께 쓰면 GPU 서버가 맞습니다.'},
+    {key:'cad', name:'설계·해석·영상', hint:'CAD, CAE, 렌더링', group:'ws', title:'프로그램에 맞는 그래픽 카드를 고릅니다.', why:'인증 그래픽 카드와 ECC 메모리를 갖춘 HP Z 워크스테이션을 권합니다.'},
+    {key:'srv', name:'사내 업무 서버', hint:'파일, ERP, 백업', group:'server', title:'사용자 수와 저장 용량이 기준입니다.', why:'작은 사무실은 MicroServer, 늘어날 계획이 있으면 랙형 서버가 맞습니다.'},
+    {key:'go', name:'이동하며 하는 작업', hint:'현장, 발표, 출장', group:'mws', title:'성능과 무게 사이를 정합니다.', why:'워크스테이션급 성능이 필요하면 ZBook 계열을 권합니다.'},
+    {key:'office', name:'사무용 PC 교체', hint:'문서, 회의, 전사 도입', group:'pc', title:'수량과 보증 기간을 함께 봅니다.', why:'여러 대를 한 번에 바꾸면 사양을 통일해야 관리가 쉽습니다.'}
   ];
-  var jobsEl = document.getElementById('jobs'), rx = document.getElementById('rx');
-  jobsEl.innerHTML = JOBS.map(function(j){return '<button type="button" data-job="'+j.key+'" aria-pressed="false">'+j.name+'<small>'+j.hint+'</small></button>';}).join('');
+  var jobsEl = $('jobs'), rx = $('rx');
+  jobsEl.innerHTML = JOBS.map(function(j){return '<button type="button" data-job="'+j.key+'" aria-pressed="false">'+j.name+'</button>';}).join('');
+
+  function spec(s){
+    var i = s.indexOf(' : ');
+    return i < 0 ? '<div><dd>'+esc(s)+'</dd></div>' : '<div><dt>'+esc(s.slice(0,i).replace(/\s/g,''))+'</dt><dd>'+esc(s.slice(i+3))+'</dd></div>';
+  }
   function show(key){
     var j = JOBS.filter(function(x){return x.key===key;})[0];
     var items = P.filter(function(p){return p.group===j.group;});
     var first = items[j.key==='ai'?2:0] || items[0];
     var rest = items.filter(function(p){return p!==first;}).slice(0,3);
     jobsEl.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed', b.dataset.job===key);});
-    rx.innerHTML = '<div class="why"><strong>'+j.title+'</strong>'+j.why+'</div>'+
-      '<div class="main"><img src="'+first.img+'" alt="'+esc(first.name)+'"><div><h2>'+esc(first.name)+'</h2>'+
-      '<dl>'+first.spec.map(function(s){return '<div>'+esc(s)+'</div>';}).join('')+'</dl>'+
-      '<button type="button" class="go" data-add="'+first.no+'"></button> <a class="go line" href="'+first.url+'">상세 사양</a></div></div>'+
-      '<div class="alts">'+rest.map(function(p){return '<article><a href="'+p.url+'"><img src="'+p.img+'" alt=""></a><h3><a href="'+p.url+'">'+esc(p.name)+'</a></h3><button type="button" class="go line" data-add="'+p.no+'"></button></article>';}).join('')+'</div>';
+    $('hint').textContent = j.hint;
+    rx.classList.add('swap');
+    rx.innerHTML = '<h2>'+j.title+'</h2><p class="lead">'+j.why+'</p>'+
+      '<img class="shot" src="'+first.img+'" alt="'+esc(first.name)+'">'+
+      '<h3>'+esc(first.name)+'</h3><p class="price">'+esc(first.price)+'</p>'+
+      '<div class="acts"><button type="button" class="pill" data-add="'+first.no+'"></button><a class="pill line" href="'+first.url+'">상세 사양</a></div>'+
+      '<dl class="specs">'+first.spec.map(spec).join('')+'</dl>';
+    void rx.offsetWidth;
+    rx.classList.remove('swap');
+    $('alts').innerHTML = rest.map(function(p){return '<article class="card"><a href="'+p.url+'"><img src="'+p.img+'" alt=""></a><h3><a href="'+p.url+'">'+esc(p.name)+'</a></h3><p class="price">'+esc(p.price)+'</p><div class="acts"><button type="button" class="pill line" data-add="'+p.no+'"></button><a class="more" href="'+p.url+'">자세히</a></div></article>';}).join('');
     ITKShop.paint();
   }
   jobsEl.addEventListener('click', function(e){var b=e.target.closest('button'); if(b) show(b.dataset.job);});
   show('ai');
-  document.getElementById('cases').innerHTML = ITK.cases.slice(0,4).map(function(c){return '<a href="'+c.url+'"><img src="'+c.img+'" alt="" loading="lazy"><p>'+esc(c.title)+'</p></a>';}).join('');
-  document.getElementById('logos').innerHTML = ITK.logos.filter(function(s){return /kaist|SK_Hynix|Kepco|kia|hyundai|LIGNex|tesla|Coupang|seouluni|koreauni|asan|nts_|Gmarket|hdo_|daewoo|furiosa/i.test(s);}).slice(0,16).map(function(s){return '<li><img src="'+s+'" alt="" loading="lazy"></li>';}).join('');
+
+  document.querySelectorAll('#itk [data-estimate]').forEach(function(a){a.href = ITKShop.LIVE+'/dbk/dbk_estimate_list.php?page=1&ptype=e';});
+  document.querySelectorAll('#itk a[href^="#itk-"]').forEach(function(a){
+    a.addEventListener('click', function(e){e.preventDefault(); $(a.getAttribute('href').slice(1)).scrollIntoView({behavior:'smooth'});});
+  });
+
+  var rail = $('cases');
+  rail.innerHTML = ITK.cases.slice(0,8).map(function(c){
+    var m = c.title.match(/^\[([^\]]+)\]\s*(.*)$/) || [null,'구축사례',c.title];
+    return '<a href="'+c.url+'"><img src="'+c.img+'" alt="" loading="lazy"><div><small>'+esc(m[1])+'</small><p>'+esc(m[2])+'</p></div></a>';
+  }).join('');
+  var arrows = document.querySelectorAll('#itk .arrow');
+  function ends(){
+    arrows[0].disabled = rail.scrollLeft < 8;
+    arrows[1].disabled = rail.scrollLeft > rail.scrollWidth - rail.clientWidth - 8;
+  }
+  arrows.forEach(function(b){b.addEventListener('click', function(){
+    rail.scrollBy({left: b.dataset.dir * (rail.firstElementChild.offsetWidth + 20)});
+  });});
+  rail.addEventListener('scroll', ends, {passive:true});
+  window.addEventListener('resize', ends);
+  ends();
+
+  // 위로 스크롤하면 운영 헤더가 다시 내려오므로, 서브 메뉴를 그 아래에 붙인다
+  var local = document.querySelector('#itk .local'), head = document.querySelector('.header-wrap'), until = 0;
+  function follow(){
+    var on = head && getComputedStyle(head).position === 'fixed';
+    local.style.top = (on ? Math.max(0, head.getBoundingClientRect().bottom) : 0) + 'px';
+    if (Date.now() < until) requestAnimationFrame(follow); else until = 0;
+  }
+  window.addEventListener('scroll', function(){
+    var idle = !until;
+    until = Date.now() + 600;
+    if (idle) follow();
+  }, {passive:true});
+
+  $('logos').innerHTML = ITK.logos.filter(function(s){return /kaist|SK_Hynix|Kepco|kia|hyundai|LIGNex|tesla|Coupang|seouluni|koreauni|asan|nts_|Gmarket|hdo_|daewoo|furiosa/i.test(s);}).slice(0,16).map(function(s){return '<li><img src="'+s+'" alt="" loading="lazy"></li>';}).join('');
+
+  if (window.IntersectionObserver && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
+    var io = new IntersectionObserver(function(list){
+      list.forEach(function(x){ if(x.isIntersecting){ x.target.classList.add('in'); io.unobserve(x.target); } });
+    }, {rootMargin:'0px 0px -10% 0px'});
+    document.querySelectorAll('#itk .rv').forEach(function(el){io.observe(el);});
+  } else {
+    document.querySelectorAll('#itk .rv').forEach(function(el){el.classList.add('in');});
+  }
 })();
 });</script>
 <!-- 플로팅 -->

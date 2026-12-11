@@ -1,123 +1,248 @@
-<!-- 시안 2 서버 랙 : 메인 본문만. 헤더·푸터는 original.html 것을 쓴다. 고친 뒤 node _tools/make-drafts.js -->
-<title>아이티켓 시안 2 · 서버 랙</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;600;800&family=Barlow+Condensed:wght@500;700&display=swap">
+<!-- 시안 2 종합몰형(컴퓨존 메인 구성 참고) : 메인 본문만. 헤더·푸터는 original.html 것을 쓴다. 고친 뒤 node _tools/make-drafts.js -->
+<title>아이티켓 시안 2 · 종합몰</title>
 <style>
-:root{--steel:#2b343d;--steel2:#364250;--alu:#d3d9df;--text:#eef2f5;--mute:#a9b6c3;--led:#4be08f;--amber:#ffb42e}
-body{background:var(--steel);color:var(--text);font-family:'Gothic A1','Pretendard Variable',sans-serif}
-.top{background:#222a32;border-bottom:4px solid var(--alu)}
-.num{font-family:'Barlow Condensed',sans-serif;font-weight:700}
-.stage{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:32px;padding-top:40px;align-items:start}
-.hero h1{font-size:clamp(32px,4.6vw,60px);line-height:1.18;letter-spacing:-.035em;font-weight:800}
-.hero p{margin-top:16px;color:var(--mute);font-size:17px;line-height:1.8;max-width:56ch}
-.kinds{margin:32px 0 14px;display:flex;gap:6px;flex-wrap:wrap}
-.kinds button{border:1px solid #56667a;background:transparent;padding:9px 16px;border-radius:4px;font-weight:600;font-size:14px}
-.kinds button[aria-pressed=true]{background:var(--alu);border-color:var(--alu);color:#17202a}
-/* 장비 한 대 = 랙 유닛 한 줄 */
-.unit{position:relative;display:grid;grid-template-columns:22px 130px minmax(0,1fr) auto;gap:18px;align-items:center;background:linear-gradient(#45525f,#38434f);border:1px solid #1b2229;border-top-color:#6b7b8b;border-radius:3px;margin-bottom:6px;padding:12px 18px 12px 0;transition:transform .18s}
-.unit:hover,.unit:focus-within{transform:translateX(10px)}
-.unit .ear{align-self:stretch;margin:-12px 0;background:var(--alu);position:relative}
-.unit .ear::before,.unit .ear::after{content:"";position:absolute;left:6px;width:10px;height:10px;border-radius:50%;background:#5d6a77}
-.unit .ear::before{top:10px}.unit .ear::after{bottom:10px}
-.unit .pic{background:#fff;border-radius:3px;height:92px;display:grid;place-items:center;padding:6px}
-.unit .pic img{max-height:80px;object-fit:contain}
-.unit h3{font-size:16px;line-height:1.5}
-.unit .spec{margin-top:6px;color:var(--mute);font-size:13px;line-height:1.6}
-.unit button{white-space:nowrap;background:transparent;border:1px solid var(--led);color:var(--led);padding:10px 16px;border-radius:4px;font-weight:600;font-size:14px}
-.unit button[aria-pressed=true]{background:var(--led);color:#0e2b1b}
-/* 견적함 = 비어 있는 랙 */
-.rack{position:sticky;top:20px;background:#1d242b;border:8px solid var(--alu);border-radius:8px;padding:16px}
-.rack h2{font-size:17px;display:flex;justify-content:space-between;align-items:baseline}
-.rack h2 span{font-size:30px;color:var(--led)}
-.slots{margin:14px 0;display:grid;gap:3px}
-.slots li{display:grid;grid-template-columns:30px 1fr;align-items:center;gap:8px;height:34px;border:1px dashed #44515e;border-radius:2px;font-size:12px;color:#728294;padding:0 8px;overflow:hidden;white-space:nowrap}
-.slots li b{font-size:15px}
-.slots li.full{border:1px solid #6b7b8b;background:var(--steel2);color:var(--text)}
-.slots li.full::after{content:""}
-.slots li.full b{color:var(--led)}
-.slots li span{overflow:hidden;text-overflow:ellipsis}
-.rack > button,.rack > a{display:block;width:100%;text-align:center;padding:13px;border-radius:4px;font-weight:800;border:0}
-.rack > button{background:var(--amber);color:#2a1c00}
-.rack > a{margin-top:8px;border:1px solid #56667a}
-.band{margin-top:72px;background:var(--alu);color:#18212b;padding:56px 0}
-.band h2{font-size:28px;letter-spacing:-.02em;margin-bottom:22px}
-.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
-.facts strong{display:block;font-size:68px;line-height:1}
-.log{border-top:2px solid #18212b}
-.log a{display:grid;grid-template-columns:110px 110px 1fr;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid #98a5b2;font-weight:600}
-.log a:hover{background:#c4ccd4}
-.log img{width:110px;height:70px;object-fit:cover;border-radius:3px}
-.log time{font-size:20px}
-.partners{display:flex;flex-wrap:wrap;gap:10px;padding:40px 0}
-.partners li{background:#222a32;border:1px solid #56667a;border-radius:3px;padding:12px 22px;display:grid;place-items:center}
-.partners img{height:22px;object-fit:contain}
-footer{padding:32px 0 60px;color:var(--mute);font-size:14px;line-height:1.9;border-top:1px solid #4a5766}
-@media(max-width:1040px){.stage{grid-template-columns:1fr}.rack{position:static}.facts{grid-template-columns:1fr 1fr}}
-@media(max-width:640px){.unit{grid-template-columns:14px 80px minmax(0,1fr);gap:12px;padding-right:12px}.unit .pic{height:70px}.unit .pic img{max-height:60px}.unit button{grid-column:2/-1}.unit .ear::before,.unit .ear::after{left:3px;width:8px;height:8px}.log a{grid-template-columns:80px 1fr}.log time{display:none}.log img{width:80px;height:56px}}
-.stage{padding-top:165px}
-.rack{top:100px}
-@media(max-width:1000px){.stage{padding-top:32px}}
+:root{--ink:#17191d;--mute:#6d737d;--line:#e3e6eb;--soft:#f6f7f9;--blue:#0a6cd6}
+body{background:#fff;color:var(--ink);font-family:'Pretendard Variable',Pretendard,system-ui,sans-serif;letter-spacing:-.01em}
+/* 흰 글자 헤더가 읽히도록 첫 화면만 어두운 바탕 */
+.hero{background:#10182a;padding:128px 0 0}
+.rail{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 max(16px,calc((100% - 1280px) / 2))}
+.rail::-webkit-scrollbar{display:none}
+.rail{scroll-padding-inline:max(16px,calc((100% - 1280px) / 2))}
+.rail a{flex:0 0 min(412px,82%);aspect-ratio:626/500;border-radius:18px;overflow:hidden;background:#fff;scroll-snap-align:start}
+.rail img{width:100%;height:100%;object-fit:cover}
+.ctl{display:flex;align-items:center;gap:16px;padding-top:18px;padding-bottom:18px;color:#fff;font-size:14px}
+.ctl .bar{flex:1;height:2px;background:#ffffff33}
+.ctl .bar i{display:block;height:100%;background:#fff;width:0;transition:width .3s}
+.ctl button{border:1px solid #ffffff55;background:transparent;border-radius:999px;min-width:36px;height:32px;padding:0 12px;color:#fff;font-size:13px}
+.quick{display:flex;justify-content:center;gap:26px;flex-wrap:wrap;padding-top:34px}
+.quick a{width:84px;display:grid;justify-items:center;gap:9px;font-size:13px;text-align:center}
+.quick span{width:60px;height:60px;border-radius:18px;background:var(--soft);display:grid;place-items:center;transition:transform .18s}
+.quick a:hover span{transform:translateY(-4px)}
+.quick svg{width:28px;height:28px;fill:none;stroke:var(--blue);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding-top:36px}
+.duo a{display:flex;justify-content:space-between;align-items:center;gap:12px;border-radius:16px;padding:22px 28px;color:#fff;min-height:150px;overflow:hidden}
+.duo strong{display:block;font-size:21px;line-height:1.45}
+.duo small{display:block;margin-top:10px;font-size:13px;opacity:.85}
+.duo img{width:140px;height:112px;object-fit:contain;background:#fff;border-radius:12px;padding:8px;flex:none}
+.sec{padding-top:76px}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:22px}
+.head h2{font-size:26px;letter-spacing:-.03em}
+.head a{font-size:14px;color:var(--mute);white-space:nowrap}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.only a{border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:14px}
+.only strong{font-size:17px;line-height:1.5}
+.only img{width:100%;aspect-ratio:1000/600;object-fit:cover;border-radius:8px;margin-top:auto}
+.tri a{transition:box-shadow .18s}
+.tri a:hover{box-shadow:0 10px 28px #1018281a}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.pills button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 18px;font-size:14px}
+.pills button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.goods{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 18px}
+.card{display:flex;flex-direction:column;gap:10px;min-width:0}
+.card .pic{background:#fff;border:1px solid var(--line);border-radius:12px;aspect-ratio:1;display:grid;place-items:center;padding:22px}
+.card .pic img{width:100%;height:100%;object-fit:contain;transition:transform .2s}
+.card:hover .pic img{transform:scale(1.05)}
+.card h3{font-size:14px;font-weight:500;line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:3.1em}
+.card .price{font-size:19px;font-weight:800}
+.card button{margin-top:auto;border:1px solid var(--line);background:#fff;border-radius:8px;padding:9px;font-size:13px;font-weight:600}
+.card button:hover{border-color:var(--ink)}
+.card button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.weekly{margin-top:76px;padding:48px 0 56px;background:linear-gradient(100deg,#d9dce2,#f4f5f7 45%,#dfe1e6)}
+.weekly .goods{grid-template-columns:repeat(6,1fr);gap:18px}
+.weekly .card .pic{border:0}
+.rank{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.rank ol li a{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;padding:11px 12px;border:1px solid transparent;border-radius:6px;font-size:14px}
+.rank ol li a:hover{border-color:var(--ink)}
+.rank ol span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.rank em{font-style:normal;font-size:12px;font-weight:700;color:var(--blue)}
+.cases li a{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;align-items:center;padding:9px 0}
+.cases img{width:104px;height:70px;object-fit:cover;border-radius:6px}
+.cases p{font-size:14px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cases time{font-size:12px;color:var(--mute)}
+.plan a{border:1px solid var(--line);border-radius:16px;overflow:hidden;display:block}
+.plan img{width:100%;aspect-ratio:1000/525;object-fit:cover}
+.plan div{padding:20px 22px 24px}
+.plan b{display:block;font-size:13px}
+.plan strong{display:block;font-size:17px;line-height:1.5;margin-top:6px}
+.check div{background:var(--soft);border-radius:16px;padding:34px 20px;text-align:center;font-size:14px;color:var(--mute);line-height:1.7}
+.check strong{display:block;font-size:40px;color:var(--ink);line-height:1.2}
+.check h3{font-size:17px;color:var(--ink);margin-top:14px}
+.cats{margin-top:76px;border-top:1px solid var(--line);padding-top:40px;padding-bottom:64px}
+.cats nav{display:flex;flex-wrap:wrap;gap:10px 24px;font-size:15px;color:#454b55}
+.cats nav a:hover{color:var(--blue)}
+.partners{display:flex;flex-wrap:wrap;gap:26px 40px;align-items:center;justify-content:center;margin-top:44px!important}
+.partners li{background:#2a3140;border-radius:8px;padding:10px 20px}
+.partners img{height:20px;object-fit:contain}
+@media(max-width:1040px){.goods{grid-template-columns:repeat(3,1fr)}.weekly .goods{grid-template-columns:repeat(3,1fr)}.rank{grid-template-columns:1fr}}
+@media(max-width:700px){.hero{padding-top:16px}.ctl{padding-right:76px;gap:10px}.rail{gap:12px}.duo,.tri{grid-template-columns:1fr}.goods,.weekly .goods{grid-template-columns:1fr 1fr;gap:24px 12px}.quick{gap:18px 4px}.quick a{width:76px}.head h2{font-size:21px}.sec{padding-top:52px}}
 </style>
 <main-body>
 <main>
-  <div class="wr stage">
-    <div>
-      <section class="hero">
-        <h1>필요한 장비를<br>랙에 꽂아 보세요</h1>
-        <p>HP·HPE·Dell·Lenovo 장비를 골라 담으면 오른쪽 랙이 채워집니다. 채운 구성 그대로 견적을 요청하세요. 설치와 유지보수까지 맡습니다.</p>
-      </section>
-      <div class="kinds" id="tabs"></div>
-      <div id="units"></div>
-    </div>
-    <aside class="rack" aria-label="내 구성">
-      <h2>내 구성 <span class="num"><span data-count>0</span> / 12</span></h2>
-      <ol class="slots" id="slots"></ol>
-      <button type="button" data-open-basket>구성 확인하고 견적 받기</button>
-      <a href="tel:02-785-1511">전화 상담 02-785-1511</a>
-    </aside>
-  </div>
-
-  <section class="band">
-    <div class="wr facts">
-      <div><strong class="num">26년</strong>2000년부터 IT 인프라 공급</div>
-      <div><strong class="num">750+</strong>곳의 고객사</div>
-      <div><strong class="num">200+</strong>곳의 IT 유지보수 계약</div>
-      <div><strong class="num">2시간</strong>평일 견적요청 회신</div>
-    </div>
-    <div class="wr" style="margin-top:56px">
-      <h2>구축 기록</h2>
-      <div class="log" id="log"></div>
+  <section class="hero" aria-label="주요 소식">
+    <div class="rail" id="rail"></div>
+    <div class="wr ctl">
+      <span class="bar"><i id="bar"></i></span>
+      <span id="count"></span>
+      <button type="button" id="prev" aria-label="이전 배너">‹</button>
+      <button type="button" id="next" aria-label="다음 배너">›</button>
+      <button type="button" id="play">정지</button>
     </div>
   </section>
-  <ul class="wr partners" id="partners"></ul>
+
+  <nav class="wr quick" id="quick" aria-label="바로가기"></nav>
+
+  <div class="wr duo">
+    <a href="https://www.itket.com/goods/goods_list.php?cateCd=018011" style="background:#3a82c4"><span><strong>HP AI Station<br>책상 위의 AI 에이전트</strong><small>HP Omnidesk Mini AI Agent 라인업</small></span><img src="assets/products/11297.jpg" alt=""></a>
+    <a href="https://www.itket.com/goods/goods_list.php?cateCd=029" style="background:#7d74d6"><span><strong>GPU 서버 구성<br>학습 규모에 맞춰 견적</strong><small>AI Station부터 Rack형 GPU 서버까지</small></span><img src="assets/products/10020.jpg" alt=""></a>
+  </div>
+
+  <section class="wr sec">
+    <div class="head"><h2>아이티켓이 함께하는 것</h2></div>
+    <div class="tri only" id="only"></div>
+  </section>
+
+  <section class="wr sec">
+    <div class="head"><h2 style="color:var(--blue)">베스트 추천 상품</h2><a id="more" href="#">더보기 ›</a></div>
+    <div class="pills" id="tabs"></div>
+    <div class="goods" id="goods"></div>
+  </section>
+
+  <section class="weekly">
+    <div class="wr">
+      <div class="head"><h2>이번 주 추천 장비</h2><a href="https://www.itket.com/dbk/dbk_estimate_list.php?page=1&ptype=e">견적요청 ›</a></div>
+      <div class="goods" id="weekly"></div>
+    </div>
+  </section>
+
+  <section class="wr sec rank">
+    <div>
+      <div class="head"><h2>지금 들어온 견적요청</h2><a href="https://www.itket.com/dbk/dbk_estimate_list.php?page=1&ptype=e">더보기 ›</a></div>
+      <ol id="quotes"></ol>
+    </div>
+    <div>
+      <div class="head"><h2>최근 구축사례</h2><a href="https://www.itket.com/board/list.php?bdId=Constructioncase">더보기 ›</a></div>
+      <ul class="cases" id="cases"></ul>
+    </div>
+  </section>
+
+  <section class="wr sec">
+    <div class="head"><h2>주목할 기획전</h2></div>
+    <div class="tri plan" id="plan"></div>
+  </section>
+
+  <section class="wr sec">
+    <div class="head"><h2>견적 전 확인하세요</h2></div>
+    <div class="tri check">
+      <div><strong>2시간</strong><h3>평일 견적 회신</h3>견적요청을 남기면 평일 기준 2시간 안에 답합니다.</div>
+      <div><strong>200+</strong><h3>IT 유지보수 계약</h3>납품에서 끝나지 않고 설치와 유지보수까지 맡습니다.</div>
+      <div><strong>750+</strong><h3>고객사</h3>2000년부터 IT 인프라를 공급해 왔습니다.</div>
+    </div>
+  </section>
+
+  <section class="wr cats">
+    <div class="head"><h2>카테고리 바로가기</h2></div>
+    <nav id="cats"></nav>
+    <ul class="partners" id="partners"></ul>
+  </section>
 </main>
 </main-body>
 <script>
 (function(){
-  var esc = ITKShop.esc, P = ITK.products;
-  var G = [['gpu','GPU 서버'],['server','서버'],['ws','워크스테이션'],['ai','AI Station'],['mws','모바일 워크스테이션'],['pc','데스크탑·노트북']];
-  var tabs = document.getElementById('tabs'), units = document.getElementById('units'), slots = document.getElementById('slots');
-  tabs.innerHTML = G.map(function(g){return '<button type="button" data-g="'+g[0]+'">'+g[1]+'</button>';}).join('');
+  var esc = ITKShop.esc, P = ITK.products, S = 'https://www.itket.com';
+  var B = 'assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/';
+  function $(id){return document.getElementById(id);}
+  function each(a,f){return a.map(f).join('');}
+
+  /* 대형 배너 슬라이드 */
+  var banners = [
+    ['99dfb7e899d162200e1d4abf15639c70_41814','/goods/goods_list.php?cateCd=018002013','HP ZGX Fury G1n AI Station'],
+    ['4f84f407dc6c7be2e54b760af55bda0e_22651','/goods/goods_list.php?cateCd=019014001001','HP ProBook 4 G2iS'],
+    ['e546c7af8b69a324cc9c2c7645ec00f7_84531','/board/view.php?period=current&bdId=event&sno=56','HPE와 Huawei 올플래시 패키지 이벤트'],
+    ['5dcdbba6f8b60c8f547d6bcd6aff558f_38649','/ws/zbook_promotion.php','HP ZBook 프로모션'],
+    ['11ed02b2de7943afdceee7071a1a69e5_39505','/hp/hp_mini_intro.php','HP Mini PC 단독파트너'],
+    ['efb704bff0f819bb74e1e948da1d46c7_19024','/goods/goods_view.php?goodsNo=11012','HP ZGX Nano G1n AI Station']
+  ];
+  var rail = $('rail');
+  rail.innerHTML = each(banners,function(b){return '<a href="'+S+b[1]+'"><img src="'+B+'slider_3685603657/'+b[0]+'.jpg" alt="'+b[2]+'"></a>';});
+  var i = 0, n = banners.length, playing = !matchMedia('(prefers-reduced-motion: reduce)').matches, hold = false;
+  function mark(){
+    $('count').textContent = (i+1)+' / '+n;
+    $('bar').style.width = (i+1)/n*100+'%';
+    $('play').textContent = playing?'정지':'재생';
+  }
+  function step(){return rail.children[1].offsetLeft - rail.children[0].offsetLeft;}
+  function go(k){
+    var last = Math.max(0, Math.ceil((rail.scrollWidth - rail.clientWidth) / step() - .05));
+    i = k > last ? 0 : k < 0 ? last : k;
+    rail.scrollTo({left:i*step(), behavior:'smooth'}); mark();
+  }
+  rail.addEventListener('scroll', function(){
+    var end = rail.scrollLeft >= rail.scrollWidth - rail.clientWidth - 2;
+    var k = Math.round(rail.scrollLeft/step());
+    if (!end) { i = k; mark(); }
+  }, {passive:true});
+  $('prev').onclick = function(){go(i-1);};
+  $('next').onclick = function(){go(i+1);};
+  $('play').onclick = function(){playing = !playing; mark();};
+  var hero = rail.parentNode;
+  hero.addEventListener('mouseenter', function(){hold = true;});
+  hero.addEventListener('mouseleave', function(){hold = false;});
+  hero.addEventListener('focusin', function(e){if (e.target.closest('.rail')) hold = true;});
+  hero.addEventListener('focusout', function(){hold = false;});
+  setInterval(function(){if (playing && !hold && !document.hidden) go(i+1);}, 4000);
+  mark();
+
+  /* 아이콘 바로가기 */
+  var quick = [
+    ['견적요청', S+'/dbk/dbk_estimate_list.php?page=1&ptype=e', 'M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h7'],
+    ['전화상담', 'tel:02-785-1511', 'M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z'],
+    ['구축사례', S+'/board/list.php?bdId=Constructioncase', 'M4 21V4h10v17M14 9h6v12M2 21h20M7 8h4M7 12h4M7 16h4'],
+    ['유지보수', S+'/maint/maint_intro.php', 'M14 7a4 4 0 0 0-5 5l-6 6 3 3 6-6a4 4 0 0 0 5-5l-3 3-3-3z'],
+    ['데모장비', S+'/demo/demo_intro.php', 'M3 5h18v11H3zM9 20h6M12 16v4'],
+    ['GPU 서버', S+'/goods/goods_list.php?cateCd=029', 'M3 4h18v6H3zM3 14h18v6H3zM7 7h.01M7 17h.01M11 7h6M11 17h6'],
+    ['솔루션', S+'/sol/sol_intro.php', 'M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6zM9 12l2 2 4-4'],
+    ['UPS', S+'/ups/ups_intro.php', 'M13 2L5 14h6l-1 8 9-13h-6z']
+  ];
+  $('quick').innerHTML = each(quick,function(q){return '<a href="'+q[1]+'"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+q[2]+'"/></svg></span>'+q[0]+'</a>';});
+
+  var only = [
+    ['도입 전에 써 보는<br>데모장비 지원','/demo/demo_intro.php','2e5cc88850fba66f42aec48c384b599b_97495.png'],
+    ['납품 후까지 책임지는<br>IT 유지보수','/maint/maint_intro.php','c8dc3b68b8a08f03c9115d2402e17eac_76788.jpg'],
+    ['업무에 맞춰 설계하는<br>워크스테이션','/ws/ws_intro.php','e79e8e575dddcdc560e82232be7b872e_83053.jpg']
+  ];
+  $('only').innerHTML = each(only,function(o){return '<a href="'+S+o[1]+'"><strong>'+o[0]+'</strong><img src="'+B+'slider_511517418/'+o[2]+'" alt="" loading="lazy"></a>';});
+
+  /* 상품 카드 */
+  function card(p){
+    return '<article class="card"><a class="pic" href="'+p.url+'" tabindex="-1" aria-hidden="true"><img src="'+p.img+'" alt="" loading="lazy"></a>'+
+      '<h3><a href="'+p.url+'">'+esc(p.name)+'</a></h3><p class="price">'+esc(p.price)+'</p>'+
+      '<button type="button" data-add="'+p.no+'" data-off="견적함에 담기" data-on="담김, 빼기"></button></article>';
+  }
+  var G = [['server','서버','021001'],['gpu','GPU 서버','029'],['ws','워크스테이션','018002'],['ai','AI Station','018011'],['mws','모바일 워크스테이션','018003'],['pc','데스크탑·노트북','019014']];
+  var tabs = $('tabs');
+  tabs.innerHTML = each(G,function(g){return '<button type="button" data-g="'+g[0]+'">'+g[1]+'</button>';});
   function show(k){
     tabs.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed', b.dataset.g===k);});
-    units.innerHTML = P.filter(function(p){return p.group===k;}).map(function(p){
-      return '<article class="unit"><span class="ear"></span><a class="pic" href="'+p.url+'"><img src="'+p.img+'" alt=""></a>'+
-        '<div><h3><a href="'+p.url+'">'+esc(p.name)+'</a></h3><p class="spec">'+esc(p.spec.slice(0,3).join(' / '))+'</p></div>'+
-        '<button type="button" data-add="'+p.no+'" data-off="랙에 담기" data-on="담김, 빼기"></button></article>';
-    }).join('');
+    $('goods').innerHTML = each(P.filter(function(p){return p.group===k;}).slice(0,4),card);
+    $('more').href = S+'/goods/goods_list.php?cateCd='+G.filter(function(g){return g[0]===k;})[0][2];
     ITKShop.paint();
   }
-  function rack(){
-    var l = ITKShop.get(), n = Math.max(12, l.length), h = '';
-    for (var u = n; u >= 1; u--) {
-      var p = l[u-1] && ITKShop.product(l[u-1]);
-      h += '<li'+(p?' class="full"':'')+'><b class="num">'+u+'U</b><span>'+(p?esc(p.name):'비어 있음')+'</span></li>';
-    }
-    slots.innerHTML = h;
-  }
   tabs.addEventListener('click', function(e){var b=e.target.closest('button'); if(b) show(b.dataset.g);});
-  document.addEventListener('itk:basket', rack);
-  show('gpu'); rack();
-  document.getElementById('log').innerHTML = ITK.cases.slice(0,6).map(function(c){return '<a href="'+c.url+'"><time class="num">'+c.date+'</time><img src="'+c.img+'" alt="" loading="lazy"><span>'+esc(c.title)+'</span></a>';}).join('');
-  document.getElementById('partners').innerHTML = ITK.partners.slice(0,10).map(function(s){return '<li><img src="'+s+'" alt="" loading="lazy"></li>';}).join('');
+  $('weekly').innerHTML = each(['11265','10924','11044','10968','11299','10896'].map(ITKShop.product).filter(Boolean),card);
+  show('server');
+
+  $('quotes').innerHTML = each(ITK.quotes,function(q,k){return '<li><a href="'+S+'/dbk/dbk_estimate_list.php?page=1&ptype=e"><b>'+(k+1)+'</b><span>'+esc(q.title)+'</span><em>'+q.state+' · '+q.date+'</em></a></li>';});
+  $('cases').innerHTML = each(ITK.cases.slice(0,4),function(c){return '<li><a href="'+c.url+'"><img src="'+c.img+'" alt="" loading="lazy"><div><p>'+esc(c.title)+'</p><time>'+c.date+'</time></div></a></li>';});
+
+  var plan = [
+    ['제품소개','HP OmniDesk Mini를 소개합니다','/board/view.php?bdId=docuread&sno=256','f3d29e837e0ad2e2f2bf7a489e4a94dd_25791'],
+    ['뉴스레터','HP WXP로 사내 PC 관리하기','/sol/hp_wxp.php','eada880b1ee10dc90068a72dcaf933f0_44723'],
+    ['아이티켓 소식','HP Brand Day 세미나 리뷰','https://blog.naver.com/itketblog/224499716734','7ad6f1f90495a5933eeb32b65d945320_48934']
+  ];
+  $('plan').innerHTML = each(plan,function(p){return '<a href="'+(p[2].charAt(0)==='/'?S:'')+p[2]+'"><img src="'+B+'slider_3025507688/'+p[3]+'.jpg" alt="" loading="lazy"><div><b>'+p[0]+'</b><strong>'+p[1]+'</strong></div></a>';});
+
+  var cats = [['GPU/AI 서버','/goods/goods_list.php?cateCd=029'],['워크스테이션','/goods/goods_list.php?cateCd=018'],['서버/스토리지/주변장치','/goods/goods_list.php?cateCd=021'],['데스크탑/노트북/모니터','/hp/hp_intro.php'],['솔루션/보안/네트워크','/sol/sol_intro.php'],['소프트웨어','/sw/sw_intro.php'],['UPS','/ups/ups_intro.php']];
+  $('cats').innerHTML = each(cats,function(c){return '<a href="'+S+c[1]+'">'+c[0]+'</a>';});
+  $('partners').innerHTML = each(ITK.partners.slice(0,10),function(s){return '<li><img src="'+s+'" alt="" loading="lazy"></li>';});
 })();
 </script>

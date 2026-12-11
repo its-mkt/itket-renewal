@@ -1,119 +1,235 @@
-<!-- 시안 3 구축 현장 : 메인 본문만. 헤더·푸터는 original.html 것을 쓴다. 고친 뒤 node _tools/make-drafts.js -->
-<title>아이티켓 시안 3 · 구축 현장</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;600;800&display=swap">
+<!-- 시안 3 가격비교 포털 (다나와 배치 참고) : 메인 본문만. 헤더·푸터는 original.html 것을 쓴다. 고친 뒤 node _tools/make-drafts.js -->
+<title>아이티켓 시안 3 · 가격비교 포털</title>
 <style>
-:root{--bg:#fff;--ink:#14201d;--green:#0e4a3b;--sun:#ffcc33;--soft:#e8efec}
-body{background:var(--bg);color:var(--ink)}
-.serif,h1,h2,h3{font-family:'Hahmlet',serif}
-.top{background:var(--green);color:#fff}
-.cover{background:var(--green);color:#fff;padding:48px 0 0}
-.cover .wr{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end}
-.cover h1{font-size:clamp(36px,5.4vw,76px);line-height:1.24;font-weight:800;letter-spacing:-.04em;padding-bottom:56px}
-.cover .side{align-self:stretch;display:flex;flex-direction:column;justify-content:flex-end}
-.cover p.lead{font-size:18px;line-height:1.85;color:#d6e6e0;max-width:42ch;margin-bottom:28px}
-.cover figure{background:#fff;color:var(--ink);border-radius:200px 200px 0 0;padding:64px 40px 0;overflow:hidden}
-.cover figure img{width:100%;aspect-ratio:1;object-fit:cover}
-.cover figcaption{padding:18px 0 22px;font-size:15px;font-weight:600;line-height:1.5}
-.story{padding:96px 0 0;display:grid;grid-template-columns:7fr 5fr;gap:56px;align-items:center}
-.story:nth-child(even) .ph{order:2}
-.story .ph img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px}
-.story h2{font-size:clamp(24px,2.6vw,36px);line-height:1.4;letter-spacing:-.025em}
-.story .when{margin-top:12px;color:#5c6e68;font-size:14px}
-.story .read{display:inline-block;margin-top:16px;border-bottom:3px solid var(--sun);font-weight:700;padding-bottom:2px}
-.used{margin-top:34px;background:var(--soft);border-radius:10px;padding:20px}
-.used h3{font-size:16px;margin-bottom:12px}
-.used li{display:grid;grid-template-columns:68px 1fr auto;gap:14px;align-items:center;padding:10px 0;border-top:1px solid #cbdad4}
-.used img{width:68px;height:68px;object-fit:contain;background:#fff;border-radius:6px}
-.used a{font-size:14px;line-height:1.5}
-.used button,.shelf button{background:var(--green);color:#fff;border:0;border-radius:999px;padding:9px 15px;font-size:13px;font-weight:700;white-space:nowrap}
-.used button[aria-pressed=true],.shelf button[aria-pressed=true]{background:var(--sun);color:var(--ink)}
-.index{margin-top:112px;background:var(--sun);padding:72px 0}
-.index h2,.shelf-sec h2,.people h2{font-size:32px;letter-spacing:-.03em;margin-bottom:28px}
-.index ul{display:grid;grid-template-columns:repeat(3,1fr);column-gap:32px}
-.index a{display:block;border-top:2px solid var(--ink);padding:16px 0 30px;font-family:'Hahmlet',serif;font-size:24px;font-weight:600}
-.index a span{display:block;font-family:'Pretendard Variable',sans-serif;font-size:14px;font-weight:400;margin-top:8px;line-height:1.7}
-.shelf-sec{padding:80px 0}
-.shelf{display:grid;grid-auto-flow:column;grid-auto-columns:250px;gap:20px;overflow-x:auto;padding-bottom:18px}
-.shelf li{display:flex;flex-direction:column;gap:12px}
-.shelf img{width:100%;aspect-ratio:1;object-fit:contain;border:1px solid var(--soft);border-radius:125px 125px 8px 8px;padding:24px}
-.shelf a.n{font-size:14px;line-height:1.55;flex:1}
-.shelf button{align-self:start}
-.people{background:var(--green);color:#fff;padding:80px 0}
-.people ul{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
-.people li{background:#fff;border-radius:6px;height:72px;display:grid;place-items:center;padding:14px}
-.people img{max-height:38px;object-fit:contain}
-.people .cta{margin-top:48px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
-.people .cta strong{font-family:'Hahmlet',serif;font-size:28px}
-.people .cta a{background:var(--sun);color:var(--ink);padding:16px 28px;border-radius:999px;font-weight:800}
-footer{padding:32px 0 60px;font-size:14px;line-height:1.9;color:#4f615b}
-@media(max-width:960px){.cover .wr,.story{grid-template-columns:1fr;gap:24px}.cover h1{padding-bottom:0}.story{padding-top:64px}.story:nth-child(even) .ph{order:0}.index ul{grid-template-columns:1fr}.people ul{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:560px){.used li{grid-template-columns:52px 1fr}.used img{width:52px;height:52px}.used button{grid-column:2;justify-self:start}}
-.cover{padding-top:165px}
-@media(max-width:1000px){.cover{padding-top:40px}}
+:root{--ink:#16181c;--gray:#6b717a;--line:#e4e6ea;--green:#04b876;--blue:#1a6dff;--red:#e8363f;--soft:#f5f6f8;--night:#15202b}
+body{background:#fff;color:var(--ink)}
+.band{background:var(--night);height:165px}
+.sec{padding-top:56px}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:18px}
+.head h2{font-size:24px;letter-spacing:-.03em}
+.head h2 em{font-style:normal;color:var(--blue)}
+.head a{font-size:14px;color:var(--gray)}
+.first{display:grid;grid-template-columns:210px minmax(0,1fr) 300px;gap:24px;padding-top:24px;align-items:stretch}
+.menu{background:var(--green);color:#fff;border-radius:10px;padding-bottom:10px}
+.menu h2{font-size:16px;padding:15px 18px;border-bottom:1px solid rgba(255,255,255,.35)}
+.menu a{display:block;padding:10px 18px;font-size:15px;font-weight:700}
+.menu a:hover{background:rgba(0,0,0,.14)}
+.news{border:1px solid var(--line);border-radius:10px;padding:18px 20px;min-width:0}
+.news .bar{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;margin-bottom:14px}
+.news h2{font-size:20px;margin-right:4px}
+.news button{background:none;border:0;border-bottom:2px solid transparent;padding:4px 0;font-size:14px;color:var(--gray)}
+.news button[aria-pressed=true]{color:var(--blue);border-color:var(--blue);font-weight:700}
+.news ul{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.news img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px}
+.news span,.clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.news span{font-size:13px;line-height:1.5;margin-top:8px}
+.aside{display:flex;flex-direction:column;gap:12px}
+.ask{background:var(--soft);border-radius:10px;padding:12px 16px}
+.ask li{display:flex;gap:8px;font-size:13px;padding:4px 0}
+.ask li a{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ask li b{color:var(--blue);font-weight:700;white-space:nowrap}
+.ad{flex:1;background:#fff6dd;border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.ad strong{font-size:20px;line-height:1.4}
+.ad span{font-size:13px;color:var(--gray)}
+.ad img{width:100%;height:180px;object-fit:contain;mix-blend-mode:multiply;margin-top:auto}
+.plan{display:grid;grid-template-columns:200px minmax(0,1fr)}
+.plan .tabs{display:flex;flex-direction:column}
+.plan .tabs button{flex:1;text-align:left;padding:0 16px;min-height:42px;background:var(--soft);border:0;border-bottom:1px solid var(--line);font-size:14px}
+.plan .tabs button[aria-pressed=true]{background:#fff;color:var(--blue);font-weight:800;box-shadow:inset 3px 0 0 var(--blue)}
+.board{border:1px solid var(--blue);border-radius:0 10px 10px 0;padding:16px;display:grid;grid-template-columns:1fr 1.5fr;gap:14px}
+.big,.tile{border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.big{display:flex;flex-direction:column;padding:20px}
+.big img{width:100%;height:230px;object-fit:contain}
+.big strong{font-size:18px;line-height:1.45;margin-top:14px}
+.big span{font-size:13px;color:var(--gray);margin-top:6px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tile{display:grid;grid-template-columns:minmax(0,1fr) 100px;gap:10px;align-items:center;padding:16px}
+.tile b{font-size:14px;line-height:1.45;font-weight:700}
+.tile small{display:block;margin-top:8px;font-size:14px;color:var(--red);font-weight:800}
+.tile img{width:100px;height:100px;object-fit:contain}
+.more{display:flex;align-items:center;justify-content:center;text-align:center;background:var(--soft);font-weight:700;padding:16px}
+.goods{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:24px 20px}
+.goods li{display:flex;flex-direction:column;text-align:center;gap:8px}
+.goods img{width:100%;aspect-ratio:1;object-fit:contain;background:#fff;padding:8px}
+.goods .n{font-size:14px;line-height:1.45;min-height:2.9em}
+.goods b{font-size:17px;font-weight:800}
+.goods button{align-self:center;background:#fff;border:1px solid var(--line);border-radius:4px;padding:5px 18px;font-size:13px}
+.goods button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.gray{background:var(--soft);margin-top:56px;padding:48px 0}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.panel{background:#fff;padding:20px;height:calc(100% - 50px)}
+.works{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.works li{display:flex;flex-direction:column;text-align:center;gap:8px}
+.works img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.works span{font-size:13px;line-height:1.5;font-weight:700;min-height:3em}
+.works a.go{border:1px solid var(--blue);color:var(--blue);border-radius:4px;padding:7px;font-size:13px}
+.deal li{display:grid;grid-template-columns:90px minmax(0,1fr) 130px;gap:16px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.deal li:first-child{border-top:0;padding-top:0}
+.deal img{width:90px;height:90px;object-fit:contain}
+.deal strong{font-size:14px;line-height:1.45}
+.deal small{margin-top:5px;font-size:12px;color:var(--gray)}
+.deal .price{border:1px solid var(--red);color:var(--red);border-radius:4px;text-align:center;padding:8px 4px;font-weight:800;font-size:15px}
+.deal .price i{display:block;font-style:normal;font-weight:400;font-size:12px}
+.pop{display:grid;grid-template-columns:76px minmax(0,1fr);gap:28px;align-items:start}
+.rail{position:sticky;top:110px;border:1px solid var(--line)}
+.rail a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:58px;padding:6px;font-size:12px;line-height:1.4;border-bottom:1px solid var(--line)}
+.rail a[aria-current=true]{background:#6f747c;color:#fff}
+.row{display:grid;grid-template-columns:240px minmax(0,1fr);border-top:1px solid var(--ink);scroll-margin-top:110px}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row .lead{border-right:1px solid var(--line);padding:26px 24px 26px 8px;text-align:center}
+.row h3{font-size:24px;text-align:left}
+.row .lead p{font-size:14px;color:var(--gray);margin:22px 0 16px}
+.row .lead a{display:block}
+.row .lead img{width:190px;height:190px;margin:0 auto;border-radius:50%;object-fit:contain;background:var(--soft);padding:26px;mix-blend-mode:multiply}
+.row .goods{grid-template-columns:repeat(4,minmax(0,1fr));padding:26px 0 26px 28px;align-content:start}
+.brands{display:grid;grid-template-columns:repeat(7,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.brands li{height:62px;display:grid;place-items:center;padding:12px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.brands img{max-height:32px;object-fit:contain}
+.end{padding-bottom:72px}
+@media(max-width:1100px){.first{grid-template-columns:200px minmax(0,1fr)}.aside{grid-column:1/-1;flex-direction:row}.aside>*{flex:1;min-width:0}.board{grid-template-columns:1fr}.goods{grid-template-columns:repeat(3,minmax(0,1fr))}.duo{grid-template-columns:1fr}.panel{height:auto}.row{grid-template-columns:1fr}.row .lead{display:flex;border:0;padding:20px 0 0}.row .lead p,.row .lead a{display:none}.row .goods{padding-left:0}}
+@media(max-width:1000px){.band{height:0}}
+@media(max-width:760px){.first,.plan,.pop{grid-template-columns:1fr}.menu{display:grid;grid-template-columns:1fr 1fr}.menu h2{grid-column:1/-1}.aside{flex-direction:column}.news ul,.works{grid-template-columns:1fr 1fr}.plan .tabs{flex-direction:row;overflow-x:auto}.plan .tabs button{flex:none}.board{border-radius:0 0 10px 10px;padding:10px}.tiles{grid-template-columns:1fr}.goods,.row .goods{grid-template-columns:repeat(2,minmax(0,1fr))}.rail{display:none}.deal li{grid-template-columns:64px minmax(0,1fr)}.deal img{width:64px;height:64px}.deal .price{grid-column:2}.brands{grid-template-columns:repeat(3,1fr)}}
 </style>
 <main-body>
+<div class="band"></div>
 <main>
-  <section class="cover">
-    <div class="wr">
-      <div class="side">
-        <h1>장비가 놓인<br>자리까지<br>책임집니다</h1>
-        <p class="lead">2000년부터 연구실, 공장, 학교, 공공기관의 서버실을 채워 왔습니다. 어디에 무엇을 설치했는지 보고, 같은 구성을 그대로 담아 견적을 받으세요.</p>
-      </div>
-      <figure id="coverCase"></figure>
+  <div class="wr first">
+    <nav class="menu" aria-label="전체 카테고리">
+      <h2>전체 카테고리</h2>
+      <a href="https://www.itket.com/gpu/gpu_main_intro.php">GPU 서버 · AI</a>
+      <a href="https://www.itket.com/ws/ws_intro.php">워크스테이션</a>
+      <a href="https://www.itket.com/server/server_intro.php">서버 · 스토리지</a>
+      <a href="https://www.itket.com/fire/fw_intro.php">네트워크 · 보안</a>
+      <a href="https://www.itket.com/hp/hp_intro.php">데스크탑 · 노트북</a>
+      <a href="https://www.itket.com/maint/maint_intro.php">유지보수 · 리스</a>
+      <a href="https://www.itket.com/board/list.php?bdId=Constructioncase">구축사례</a>
+      <a href="https://www.itket.com/dbk/dbk_estimate_list.php?page=1&ptype=e">견적요청</a>
+    </nav>
+    <section class="news">
+      <div class="bar" id="newsTabs"><h2>구축사례</h2></div>
+      <ul id="newsList"></ul>
+    </section>
+    <div class="aside">
+      <section class="ask"><ul id="askList"></ul></section>
+      <a class="ad" id="ad"></a>
+    </div>
+  </div>
+
+  <section class="wr sec plan">
+    <div class="tabs" id="planTabs"></div>
+    <div class="board" id="planBoard"></div>
+  </section>
+
+  <section class="wr sec">
+    <div class="head"><h2>견적 전에 살펴볼 <em>추천 장비</em></h2><a href="https://www.itket.com/server/server_intro.php">전체보기 +</a></div>
+    <ul class="goods" id="picks"></ul>
+  </section>
+
+  <div class="gray">
+    <div class="wr duo">
+      <section>
+        <div class="head"><h2>최근 구축</h2><a href="https://www.itket.com/board/list.php?bdId=Constructioncase">구축 소식 +</a></div>
+        <div class="panel"><ul class="works" id="works"></ul></div>
+      </section>
+      <section>
+        <div class="head"><h2>GPU · 서버 견적</h2><a href="https://www.itket.com/dbk/dbk_estimate_list.php?page=1&ptype=e">견적요청 +</a></div>
+        <div class="panel"><ul class="deal" id="deals"></ul></div>
+      </section>
+    </div>
+  </div>
+
+  <section class="wr sec">
+    <div class="head"><h2>분야별로 <em>비교해 보는</em> 상품</h2></div>
+    <div class="pop">
+      <nav class="rail" id="rail" aria-label="상품 분야"></nav>
+      <div id="rows"></div>
     </div>
   </section>
 
-  <div class="wr" id="stories"></div>
-
-  <section class="index">
-    <div class="wr">
-      <h2>무엇을 찾으세요?</h2>
-      <ul>
-        <li><a href="https://www.itket.com/gpu/gpu_main_intro.php">AI·딥러닝 인프라<span>GPU 서버, AI Station, 관리 솔루션</span></a></li>
-        <li><a href="https://www.itket.com/ws/ws_intro.php">설계·영상 작업<span>HP Z 워크스테이션과 모바일 워크스테이션</span></a></li>
-        <li><a href="https://www.itket.com/server/server_intro.php">사내 서버와 저장공간<span>HPE·Dell·Lenovo 서버, 스토리지, 백업</span></a></li>
-        <li><a href="https://www.itket.com/fire/fw_intro.php">네트워크와 보안<span>방화벽, 랜섬웨어 대비 패키지</span></a></li>
-        <li><a href="https://www.itket.com/hp/hp_intro.php">직원용 PC<span>데스크탑, 노트북, 모니터</span></a></li>
-        <li><a href="https://www.itket.com/maint/maint_intro.php">운영과 유지보수<span>장애 대응, 원격지원, 리스</span></a></li>
-      </ul>
-    </div>
+  <section class="wr sec">
+    <div class="head"><h2>취급 브랜드</h2></div>
+    <ul class="brands" id="partners"></ul>
   </section>
 
-  <section class="wr shelf-sec">
-    <h2>지금 많이 상담하는 장비</h2>
-    <ul class="shelf" id="shelf"></ul>
-  </section>
-
-  <section class="people">
-    <div class="wr">
-      <h2>이런 곳들이 맡겼습니다</h2>
-      <ul id="logos"></ul>
-      <div class="cta"><strong>우리 현장도 상담받고 싶다면</strong><a href="https://www.itket.com/dbk/dbk_estimate_list.php?page=1&ptype=e">견적요청 남기기</a></div>
-    </div>
+  <section class="wr sec end">
+    <div class="head"><h2>구축을 맡긴 고객사</h2></div>
+    <ul class="brands" id="logos"></ul>
   </section>
 </main>
 </main-body>
 <script>
 (function(){
   var esc = ITKShop.esc, P = ITK.products, C = ITK.cases;
+  var $ = function(id){return document.getElementById(id);};
+  var GROUPS = [
+    ['ai','AI Station','책상 위에 두는 AI 장비','gpu/gpu_main_intro.php'],
+    ['gpu','GPU 서버','학습과 추론을 위한 연산 장비','gpu/gpu_main_intro.php'],
+    ['ws','워크스테이션','설계·영상·해석 작업용','ws/ws_intro.php'],
+    ['mws','모바일 워크스테이션','현장에 들고 가는 고성능','ws/ws_intro.php'],
+    ['server','서버','사내 업무와 파일 공유용','server/server_intro.php'],
+    ['pc','업무용 PC','직원용 노트북과 데스크탑','hp/hp_intro.php']
+  ];
   function by(g){return P.filter(function(p){return p.group===g;});}
   function clean(t){return t.replace(/^\[[^\]]+\]\s*/, '').replace(/\.\.\.$/, '…');}
   function tag(t){var m=t.match(/^\[([^\]]+)\]/);return m?m[1]:'';}
-  function groupFor(c){return /GPU/.test(tag(c.title))?'gpu':'server';}
-  var cover = C.filter(function(c){return /GPU/.test(c.title);})[0] || C[0];
-  document.getElementById('coverCase').innerHTML = '<a href="'+cover.url+'"><img src="'+cover.img+'" alt=""><figcaption>'+esc(clean(cover.title))+'</figcaption></a>';
-  // 담아 둔 상품군(GPU·서버·스토리지)과 맞는 사례만 장비를 곁들인다
-  var picked = C.filter(function(c){return c!==cover && /^\[(GPU서버|서버|스토리지)\]/.test(c.title);}).slice(0,3);
-  document.getElementById('stories').innerHTML = picked.map(function(c,i){
-    var all = by(groupFor(c)), gear = [all[i % all.length], all[(i+1) % all.length]];
-    return '<article class="story"><a class="ph" href="'+c.url+'"><img src="'+c.img+'" alt="" loading="lazy"></a><div>'+
-      '<h2>'+esc(clean(c.title))+'</h2><p class="when">'+esc(tag(c.title))+' 구축, '+c.date+'</p><a class="read" href="'+c.url+'">구축 과정 읽기</a>'+
-      '<div class="used"><h3>비슷한 현장에 제안하는 장비</h3><ul>'+gear.map(function(p){
-        return '<li><img src="'+p.img+'" alt=""><a href="'+p.url+'">'+esc(p.name)+'</a><button type="button" data-add="'+p.no+'" data-off="담기"></button></li>';}).join('')+'</ul></div></div></article>';
-  }).join('');
-  document.getElementById('shelf').innerHTML = ['gpu','ws','ai','mws','server','pc'].reduce(function(a,g){return a.concat(by(g).slice(0,2));},[]).map(function(p){
-    return '<li><a href="'+p.url+'"><img src="'+p.img+'" alt="" loading="lazy"></a><a class="n" href="'+p.url+'">'+esc(p.name)+'</a><button type="button" data-add="'+p.no+'"></button></li>';}).join('');
-  document.getElementById('logos').innerHTML = ITK.logos.filter(function(s){return /kaist|SK_Hynix|Kepco|kia|hyundai|LIGNex|tesla|Coupang|seouluni|koreauni|asan|nts_|Gmarket|hdo_|daewoo|furiosa|hanyang|kma_/i.test(s);}).slice(0,18).map(function(s){return '<li><img src="'+s+'" alt="" loading="lazy"></li>';}).join('');
+  function pic(src){return '<img src="'+src+'" alt="" loading="lazy">';}
+  function card(p){return '<li><a href="'+p.url+'">'+pic(p.img)+'</a><a class="n clamp" href="'+p.url+'">'+esc(p.name)+'</a><b>'+esc(p.price)+'</b><button type="button" data-add="'+p.no+'" data-off="담기"></button></li>';}
+  function press(box, btn){[].forEach.call(box.querySelectorAll('button'),function(b){b.setAttribute('aria-pressed', b===btn);});}
+  function tabs(box, names, show){
+    names.forEach(function(name,i){
+      var b = document.createElement('button');
+      b.type = 'button'; b.textContent = name;
+      b.addEventListener('click', function(){press(box,b); show(i);});
+      box.appendChild(b);
+      if (!i) { press(box,b); show(0); }
+    });
+  }
+
+  var kinds = ['전체'].concat(C.map(function(c){return tag(c.title);}).filter(function(t,i,a){return t && a.indexOf(t)===i;}));
+  tabs($('newsTabs'), kinds, function(i){
+    $('newsList').innerHTML = C.filter(function(c){return !i || tag(c.title)===kinds[i];}).slice(0,6).map(function(c){
+      return '<li><a href="'+c.url+'">'+pic(c.img)+'<span>'+esc(clean(c.title))+'</span></a></li>';}).join('');
+  });
+
+  $('askList').innerHTML = ITK.quotes.slice(0,3).map(function(q){
+    return '<li><a href="https://www.itket.com/dbk/dbk_estimate_list.php?page=1&ptype=e">'+esc(q.title)+'</a><b>'+esc(q.state)+'</b></li>';}).join('');
+
+  var hot = by('gpu')[0];
+  $('ad').href = hot.url;
+  $('ad').innerHTML = '<strong>AI·딥러닝 장비,<br>구성부터 상담하세요</strong><span class="clamp">'+esc(hot.name)+'</span>'+pic(hot.img);
+
+  tabs($('planTabs'), GROUPS.map(function(g){return g[1];}), function(i){
+    var g = GROUPS[i], list = by(g[0]), big = list[0], rest = list.slice(1,5);
+    var tiles = rest.map(function(p){
+      return '<a class="tile" href="'+p.url+'"><div><b class="clamp">'+esc(p.name)+'</b><small>'+esc(p.price)+'</small></div>'+pic(p.img)+'</a>';});
+    if (tiles.length < 4) tiles.push('<a class="tile more" href="https://www.itket.com/'+g[3]+'">'+g[1]+' 전체 보기 ›</a>');
+    $('planBoard').innerHTML = '<a class="big" href="'+big.url+'">'+pic(big.img)+'<strong>'+g[2]+'</strong><span class="clamp">'+esc(big.name)+'</span></a><div class="tiles">'+tiles.join('')+'</div>';
+  });
+
+  $('picks').innerHTML = ['server','ws','pc','gpu','ai','mws'].map(function(g){var l=by(g);return l[l.length-1];}).map(card).join('');
+
+  $('works').innerHTML = C.slice(0,3).map(function(c){
+    return '<li>'+pic(c.img)+'<span class="clamp">'+esc(clean(c.title))+'</span><a class="go" href="'+c.url+'">구축 과정 보기</a></li>';}).join('');
+
+  $('deals').innerHTML = [by('gpu')[3], by('ws')[0], by('server')[0]].map(function(p){
+    return '<li><a href="'+p.url+'">'+pic(p.img)+'</a><a href="'+p.url+'"><strong class="clamp">'+esc(p.name)+'</strong><small class="clamp">'+esc(p.spec.slice(0,3).join(' / '))+'</small></a><a class="price" href="'+p.url+'">'+esc(p.price)+'<i>견적 확인하기</i></a></li>';}).join('');
+
+  $('rail').innerHTML = GROUPS.map(function(g,i){return '<a href="#cat-'+g[0]+'" aria-current="'+!i+'">'+g[1].replace(' ','<br>')+'</a>';}).join('');
+  $('rows').innerHTML = GROUPS.map(function(g){
+    var list = by(g[0]), face = list[1] || list[0];
+    return '<section class="row" id="cat-'+g[0]+'"><div class="lead"><h3>'+g[1]+'</h3><p>'+g[2]+'</p><a href="https://www.itket.com/'+g[3]+'">'+pic(face.img)+'</a></div><ul class="goods">'+list.slice(0,4).map(card).join('')+'</ul></section>';}).join('');
+  if (window.IntersectionObserver) {
+    var spy = new IntersectionObserver(function(en){
+      en.forEach(function(e){
+        if (!e.isIntersecting) return;
+        [].forEach.call($('rail').children,function(a){a.setAttribute('aria-current', a.hash==='#'+e.target.id);});
+      });
+    }, {rootMargin:'-30% 0px -60% 0px'});
+    [].forEach.call($('rows').children,function(s){spy.observe(s);});
+  }
+
+  $('partners').innerHTML = ITK.partners.map(function(s){return '<li>'+pic(s)+'</li>';}).join('');
+  $('logos').innerHTML = ITK.logos.filter(function(s){return /kaist|SK_Hynix|Kepco|kia|hyundai|LIGNex|tesla|Coupang|seouluni|koreauni|asan|nts_|Gmarket|hdo_|daewoo|furiosa|hanyang|kma_/i.test(s);}).slice(0,14).map(function(s){return '<li>'+pic(s)+'</li>';}).join('');
   ITKShop.paint();
 })();
 </script>

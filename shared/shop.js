@@ -3,10 +3,10 @@
   var LIVE = 'https://www.itket.com';
   var PAGES = [
     ['index.html', '1', '구성 상담실'],
-    ['design-2.html', '2', '서버 랙'],
-    ['design-3.html', '3', '구축 현장'],
+    ['design-2.html', '2', '종합몰'],
+    ['design-3.html', '3', '가격비교 포털'],
     ['design-4.html', '4', '제품 전시실'],
-    ['design-5.html', '5', '견적 접수대']
+    ['design-5.html', '5', '벤토 보드']
   ];
   var KEY = 'itk_quote_basket';
   var file = location.pathname.split('/').pop() || 'index.html';
