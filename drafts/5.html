@@ -8,6 +8,7 @@ grid-template-areas:
 "find find find find find find find find pick pick pick pick"
 "n1 n1 n2 n2 n3 n3 n4 n4 pick pick pick pick"
 "list list list list list list list list quote quote quote quote"
+"ev ev ev ev ev ev ev ev ev ev ev ev"
 "gpu gpu gpu ws ws ws srv srv srv sol sol sol"
 "c1 c1 c1 c1 c1 c1 c2 c2 c2 c3 c3 c3"
 "c1 c1 c1 c1 c1 c1 call call call smb smb smb"
@@ -40,6 +41,10 @@ a.t:hover{transform:translateY(-4px)}
 .n2{grid-area:n2}
 .n3{grid-area:n3;background:var(--sky)}
 .n4{grid-area:n4;background:#ffd84d}
+.ev{grid-area:ev}
+.ev ul{margin-top:14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ev img{width:100%;aspect-ratio:626/500;object-fit:cover;border-radius:14px}
+@media(max-width:600px){.ev ul{grid-template-columns:1fr}}
 .list{grid-area:list}
 .rows{margin-top:10px}
 .rows li{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:16px;align-items:center;padding:12px 0;border-top:1px solid #e4ebf7}
@@ -78,7 +83,7 @@ a.t:hover{transform:translateY(-4px)}
 .cust img{height:28px;max-width:100%;object-fit:contain}
 @media(max-width:600px){.cust{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:1000px){.bento{grid-template-columns:repeat(2,minmax(0,1fr));padding-top:20px;
-grid-template-areas:"find find" "pick pick" "n1 n2" "n3 n4" "list list" "quote quote" "gpu ws" "srv sol" "c1 c1" "c2 c3" "call smb" "cust cust"}
+grid-template-areas:"find find" "pick pick" "n1 n2" "n3 n4" "list list" "quote quote" "ev ev" "gpu ws" "srv sol" "c1 c1" "c2 c3" "call smb" "cust cust"}
 .t{padding:18px;border-radius:20px}.find{padding:22px}.case{padding:0}.cat{min-height:180px}.c1 img{height:auto}
 .ask{flex-direction:column}.ask button{padding:12px}.rows li{grid-template-columns:56px minmax(0,1fr)}.rows img{width:56px;height:52px}.rows .add{grid-column:2;justify-self:start}.rows p{white-space:normal}}
 </style>
@@ -100,6 +105,14 @@ grid-template-areas:"find find" "pick pick" "n1 n2" "n3 n4" "list list" "quote q
   <div class="t num n4"><strong>2<small>시간</small></strong>평일 견적 요청 시 회신 시간</div>
   <section class="t list" aria-live="polite"><h2 id="head"></h2><ul class="rows" id="rows"></ul></section>
   <section class="t quote"><h2>온라인 견적요청 현황</h2><ul class="board" id="board"></ul></section>
+  <section class="t ev"><h2>신제품·이벤트</h2><ul>
+      <li><a href="https://www.itket.com/goods/goods_list.php?cateCd=018002013"><img src="assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/slider_3685603657/99dfb7e899d162200e1d4abf15639c70_41814.jpg" alt="HP ZGX Fury G1n AI Station" loading="lazy"></a></li>
+      <li><a href="https://www.itket.com/goods/goods_list.php?cateCd=019014001001"><img src="assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/slider_3685603657/4f84f407dc6c7be2e54b760af55bda0e_22651.jpg" alt="HP ProBook 4 G2iS" loading="lazy"></a></li>
+      <li><a href="https://www.itket.com/board/view.php?period=current&bdId=event&sno=56"><img src="assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/slider_3685603657/e546c7af8b69a324cc9c2c7645ec00f7_84531.jpg" alt="HPE와 Huawei가 만났다!✨ 올플래시패키지 이벤트" loading="lazy"></a></li>
+      <li><a href="https://www.itket.com/ws/zbook_promotion.php"><img src="assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/slider_3685603657/5dcdbba6f8b60c8f547d6bcd6aff558f_38649.jpg" alt="HP ZBook Promotion" loading="lazy"></a></li>
+      <li><a href="https://www.itket.com/hp/hp_mini_intro.php"><img src="assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/slider_3685603657/11ed02b2de7943afdceee7071a1a69e5_39505.jpg" alt="HP Mini PC 단독파트너" loading="lazy"></a></li>
+      <li><a href="https://www.itket.com/goods/goods_view.php?goodsNo=11012"><img src="assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/slider_3685603657/efb704bff0f819bb74e1e948da1d46c7_19024.jpg" alt="HP ZGX Nano G1n AI Station" loading="lazy"></a></li>
+  </ul></section>
   <a class="t cat gpu" href="https://www.itket.com/gpu/gpu_main_intro.php"><img src="assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/slider_4269136848/34ba8b6edb202572288b2092339650b6_31385.png" alt=""><b>GPU 서버</b><span>AI 학습·딥러닝</span></a>
   <a class="t cat ws" href="https://www.itket.com/ws/ws_intro.php"><img src="assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/slider_4269136848/1dbb8bfa393b7d1f29233fa6268eba2a_96820.png" alt=""><b>워크스테이션</b><span>설계, 그래픽, 영상 편집</span></a>
   <a class="t cat srv" href="https://www.itket.com/server/server_intro.php"><img src="assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/slider_4269136848/c2bacaf15bbe389460474ca23202097c_62455.jpg" alt=""><b>서버·스토리지</b><span>서버와 대용량 스토리지</span></a>
