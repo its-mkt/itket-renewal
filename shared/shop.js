@@ -28,7 +28,7 @@
   }
 
   var css = [
-    '#itk-sw{position:absolute;top:10px;right:12px;z-index:2147483000;display:flex;align-items:center;gap:2px;padding:4px;border-radius:999px;background:#fff;border:1px solid #d5d9e0;box-shadow:0 6px 20px rgba(10,20,40,.18);font:600 13px/1 Pretendard,system-ui,sans-serif}',
+    '#itk-sw{position:fixed;top:10px;right:12px;z-index:2147483000;display:flex;align-items:center;gap:2px;padding:4px;border-radius:999px;background:#fff;border:1px solid #d5d9e0;box-shadow:0 6px 20px rgba(10,20,40,.18);font:600 13px/1 Pretendard,system-ui,sans-serif}',
     '#itk-sw span{padding:0 8px 0 10px;color:#5b6472}',
     '#itk-sw a{display:flex;align-items:center;justify-content:center;min-width:30px;height:30px;padding:0 9px;border-radius:999px;color:#1b2330;text-decoration:none}',
     '#itk-sw a:hover{background:#eef1f6}',
