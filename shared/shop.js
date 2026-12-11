@@ -35,6 +35,7 @@
     '#itk-sw a[aria-current=page]{background:#1b2330;color:#fff}',
     '#itk-sw select{display:none;height:32px;border:0;background:transparent;font:inherit;color:#1b2330;padding:0 6px}',
     'body.itk-original #itk-sw{top:100px;right:24px}',
+    'body.itk-view #itk-sw{top:6px}',
     '@media(max-width:900px){#itk-sw a,#itk-sw span{display:none}#itk-sw select{display:block}}',
     '#itk-drawer{position:fixed;inset:0;z-index:2147483001;display:none;font:400 14px/1.5 Pretendard,system-ui,sans-serif;color:#161c26;text-align:left}',
     '#itk-drawer.on{display:block}',
@@ -101,6 +102,24 @@
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') drawer.classList.remove('on'); });
 
+  // 운영 페이지 링크 → view.html(시안 선택 버튼이 있는 틀) 안에서 열기.
+  // 운영 사이트는 *.itket.com(https) 에서만 틀 안 표시를 허용하므로 그 밖에서는 원래 주소로 이동한다.
+  var canFrame = location.protocol === 'https:' && /(^|\.)itket\.com$/.test(location.hostname) && location.hostname !== 'www.itket.com';
+  function viewUrl(href) {
+    var u;
+    try { u = new URL(href, location.href); } catch (e) { return href; }
+    if (!canFrame || !/^(www\.)?itket\.com$/.test(u.hostname) || /\.(pdf|zip|exe)$/i.test(u.pathname)) return href;
+    var from = file === 'view.html' ? 'index.html' : file;
+    return 'view.html?from=' + from + '&p=' + encodeURIComponent(u.pathname + u.search + u.hash);
+  }
+  if (file !== 'view.html') document.addEventListener('click', function (e) {
+    if (e.button || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    var to = viewUrl(a.href);
+    if (to !== a.href) { e.preventDefault(); location.href = to; }
+  }, true);
+
   function init() {
     document.head.appendChild(style);
     var nav = document.createElement('nav');
@@ -113,10 +132,11 @@
     }).join('') + '</select>';
     nav.querySelector('select').addEventListener('change', function () { location.href = this.value; });
     if (file === 'original.html') document.body.classList.add('itk-original');
+    if (file === 'view.html') document.body.classList.add('itk-view');
     document.body.appendChild(nav);
     if (!original) { document.body.appendChild(drawer); paint(); }
   }
 
-  window.ITKShop = { LIVE: LIVE, esc: esc, add: add, open: open, paint: paint, get: function () { return list.slice(); }, product: function (n) { return byNo[n]; } };
+  window.ITKShop = { go: function (u) { location.href = viewUrl(u); }, LIVE: LIVE, esc: esc, add: add, open: open, paint: paint, get: function () { return list.slice(); }, product: function (n) { return byNo[n]; } };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

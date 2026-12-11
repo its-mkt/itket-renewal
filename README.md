@@ -4,6 +4,7 @@ https://www.itket.com/ 메인 페이지의 정적 클론 (2026-12-11 수집). �
 
 - 미리보기: https://its.itket.com/itket-renewal/
 - 시안: 우측 상단 버튼으로 전환 (`index.html`=1 구성 상담실, `design-2`=서버 랙, `design-3`=구축 현장, `design-4`=제품 전시실, `design-5`=견적 접수대, `original.html`=운영 화면 클론)
+- `view.html` — 시안에서 누른 운영 페이지(GPU서버 등)를 시안 선택 버튼과 함께 보여 주는 틀. 운영 사이트의 `frame-ancestors` 설정 때문에 **https `*.itket.com` 에서만** 동작 (localhost 에서는 운영 주소로 바로 이동)
 - 시안 공용: `shared/`(전환 버튼·견적함·데이터), 데이터 갱신 `node _tools/designs-data.js`
 - 로컬 확인: `npx http-server . -p 7000 -c-1` → http://localhost:7000/
 

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>아이티켓 시안 · 하위 페이지 보기</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;font-family:Pretendard,system-ui,sans-serif}
+body{display:flex;flex-direction:column}
+.bar{flex:none;height:52px;display:flex;align-items:center;gap:14px;padding:0 360px 0 16px;background:#eef1f6;border-bottom:1px solid #d5d9e0;font-size:14px;color:#1b2330;white-space:nowrap;overflow:hidden}
+.bar a{font-weight:700;color:inherit}
+iframe{flex:1;width:100%;border:0}
+@media(max-width:900px){.bar{padding-right:130px;gap:10px}.bar .live{display:none}}
+</style>
+</head>
+<body>
+<div class="bar"><a href="#" id="back">시안으로 돌아가기</a><a class="live" id="live" target="_blank" rel="noopener">운영 페이지만 새 창으로 열기</a></div>
+<iframe id="page" title="운영 페이지"></iframe>
+<script src="shared/shop.js"></script>
+<script>
+(function(){
+  var LIVE = 'https://www.itket.com';
+  var q = new URLSearchParams(location.search);
+  var url;
+  try { url = new URL(q.get('p') || '/', LIVE); } catch (e) { url = new URL(LIVE); }
+  if (url.origin !== LIVE) url = new URL(LIVE);
+  var from = /^(index|design-[2-5]|original)\.html$/.test(q.get('from') || '') ? q.get('from') : 'index.html';
+  document.getElementById('back').href = from;
+  document.getElementById('live').href = url.href;
+  document.getElementById('page').src = url.href;
+})();
+</script>
+</body>
+</html>
