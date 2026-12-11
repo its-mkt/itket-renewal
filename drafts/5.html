@@ -21,8 +21,6 @@ grid-template-areas:
 "cust cust cust cust cust cust cust cust cust cust cust cust"}
 .t{background:var(--tile);color:var(--ink);border-radius:26px;padding:26px;min-width:0;position:relative;overflow:hidden}
 .t h2{font-size:20px;letter-spacing:-.02em}
-a.t,.t.hov{transition:transform .2s}
-a.t:hover{transform:translateY(-4px)}
 .find{grid-area:find;background:var(--blue);color:#fff;padding:36px;display:flex;flex-direction:column;justify-content:center}
 .find h1{font-size:clamp(30px,3.6vw,52px);letter-spacing:-.04em;line-height:1.2}
 .ask{margin-top:24px;display:flex;gap:6px;background:#fff;border-radius:18px;padding:7px}
@@ -121,6 +119,30 @@ a.t:hover{transform:translateY(-4px)}
 grid-template-areas:"find find" "why why" "pick pick" "hero hero" "story story" "list list" "quote quote" "ev ev" "bizh bizh" "gpu ws" "srv pc" "sol sw" "ups ups" "caseh caseh" "c1 c2" "c3 c4" "call smb" "news news" "part part" "cust cust"}
 .t{padding:18px;border-radius:20px}.find{padding:22px}.case{padding:0}.cat{min-height:180px}.c1 img{height:auto}
 .ask{flex-direction:column}.ask button{padding:12px}.rows li{grid-template-columns:56px minmax(0,1fr)}.rows img{width:56px;height:52px}.rows .add{grid-column:2;justify-self:start}.rows p{white-space:normal}}
+/* 링크 카드: 사진 카드는 사진 확대, 글자 타일은 떠오름, 목록은 바탕색. 키보드 초점에도 같은 효과 */
+.hero img,.cat img,.case img,.ev img,.story img,.shot img{transition:transform .35s ease}
+.ev a,.story li>a:first-child,.shot{display:block;overflow:hidden;border-radius:14px}
+.shot{display:grid;border-radius:18px}
+.case span{position:relative;z-index:1;background:#fff}
+.pick h2 a{display:block}
+a.call,a.smb,a.news{transition:transform .2s ease,filter .2s ease}
+.rows li{transition:background-color .2s}
+.add,.hints button,.cta,.cust .all,.ask button{transition:background-color .2s,color .2s,filter .2s}
+a:focus-visible img{transform:scale(1.06)}
+@media(hover:hover){
+.hero a:hover img,a.cat:hover img,a.case:hover img,.ev a:hover img,.story li:hover img,.pick:has(a:hover) .shot img{transform:scale(1.06)}
+a.case:hover span,.story li:hover b,.pick h2 a:hover,.rows li:hover h3 a{text-decoration:underline;text-underline-offset:3px}
+a.call:hover,a.smb:hover,a.news:hover{transform:translateY(-4px);filter:brightness(1.07)}
+.rows li:hover{background:#f1f5fd}
+.add:hover{background:var(--ink);color:#fff}
+.hints button:hover{background:rgba(255,255,255,.18)}
+.hints button[aria-pressed=true]:hover{background:#fff}
+.cta:hover,.ask button:hover{filter:brightness(1.15)}
+.cust .all:hover{background:var(--ink);color:#fff}
+.more:hover{text-decoration-thickness:3px}
+.story .kind:hover{text-decoration:underline}
+}
+@media(prefers-reduced-motion:reduce){.bento img,.bento a{transform:none!important}}
 </style>
 <main-body>
 <div class="wr bento">

@@ -259,8 +259,6 @@ grid-template-areas:
 "cust cust cust cust cust cust cust cust cust cust cust cust"}
 #itk .t{background:var(--tile);color:var(--ink);border-radius:26px;padding:26px;min-width:0;position:relative;overflow:hidden}
 #itk .t h2{font-size:20px;letter-spacing:-.02em}
-#itk a.t,#itk .t.hov{transition:transform .2s}
-#itk a.t:hover{transform:translateY(-4px)}
 #itk .find{grid-area:find;background:var(--blue);color:#fff;padding:36px;display:flex;flex-direction:column;justify-content:center}
 #itk .find h1{font-size:clamp(30px,3.6vw,52px);letter-spacing:-.04em;line-height:1.2}
 #itk .ask{margin-top:24px;display:flex;gap:6px;background:#fff;border-radius:18px;padding:7px}
@@ -384,6 +382,29 @@ grid-template-areas:"find find" "why why" "pick pick" "hero hero" "story story" 
 #itk .rows img{width:56px;height:52px}
 #itk .rows .add{grid-column:2;justify-self:start}
 #itk .rows p{white-space:normal}
+}
+#itk .hero img,#itk .cat img,#itk .case img,#itk .ev img,#itk .story img,#itk .shot img{transition:transform .35s ease}
+#itk .ev a,#itk .story li>a:first-child,#itk .shot{display:block;overflow:hidden;border-radius:14px}
+#itk .shot{display:grid;border-radius:18px}
+#itk .case span{position:relative;z-index:1;background:#fff}
+#itk .pick h2 a{display:block}
+#itk a.call,#itk a.smb,#itk a.news{transition:transform .2s ease,filter .2s ease}
+#itk .rows li{transition:background-color .2s}
+#itk .add,#itk .hints button,#itk .cta,#itk .cust .all,#itk .ask button{transition:background-color .2s,color .2s,filter .2s}
+#itk a:focus-visible img{transform:scale(1.06)}
+@media(hover:hover){#itk .hero a:hover img,#itk a.cat:hover img,#itk a.case:hover img,#itk .ev a:hover img,#itk .story li:hover img,#itk .pick:has(a:hover) .shot img{transform:scale(1.06)}
+#itk a.case:hover span,#itk .story li:hover b,#itk .pick h2 a:hover,#itk .rows li:hover h3 a{text-decoration:underline;text-underline-offset:3px}
+#itk a.call:hover,#itk a.smb:hover,#itk a.news:hover{transform:translateY(-4px);filter:brightness(1.07)}
+#itk .rows li:hover{background:#f1f5fd}
+#itk .add:hover{background:var(--ink);color:#fff}
+#itk .hints button:hover{background:rgba(255,255,255,.18)}
+#itk .hints button[aria-pressed=true]:hover{background:#fff}
+#itk .cta:hover,#itk .ask button:hover{filter:brightness(1.15)}
+#itk .cust .all:hover{background:var(--ink);color:#fff}
+#itk .more:hover{text-decoration-thickness:3px}
+#itk .story .kind:hover{text-decoration:underline}
+}
+@media(prefers-reduced-motion:reduce){#itk .bento img,#itk .bento a{transform:none!important}
 }
 </style>
 </head>
