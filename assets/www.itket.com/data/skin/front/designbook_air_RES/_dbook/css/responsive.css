@@ -1,0 +1,495 @@
+@charset "utf-8"; 
+
+/*========================================================================
+Responsive
+========================================================================*/
+/* pc & mo 보기 설정 */
+.pc-view { display:block; height: 100%; position: relative;}
+.story_link{width: 50px; height: 50px; background-color: #0099ff; border-radius: 50%; position: absolute; z-index: 1; bottom: 7%; right: 5%; pointer-events: none;}
+.story_link img{position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); animation: none; transition: transform 0.3s ease-in-out;}
+.pc-view:hover .story_link img{animation: slide-horizontal 2s ease-in-out infinite;}
+
+@keyframes slide-horizontal{
+	0%   { transform: translate(-50%, -50%) translateX(0); }
+  50%  { transform: translate(-50%, -50%) translateX(15px); }
+  100% { transform: translate(-50%, -50%) translateX(0); }
+}
+
+.pc-view.display-flex { display:flex; }
+.pc-view.display-inline { display:inline-block; }
+table .pc-view { display:revert; }
+.mo-view,
+.mo-view.display-flex,
+.mo-view.display-inline { display:none; }
+
+
+@media all and (max-width:1400px) { 
+	#contents { min-width:100%; }
+
+	/* ==========일괄 개별페이지 style(반응형용)=========== */
+	#wrap {margin-left:0!important; min-width:100%;}
+	#container, 
+	.wrap-inner, 
+	.contentNEW {width:100%; position:relative; margin:0 auto; border-top:none;}
+	.gnb,
+	.header_top_cont, 
+	.header_search_cont, 
+	.main_goods_cont,
+	.sub_content,
+	.content_info,
+	.foot_list ul,
+	.foot_cont,
+	.body-goods-list .sub_content .content,
+	.location_wrap .location_cont{width:100%; position:relative; margin:0 auto;}
+
+	/* ==========일괄 개별페이지 style(반응형용)=========== */
+
+}
+
+
+@media all and (max-width:768px) { /* 패드, 탭, 모바일 */
+	/* pc & mo 보기 설정 */
+	.mo-view { display:block; }
+	.mo-view.display-flex { display:flex; }
+	.mo-view.display-inline { display:inline-block; }
+	.pc-view,
+	table .pc-view,
+	.pc-view.display-flex,
+	.pc-view.display-inline { display:none; }
+
+	.Pdp{display:none;}
+	li.Pdp{display:none !important;}
+	.Mdp{display:block;}
+	.scrollOff{position:fixed;overflow:hidden;height:100%;}
+
+	.body-goods-view .sub_content,
+	.body-goods-list .sub_content {padding:0;}
+	body.body-board .sub_content .content {padding-top:15px;}
+	.location_wrap .location_cont {display:none;}
+
+
+	/*=======================================
+	좌측 슬라이드 메뉴 - 768px
+	========================================*/
+	#header .gnb_allmenu_wrap { position:absolute; top:0; left:-100%; width:87%; height:100vh; overflow:hidden; overflow-y:auto; padding: 0 0 50px; background:#fff; transition: all 0.3s ease-in-out; box-sizing:border-box; z-index:101; }
+	#header .gnb_allmenu_wrap.on { left:0; }
+	#header .gnb_allmenu_wrap .nav-box { }
+	#header .gnb_allmenu { position:static; width:100%; border:0; }
+	#header .gnb_allmenu_box { height:auto; padding:0; box-sizing: border-box; text-wrap:wrap; }
+	.btn_all_menu_close { top:0; left:auto; right:-50px; }
+	.layerDim { position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0, 0, 0, 0.7); z-index:1; }
+	.gnb_allmenu_box ul { margin:0; }
+
+	/* 로그인 */
+	.gnb_allmenu_wrap .side-top { margin:0 25px; padding:10px 0; border-bottom:1px solid #e7e7e7; }
+	.gnb_allmenu_wrap .side-top ul { display:flex; }
+	.gnb_allmenu_wrap .side-top ul li { position:relative; padding:0 15px; }
+	.gnb_allmenu_wrap .side-top ul li::after { content:""; position:absolute; top:14px; left:-1px; height:12px; border-left:1px solid #bcbcbc; }
+	.gnb_allmenu_wrap .side-top ul li:first-child { padding-left:0; }
+	.gnb_allmenu_wrap .side-top ul li:first-child::after { display:none; }
+	.gnb_allmenu_wrap .side-top a { display:block; padding:13px 0 10px; color:#8e8e8e; font-size:13px; line-height:1.2; }
+
+	/* 메뉴 */
+	.gnb_allmenu_box .all_menu_cont { position:relative; width:100%; padding:0 25px; box-sizing:border-box; }
+	.gnb_allmenu_box > ul { width:100%; padding:25px 0 20px; box-sizing:border-box; }
+	.gnb_allmenu_box > ul > li { width:100% !important; padding:0; margin:0; }
+	.gnb_allmenu_box > ul > li a { position:relative; display:block; padding:0; color:#333; font-size:16px; font-weight:700; line-height:2.4; text-overflow:ellipsis; white-space:nowrap; overflow:hidden; border-bottom: 1px solid #f4f4f4;}
+	.gnb_allmenu_box > ul > li .icon_plus { position:absolute; top:14px; right:30px; width:14px; height:14px; margin:0; font-size:0; background:none; display: none;}
+	.gnb_allmenu_box > ul > li .icon_plus::before { content:""; position:absolute; top:calc(50% - 1px); left:0; width:14px; height:2px; background:#000; }
+	.gnb_allmenu_box > ul > li .icon_plus::after { content:""; position:absolute; top:0; left:calc(50% - 1px); width:2px; height:14px; background:#000; }
+	.gnb_allmenu_box > ul > li.on .icon_plus::after { display:none; }
+	/* 하위 메뉴 */
+	.gnb_allmenu_box .all_depth1 { display:none; border-top:0; }
+	.gnb_allmenu_box .all_depth1 > li { padding:0; }
+	.gnb_allmenu_box .all_depth1 > li a { padding:0; color:#6c6c6c; font-size:14px; font-weight:400; line-height:2.7; }
+	.gnb_allmenu_box .all_depth1 > li ul { padding:0 0 10px 20px; }
+
+	/* 마이 메뉴 */
+	.side-myshop { margin:0 25px; padding:20px 0 25px;  }
+	.side-myshop > ul { }
+	.side-myshop > ul > li {}
+	.side-myshop > ul > li > a { display:block; color:#6c6c6c; font-size:14px; font-weight:400; line-height:2.7; }
+
+
+	/*=======================================
+	서브 - 768px
+	========================================*/
+	/* 로그인or회원가입 css */
+	.member_wrap{width:92%;}
+	.member_tit h2{font-size:20px; margin:0 0 10px;}
+	.member_cont{padding:20px 4%;}
+	.find_id_sec .login_input > div,
+	.member_cont .nonmember_order_box .order_input_sec > div,
+	.member_cont .member_login_box .login_input_sec > div{width:68%}
+	.find_id_sec .login_input input,
+	.find_password_box .login_input input[type=text], 
+	.find_password_box .login_input input[type=password],
+	.member_cont .nonmember_order_box .order_input_sec input,
+	.password_change .password_change_input input,
+	.member_cont .member_login_box .login_input_sec input{width:100%;}
+	.find_id_sec .login_input input#userName{margin-bottom:6px;}
+	.find_id_sec .login_input input.input_email,
+	.find_id_sec .login_input .email_select{width:48% !important;}
+	.find_id_box .btn_member_id,
+	.member_cont .nonmember_order_box .order_input_sec button,
+	.member_cont .member_login_box .login_input_sec button{width:30%; height:87px;}
+	.member_cont .member_login_box .id_chk{padding:0 0 20px;}
+
+	.member_cont .btn_login_box{margin:0;}
+	.member_cont .btn_login_box li{float:left; width:32%; margin:0 0 0 2%;}
+	.member_cont .btn_login_box li:first-child{margin:0;}
+	.member_cont .btn_login_box li .btn_member_join,
+	.member_cont .btn_login_box li .btn_member_white{width:100%;}
+
+	.member_cont .nonmember_order_box{margin:10px 0 0 0;}
+	.find_password_box .login_input .member_warning{width:100%; margin:0;}
+
+	/* 비번변경 */
+	.password_change{padding:20px 4%; border:none;}
+	.password_change .password_change_input{padding:15px 5%;}
+	.password_change .password_change_input input{margin-bottom:0; font-size: 14px;}
+	.password_change .password_change_input .new_password{width:100%;}
+
+	.password_change .btn_member_sec ul{font-size:0;}
+	.password_change .btn_member_sec li{width:33%; margin:0 0 0 0.5%;}
+	.password_change .btn_member_sec li:first-child{margin:0;}
+	.password_change .btn_member_sec .btn_member_white,
+	.password_change .btn_member_sec .btn_comfirm{width:98%; font-size: 12px;}
+
+	.join_agreement_wrap .member_cont{width:92%;}
+	.join_agreement_wrap .member_tit h2{padding-left:4%; font-size:20px; float:none; margin:0;}
+	.join_agreement_wrap .member_tit ol{float:none; padding:0 4%; line-height:40px;}
+	.join_agreement_wrap .member_tit li span > img{padding:0 6px;}
+	body .join_base_wrap .member_cont{width:100%; padding:20px 4%; box-sizing:border-box; -moz-box-sizing:border-box; -webkit-box-sizing:border-box;}
+	body .join_base_wrap .member_tit h2{padding-left:4%; font-size:20px; float:none; margin:0;}
+	body .join_base_wrap .member_tit ol{float:none; padding:0 4%;}
+	body .join_base_wrap .member_tit li span > img{padding:0 6px;}
+	body .join_base_wrap table th{padding:10px 15px;}
+	body .join_base_wrap .member_cont h3{float:left; padding:0 0 10px;}
+	body .base_info_box > span{float:left; margin-left:8px; line-height:34px; padding-bottom:6px;}
+	body .base_info_box .base_info_sec{overflow: hidden; clear: both;}
+	body .base_info_sec table input[type='password'],
+	body .base_info_sec table input[type='text']{width:100%;}
+	body .base_info_sec table input[type='text']#email{width:50%;}
+	#contents .member_address .address_postcode input{width:50%;}
+	#contents .base_info_sec .member_email select{width:48%;}
+	#contents .member_address .address_input{width:100%}
+
+	/* sns 로그인 */
+	.member_sns_login > * {display:block; margin-top:12px;}
+	.member_sns_login > *:first-child {margin-top:0;}
+	.member_sns_login img{width:100%; display:block;}
+
+	/* 장바구니or주문단 */
+	.body-cart .order_wrap .order_tit{border:none;}
+	.order_wrap .order_tit h2{padding-left:4%; font-size:20px; float:none; margin:0;}
+	.order_wrap .order_tit ol{float:none; padding:0 4%; line-height:40px;}
+	.order_wrap .order_tit li span > img{padding:0 6px;}
+
+	.cart_cont_list .order_cart_tit{padding-top:25px;}
+
+	.cart_cont,
+	.order_cont{padding:0 4%;}
+	.cart_cont_list{margin:0 0 10px;}
+	.order_cont .cart_cont_list .order_table_type th:nth-child(2),
+	.order_table_type colgroup col:nth-child(3),
+	.order_table_type colgroup col:nth-child(4),
+	.order_table_type colgroup col:nth-child(5),
+	.order_table_type colgroup col:nth-child(6),
+	.order_table_type colgroup col:nth-child(7),
+	.order_table_type th:nth-child(3),
+	.order_table_type th:nth-child(4),
+	.order_table_type th:nth-child(5),
+	.order_table_type th:nth-child(6),
+	.order_table_type th:nth-child(7){display:none;}
+	.order_cont .cart_cont_list .order_table_type td:nth-child(2),
+	.order_table_type td:nth-child(3),
+	.order_table_type td:nth-child(4),
+	.order_table_type td:nth-child(5),
+	.order_table_type td:nth-child(6),
+	.order_table_type td:nth-child(7){display:none;}
+
+	.order_table_type .table_left th{width:30%; font-size:11px; padding:15px 10px 14px 20px;}
+	.order_table_type .table_left td{width:70%;}
+
+	.order_cont input[type='text']{width:90%;}
+	.order_cont .member_email input[type='text']{width:50%;}
+	.order_cont .member_email select{width:48%;}
+	#contents .member_address .address_input input,
+	#contents .member_address .address_input input:first-child{width:100%;}
+
+	.pay_bankbook_box .pay_bankbook_txt{font-size:11px;}
+	.payment_progress_list .general_payment dl{width:100%; display:table; padding:5px 0 10px;}
+	.payment_progress_list .general_payment dt{width:30%; font-size:11px; padding-left:20px; display:table-cell; vertical-align:middle;} 
+	.payment_progress_list .general_payment dd{width:70%; min-width:auto; display:table-cell;}
+	.payment_progress_list .general_payment .payment_progress_select li{ margin:0; padding:5px 0;}
+	.payment_progress_list .cash_tax_get .form_element{width:100%; display:block;}
+	.payment_progress_list .cash_tax_get .payment_progress_select li{width:48%; margin:0; padding:5px 0;}
+	.pay_bankbook_box ul li input[type='text'],
+	.pay_bankbook_box ul li select{width:50%;}
+
+	.payment_progress_list .escrow_payment dl,
+	.payment_progress_list .cash_tax_get dl{width:100%; display:table;}
+	.payment_progress_list .escrow_payment dt,
+	.payment_progress_list .cash_tax_get dt{width:30%; font-size:11px; padding-left:20px; padding-right:15px; display:table-cell; vertical-align:middle;} 
+	.payment_progress_list .escrow_payment dd,
+	.payment_progress_list .cash_tax_get dd{width:70%; min-width:auto; display:table-cell;}
+
+	.tax_invoice_box .order_table_type .table_left { width:100%; }
+
+	/* 총가격 */
+	.price_sum{padding:15px 5%; border:1px solid #ddd;}
+	.price_sum_cont{display:block; float:none; width:100%;}
+	.price_sum_cont .price_sum_list dl{display:table; width:100%; padding:5px 0;}
+	.price_sum_cont .price_sum_list dt{display:table-cell; text-align:left; font-size:14px;}
+	.price_sum_cont .price_sum_list dd{display:table-cell; text-align:right; color:#333;}
+	.price_sum_cont .price_sum_list dd strong{font-weight:500; color:#333;}
+	.price_sum_cont .price_sum_list span{display:none;}
+
+	.btn_order_choice_del, .btn_order_choice_wish{min-width:100px;}
+	/* 장바구니 버튼 영역 */
+	.btn_order_box{overflow:hidden; padding:20px 0 0 0; text-align:left;}
+	.btn_order_box .btn_left_box{float:none; padding:0 0 10px; width:100%; display:block;}
+	.btn_order_box .btn_right_box{float:none; width:100%; display:block; overflow: hidden; clear: both;}
+
+	.btn_order_box .btn_right_box .btn_order_choice_buy{float:left;}
+	.btn_order_box .btn_right_box .btn_order_whole_buy{float:right;}
+	.btn_order_choice_buy, .btn_order_choice_buy:hover,
+	.btn_order_whole_buy, .btn_order_whole_buy:hover{width:49%; min-width:auto; margin:0; box-sizing:border-box; -moz-box-sizing:border-box; -webkit-box-sizing:border-box;}
+
+	/* 페이고페이,네이버 페이 */
+	.body-order .pay_box{display:block; float:none; text-align:left; margin:0; padding:20px 0 0; overflow: hidden; clear: both;}
+	.body-order .pay_box .payco_pay,
+	.body-order .pay_box .naver_pay{display:inline-block; vertical-align:top; margin:0; padding:0;}
+
+	.payment_final_total{padding:14px 0; text-align:center;}
+	.payment_final_total dd span { font-size:16px; }
+
+	/* 레이어팝업 */
+	.add_cart_layer, 
+	.add_wish_layer { max-width:99%; }
+	#wrap .ly_wrap.sns_layer { max-width:100%; }
+	.layer_wrap.board_write_layer { max-width:100%; }
+	#wrap .ly_wrap.delivery_layer { left:50%; transform:translateX(-50%); max-width:100%; }
+	.option_layer_cont{width:92%; top:14% !important; left:4% !important; margin:0; padding:10px; box-sizing:border-box; -moz-box-sizing:border-box; -webkit-box-sizing:border-box;}
+	.option_layer_cont .layer_close{top:14px; right:14px;}
+	.option_layer_cont .option_layer_scroll{height:340px;}
+	.option_layer_cont h4{padding:0 0 10px;}
+	.option_layer_cont .option_tit_box dt{margin:0; width:20%;}
+	.option_layer_cont .option_tit_box dt img{width:100%; height:auto;}
+	.option_layer_cont .option_tit_box dd{margin:10px 0 0 24%; padding-bottom:0; border-bottom:none;}
+	.option_layer_cont .option_select_box .option_chosen{margin:10px 0 0 0; padding:0;}
+	.option_chosen dl{padding:10px 0 0 0;}
+	.option_chosen dl dt{width:30%;}
+	.option_chosen dl dd{width:70%;}
+	.option_chosen select{width:100%;}
+	.option_layer_cont .item_choice_list .cart_prdt_name{width:auto; font-size:12px;}
+	.option_layer_cont .item_choice_list .cart_prdt_name + td{width:140px;}
+	.option_layer_cont .item_choice_list .count{padding:0 6px;}
+	.option_layer_cont .item_choice_list .item_choice_price{width:160px; font-size:12px;}
+	.option_layer_cont .btn_gray_list .btn_gray_small{min-width:102px; margin-bottom:5px;}
+
+	.delivery_add_layer .layer_wrap_cont{width:92%; left:4% !important; box-sizing:border-box; -moz-box-sizing:border-box; -webkit-box-sizing:border-box;}
+	.delivery_add_layer .left_table_type th{width:30%;}
+	.delivery_add_layer .left_table_type td{width:70%;}
+	.delivery_add_layer .left_table_type input{width:100%;}
+	#contents .delivery_add_layer .member_address .address_postcode input{width:47%;}
+
+	.order_view_info .mypage_table_type .table_left th{width:30%; padding:15px 10px 14px;}
+	.order_view_info .mypage_table_type .table_left td{width:70%;}
+
+	.layer_wrap.add_goods_layer { width:100% !important; }
+
+	/* 고객센터 */
+	.body-service .side_cont{display:none;}
+	.body-service.body-index .side_cont{display:block; float:none; width:100%;}
+	.body-service.body-index .side_cont .sub_menu_box{min-height:auto; padding:0;}
+	.body-service.body-index #contents .sub_content {padding:0;}
+	.body-service.body-index .side_cont .info_box { padding: 0; margin-bottom: 30px;}
+	.side_cont .info_box dl{margin: 15px 0 0 0 !important;}
+	.body-service #contents .sub_content > .side_cont + .content{float:none; width:100%; padding:0 4% 20px; box-sizing:border-box; -moz-box-sizing:border-box; -webkit-box-sizing:border-box;}
+
+	.body-service .side_cont .sub_menu_box h2{text-align:center; font-size:15px; padding:20px 0 10px; border:none;}
+	.body-service .side_cont .sub_menu_box .sub_menu{font-size:0; margin-top: 30px;}
+	.body-service .side_cont .sub_menu_box .sub_menu li:first-child{margin-left:0;}
+	.body-service .side_cont .sub_menu_box .sub_menu li{padding:0;width: 100%; display: inline-block; vertical-align: top; background: none; cursor: pointer;}
+	.body-service .side_cont .sub_menu_box .sub_menu a{display:block; font-size:16px; border:0px solid #ddd; text-align:left; font-weight: 500; padding: 8px 0 15px 0;}
+
+	.date_check_box{padding:10px; padding-right:5px;}
+	.body-faq .date_check_box{padding:10px;}
+	.date_faq_list{display:block; width:100%; font-size:0;}
+	.date_faq_list h2{font-size:14px;}
+	.date_faq_list .btn_date_check{width:100%; min-width:auto; height: 35px;}
+	.date_faq_txt{display:block; width:100%; padding:10px 0; border:none;}
+	.date_faq_txt strong{display:inline-block;}
+	.date_check_box h3{float:none; padding:0 0 5px;}
+	.date_check_box .date_check_list{float:none; padding:0 0 5px; overflow: hidden; clear: both;}
+	.date_check_box .date_check_list button:first-child{margin:0;}
+	.date_check_box .date_check_list button{width:16.6%;}
+	.mypage_cont .btn_date_check,
+	.btn_date_check{min-width:auto; width:30%;}
+	.date_check_calendar{width:68%; margin:0;}
+	.date_check_calendar .anniversary{ width:45%;}
+	.btn_right_box .btn_write{top:0;}
+
+	.board_zone_sec{padding:0;}
+	.board_zone_tit{padding:0 0 10px; margin:0;}
+	.board_zone_tit h2{font-size:18px;}
+	.board_list_table th{padding:8px;}
+	.board_list_table th:first-child{width:14%}
+	.board_list_qa .board_list_table th:nth-child(3){width:50%}
+	.board_list_qa .board_list_table th:nth-child(3){width:60%}
+	.board_list_qa .board_list_table th:last-child{width:20%}
+	.board_list_qa .board_list_table th:nth-child(2),
+	.board_list_qa .board_list_table td:nth-child(2),
+	.board_list_table colgroup col:nth-child(4),
+	.board_list_table colgroup col:nth-child(5),
+	.board_list_table colgroup col:nth-child(6),
+	.board_list_table th:nth-child(4),
+	.board_list_table th:nth-child(5),
+	.board_list_table th:nth-child(6),
+	.board_list_table td:nth-child(4),
+	.board_list_table td:nth-child(5),
+	.board_list_table td:nth-child(6){display:none;}
+	.board_list_qa .board_list_table th:nth-child(4),
+	.board_list_qa .board_list_table td:nth-child(4){display:table-cell;}
+
+	.board_zone_sec + .board_zone_cont, 
+	.board_zone_cont + .board_zone_cont{margin:25px 0 0 0;}
+
+	.board_list_gallery ul li{width:50% !important; vertical-align:top;}
+	.board_list_gallery ul li .gallery_cont{}
+	.board_list_gallery ul li:nth-child(odd) .gallery_cont{}
+
+	.board_view_content .seem_cont img{width:100%; display:block;}
+
+	@media all and (max-width:768px) {
+		.board_list_gallery ul li{width: 100% !important;}
+	}
+
+	@media all and (max-width:500px) {
+		.tabmenu ul li a{font-size: 12px !important;}
+		.board_list_gallery ul li{margin-bottom: 30px;}
+	}
+
+	/* 마이페이지 */
+	.body-mypage .side_cont{display:none;}
+	.body-mypage.body-index .side_cont{display:block; float:none; width:100%;}
+	.body-mypage.body-index .side_cont .sub_menu_box{min-height:auto; padding:0;}
+	.body-mypage.body-index #contents .sub_content {padding:0;}
+	.body-mypage #contents .sub_content > .side_cont + .content{float:none; width:100%; padding:0 4% 20px; box-sizing:border-box; -moz-box-sizing:border-box; -webkit-box-sizing:border-box;}
+
+	/* 마이 정보 */
+	.mypage_top_txt { display:block; width:100%; }
+	.mypage_top_wallet { display:block; width:100%; }
+	.mypage_top_wallet ul { padding:20px 10px; box-sizing:border-box; }
+	.mypage_top_wallet li span img { width:50px; }
+	.mypage_top_wallet li em { padding:7px 0 5px; font-size:12px; }
+	.mypage_top_wallet li span a,
+	.mypage_top_wallet li span a strong { font-size:12px; }
+	#wrap .ly_wrap.grade_layer { left:-100px; }
+
+	.body-mypage .side_cont .sub_menu_box h2{text-align:center; font-size:15px; padding:20px 0 10px; border:none; display: none;}
+	.body-mypage .side_cont .sub_menu_box .sub_menu_mypage{margin:0; padding:10px 4%; font-size:0;}
+	.body-mypage .side_cont .sub_menu_box .sub_menu_mypage li{ margin:0; font-size:16px; width:100%; display:inline-block; vertical-align:top; background:none; cursor: pointer;}
+	.body-mypage .side_cont .sub_menu_box .sub_menu_mypage a{display:block; padding:10px 0; font-size:14px; border-bottom: 1px solid #f4f4f4; text-align:left; text-indent:0; color: #777;}
+	.body-mypage .side_cont .sub_menu_box .sub_menu_mypage .sub_depth1{margin-bottom: 20px; display: none;}
+	.body-mypage .side_cont .sub_menu_box .sub_menu_mypage .sub_depth1 li{display:inline-block; vertical-align:top; width:100%;}
+	.body-mypage .side_cont .sub_menu_box .sub_menu_mypage .sub_depth1 li:nth-child(odd){margin-left:0;}
+
+	.mypage_top_info{box-sizing:border-box; -moz-box-sizing:border-box; -webkit-box-sizing:border-box;}
+	.mypage_order_info_cont{padding:15px 0;}
+	.mypage_order_info_cont ol,
+	.mypage_order_info_cont .order_case_list{width:100%; display:block;}
+	.mypage_order_info_cont ol li:nth-child(4){padding-left:10px; background:none;}
+	.mypage_order_info_cont .order_case_list ul{margin-top:10px; border-top:1px solid #ddd; width:85%;}
+
+	.mypage_table_type table colgroup col:nth-child(3),
+	.mypage_table_type table colgroup col:nth-child(4),
+	.mypage_table_type table colgroup col:nth-child(5),
+	.mypage_lately_info_cont .mypage_table_type th:nth-child(3),
+	.mypage_lately_info_cont .mypage_table_type th:nth-child(4),
+	.mypage_lately_info_cont .mypage_table_type th:nth-child(5),
+	.mypage_lately_info_cont .mypage_table_type td:nth-child(3),
+	.mypage_lately_info_cont .mypage_table_type td:nth-child(4),
+	.mypage_lately_info_cont .mypage_table_type td:nth-child(5){display:none;}
+	.mypage_lately_info .btn_board_more{position: static; border:1px solid #ddd; padding:5px; display:inline-block; margin:5px 0 0 0;}
+
+	.mypage_lately_goods .mypage_zone_tit{margin:0 0 10px;}
+	.mypage_lately_goods .goods_list_cont ul li{width:50% !important;}
+	.mypage_lately_goods .goods_list_cont ul li .item_photo_box{display:block !important; border:1px solid #ddd;}
+	.mypage_lately_goods .goods_list_cont ul li .item_photo_box a{width:100%; height:120px; overflow: hidden; border:none;}
+	.mypage_lately_goods .goods_list_cont ul li .item_photo_box a > img{width:auto; height:120px; border:none;}
+	.mypage_lately_goods .goods_list_cont ul li:nth-child(3),
+	.mypage_lately_goods .goods_list_cont ul li:nth-child(4){display:none;}
+
+	.hack_out .mypage_unregister .hack_out_list li{width:100%;}
+
+	.board_list_event ul li{height:auto !important;}
+	.board_list_event .board_img img{width:100% !important; height:auto !important;}
+	/* 글쓰기 */
+	.board_write_box{margin:0;}
+	.board_write_table th{width:20%; padding-left:15px;}
+	.board_write_table td{width:80%;}
+	input.text.captcha,
+	.board_write_table td > input{width:100%;}
+	.file_upload_sec .file_text{width:40%;}
+	.capcha_img{width:40%;}
+	.capcha_img img{width:100%;}
+
+	.board_write_popup .board_write_box{margin:0;}
+	.board_write_popup .board_write_table th{width:25%; padding-left:10px;}
+	.board_write_popup .board_write_table td{width:75%;}
+	.board_write_popup input.text.captcha,
+	.board_write_popup .board_write_box .write_title,
+	.board_write_popup .board_write_table td input[type="text"],
+	.board_write_popup .board_write_table td > input,
+	.ly_date_search_list input[type="text"] {width:100%;}
+	.board_write_popup .board_write_table td .file_upload_sec .file_text{width:31%;}
+	.board_write_popup .capcha_img{width:41%;}
+	.board_write_popup .capcha_img img{width:100%;}
+	.board_write_popup .capcha_txt{padding:0 0 0 10px;}
+
+	.board_write_popup .item_photo_box{width:30%; height:auto;}
+	.board_write_popup .item_photo_box img{width:100%; height:auto;}
+	.board_write_popup .item_info_box{width:60%;}
+
+	#ajax-goods-goodsqa-list .qna_table_type colgroup col:nth-child(3),
+	#ajax-goods-goodsqa-list .qna_table_type colgroup col:nth-child(4),
+	#ajax-goods-goodsqa-list .qna_table_type td:nth-child(3),
+	#ajax-goods-goodsqa-list .qna_table_type td:nth-child(4){display:none;}
+	#ajax-goods-goodsqa-list .qna_table_type td:nth-child(5){width:30%;}
+
+	.body-list .board_search_box input[type="text"]{width:30%;}
+	.body-list .sub_content .content,
+	.body-write .sub_content .content,
+	.body-view .sub_content .content{padding:0 4%; box-sizing:border-box; -moz-box-sizing:border-box; -webkit-box-sizing:border-box;}
+
+	/* 찜하기 */
+	.mypage_wish_list .mypage_table_type th:nth-child(3),
+	.mypage_wish_list .mypage_table_type th:nth-child(4),
+	.mypage_wish_list .mypage_table_type th:nth-child(5),
+	.mypage_wish_list .mypage_table_type td:nth-child(3),
+	.mypage_wish_list .mypage_table_type td:nth-child(4),
+	.mypage_wish_list .mypage_table_type td:nth-child(5){display:none;}
+
+	/* 쿠폰 */
+	.mypage_breakdown_tab li { min-width:0; }
+
+	/* 쿠폰존 */
+	.coupon_content h2 { text-align: center; font-size: 15px; padding: 20px 0 10px; border: none; }
+	.coupon_content .cp_list_wrap { margin-top:0; }
+	.coupon_content .cp_list_wrap .cp_list { width:100%; }
+	.coupon_content .cp_list_wrap .cp_list li { float:none; margin:0 auto 50px; }
+	.coupon_content .cp_list_wrap .cp_list li.last { margin:0 auto 50px; }
+	.body-couponzone .side_cont { display:none; }
+	.body-couponzone #contents .sub_content {padding:0;}
+	.body-couponzone #contents .sub_content > .side_cont + .content{float:none; width:100%; padding:0 15px 20px; box-sizing:border-box; -moz-box-sizing:border-box; -webkit-box-sizing:border-box;}
+
+
+	.body-private .content_box,
+	.body-guide .content_box,
+	.body-agreement .content_box,
+	.body-company .content_box { padding:30px 15px; box-sizing:border-box; }
+
+}

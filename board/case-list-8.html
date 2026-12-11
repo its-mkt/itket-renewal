@@ -1,0 +1,2124 @@
+<!doctype html>
+<html lang="ko">
+<head>
+	
+<!--SEO 태그 설정 영역-->
+     
+    <title>구축사례 | HP 워크스테이션·서버·GPU 서버 전문 아이티켓</title>
+    <meta name="description" content="아이티켓(아이티스정보통신) 구축사례. HP 워크스테이션, 서버, GPU 서버 도입과 IT 인프라 운영에 필요한 정보를 제공합니다." />
+    <meta name="keywords" content="구축사례, 아이티켓, 아이티스정보통신, HP 워크스테이션, 서버 구매, GPU 서버, IT 인프라 구축" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="author" content="아이티스정보통신(주) | 아이티켓" />
+    <meta name="csrf-token" content="MTc5Njk2MDI5NjIyMDk1NzQ0MDQ5MDE0MjA4MzI5NjA4OTAxMzIxMDA5" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=yes">
+
+    <meta name="naver-site-verification" content="65dcc613fa75dea3aa286921c285e4c0ca00aa0a" />
+    <!-- 회사 정보 구조화 데이터 (2026-11-11) -->
+    
+
+		<!-- OG Tags (페이지별 조건 분기) : 2026-11-12 개편
+	     - 아래 목록에 있는 페이지: 직접 쓴 og/twitter 태그만 출력 (snsShareMetaTag 미출력 → og 태그 중복 방지)
+	     - 목록에 없는 페이지(상품·카테고리·게시판 등): 고도몰 오픈그래프 설정(snsShareMetaTag) 그대로 출력
+	     - 새 랜딩 추가 시: 아래 블록 하나를 복사해 gCurrentPageName·주소·문구만 바꿔서 맨 아래 기본값(snsShareMetaTag) 분기 바로 위에 추가 -->
+
+
+	<meta property="og:type" content="website">
+	<meta property="og:title" content="아이티켓">
+	<meta property="og:image" content="https://www.itket.com/data/common/snsRepresentImage.jpg?v=1692169692">
+	<meta property="og:url" content="https://www.itket.com/board/list.php?bdId=Constructioncase&amp;category=UPS(%EA%B8%B0%ED%83%80)">
+	<meta property="og:description" content="서버·워크스테이션·PC·스토리지부터 네트워크·솔루션까지 IT 인프라 &amp; 솔루션 전문쇼핑몰">
+	<meta property="og:locale" content="ko_KR">
+	<meta property="og:image:width" content="700">
+	<meta property="og:image:height" content="700">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="아이티켓">
+	<meta name="twitter:image" content="https://www.itket.com/data/common/snsRepresentImage.jpg?v=1692169692">
+	<meta name="twitter:description" content="서버·워크스테이션·PC·스토리지부터 네트워크·솔루션까지 IT 인프라 &amp; 솔루션 전문쇼핑몰">
+
+	
+
+    <link rel="icon" href="/data/common/favicon.ico" type="image/x-icon" />
+
+    <link type="text/css" rel="stylesheet" href="/data/skin/front/designbook_air_RES/css/reset.css?ts=1765766510">
+    <link type="text/css" rel="stylesheet" href="/data/skin/front/designbook_air_RES/css/common/common.css?ts=1770705568">
+    <link type="text/css" rel="stylesheet" href="/data/skin/front/designbook_air_RES/css/common/layer/layer.css?ts=1790584288">
+    <link type="text/css" rel="stylesheet" href="/data/skin/front/designbook_air_RES/css/layout/layout.css?ts=1768974391">
+    <link type="text/css" rel="stylesheet" href="/data/skin/front/designbook_air_RES/css/goods/list.css?ts=1765766510">
+	<link type="text/css" rel="stylesheet" href="/data/skin/front/designbook_air_RES/css/button.css?ts=1765766509">
+    <link type="text/css" rel="stylesheet" href="/data/skin/front/designbook_air_RES/css/board/board.css?ts=1796264885" />
+    <link type="text/css" rel="stylesheet" href="/data/skin/front/designbook_air_RES/js/jquery/chosen/chosen.css?ts=1770705555" />
+    <link type="text/css" rel="stylesheet" href="/data/skin/front/designbook_air_RES/css/custom.css?ts=1765766509" />
+
+    <!-- FONT -->
+	<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100;300;400;500;700;900&family=Roboto:wght@100;300;400;500;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" type="text/css" href="https://fastly.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+
+    <!-- CSS -->
+    <link type="text/css" rel="stylesheet" href="/data/skin/front/designbook_air_RES/_dbook/css/_reset.css?ts=1765766479" />
+    <link type="text/css" rel="stylesheet" href="/data/skin/front/designbook_air_RES/_dbook/css/liven-theme.css?ts=1765766478" />
+    <link type="text/css" rel="stylesheet" href="/data/skin/front/designbook_air_RES/_dbook/css/responsive.css?ts=1765766478" />
+    <link type="text/css" rel="stylesheet" href="/data/skin/front/designbook_air_RES/_dbook/css/dbook.css?ts=1794805087" />
+
+    <!-- Add style : start -->
+    <link type="text/css" rel="stylesheet" href="/data/skin/front/designbook_air_RES/css/plugins/bootstrap-datetimepicker.min.css" />
+    <link type="text/css" rel="stylesheet" href="/data/skin/front/designbook_air_RES/css/plugins/bootstrap-datetimepicker-standalone.css" />
+    <!-- Add style : end -->
+
+  
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <![if gt IE 8]>
+    
+    <![endif]>
+    
+    
+	
+
+	<!-- JS.swiper -->
+    <link rel="stylesheet" type="text/css" href="/data/skin/front/designbook_air_RES/_dbook/css/lib/swiper.min.css">
+    
+	<!-- JS.cycle2 -->
+	
+	
+	
+	
+	<!-- JS.cookie -->
+	
+	
+	<!-- JS -->
+	
+
+    
+
+    
+
+    <!-- Add script : start -->
+    
+    
+    
+    
+    
+    <!-- Add script : end -->
+
+    
+
+    <style type="text/css">
+        body {
+        }
+
+        /* body > #wrap > #header_warp : 상단 영역 */
+        #header_warp {
+        }
+
+        /* body > #wrap > #container : 메인 영역 */
+        #container {
+        }
+
+        /* body > #wrap > #footer_wrap : 하단 영역 */
+        #footer_wrap {
+        }
+    </style>
+
+    
+
+<link rel="canonical" href="https://www.itket.com/board/list.php?bdId=Constructioncase&category=UPS%28%EA%B8%B0%ED%83%80%29">
+
+
+    
+	
+
+	<!-- Google tag (gtag.js) -->
+    
+    
+	<!-- OpenAI ChatGPT 광고 픽셀: 광고 클릭 유입(주소에 oppref)일 때만 실행해 클릭 정보를 쿠키에 저장 (전환 전송은 dbk/dbk_estimate_complete.html).
+	     이 픽셀은 자동 매칭으로 입력칸을 읽을 수 있어, 일반 방문자와 이후 페이지에서는 실행하지 않음. 고도몰 치환 방지를 위해 중괄호 뒤 줄바꿈 -->
+	
+	<!-- 유입경로 저장: 외부에서 들어올 때마다 최신 경로로 갱신, 직접 방문은 기존 값을 덮어쓰지 않음 (견적요청 시 구글 시트 I열로 전송) -->
+	
+</head>
+
+<body class="body-board body-list pc" oncontextmenu="return false" >
+
+
+<!-- naver tag -->
+
+
+
+<div class="top_area"></div>
+<div id="wrap">
+
+    <div id="header_warp">
+<style>
+#cusChannel {
+    position: fixed;
+    bottom: 20px;
+    right: 24px;
+    z-index: 100000000;
+    background: url(/data/common/channel_green_2025.png) no-repeat center / contain;
+    width: 56px;
+    height: 56px;
+    transform: scale(1);
+    opacity: 1;
+    transition: 0.3s all;
+    pointer-events: auto;
+    margin: 0;
+
+    animation: channelJump 3s cubic-bezier(.28,.84,.42,1) infinite;
+}
+
+@keyframes channelJump {
+    0%   { transform: translateY(0) scale(1); }
+    20%  { transform: translateY(-4px) scale(1.05); }  /* 점프 정점 */
+    40%  { transform: translateY(0) scale(1); }         /* 착지 */
+    55%  { transform: translateY(-2px) scale(1.03); }   /* 작은 튕김 */
+    70%  { transform: translateY(0) scale(1); }
+    100% { transform: translateY(0) scale(1); }
+}
+
+	
+	#cusChannel.on {
+	transform: scale(0.8);
+    opacity: 0;
+    pointer-events: none;
+	}
+
+    .top-account{position: relative; top: 3px;}
+    .mypage:hover .mypage-sub{display: block;}
+    .mypage-sub:hover{display: block;}
+
+    @media all and (max-width:768px){
+        #cusChannel{width: 90px; right: 0; bottom: 10px;}
+
+        .sticky-button .fixed_btn:nth-child(1){bottom: 250px;}
+        .sticky-button .fixed_btn:nth-child(2){bottom: 190px;}
+        .sticky-button .fixed_btn:nth-child(3){bottom: 130px;}
+    }
+
+    .hpe_logo{position: absolute; left: 250px;}
+
+</style>
+
+	
+
+
+	
+
+<div id="header">
+	<div class="header-wrap">
+		<div class="header-inner">
+			<div class="header-top">
+				<!-- 로고 -->
+				<div class="top-logo">
+					<div class="pc-view">
+<a href="../main/index.php" ><img  src="__LOCAL__/assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/ad17c6ae9932e5667a3f4dee44d996a4_13667.png"  alt="상단 로고" title="상단 로고"   /></a>					</div>
+					<div class="mo-view">
+						<span><a href="../main/index.php" ><img  src="__LOCAL__/assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/ad17c6ae9932e5667a3f4dee44d996a4_13667.png"  alt="상단 로고" title="상단 로고"   /></a></span>
+					</div>
+				</div>
+                <div class="visitor-stat-container">
+                    <div class="v-group">
+                        <span class="v-label">TODAY</span>
+                        <span class="v-count" id="todayVisit">-</span>
+                    </div>
+                    <!-- total 없애놨음
+                    <i class="v-divider"></i>
+                    <div class="v-group">
+                        <span class="v-label">TOTAL</span>
+                        <span class="v-count" id="totalVisit">-</span>
+                    </div>
+                    -->
+                </div>
+
+                
+                <!-- <div class="hpe_logo"><img src="__LOCAL__/assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/top_hpe_eteverse.png" alt=""></div> 25.12.17 미노출 수정 -->
+				<div class="header-main">
+					<!-- category -->
+					<div id="category">
+						<!-- 전체 카테고리 레이어 팝업 -->
+						<style>
+	.gnb_allmenu_box > ul{padding: 0 !important;}
+	.add-box{}
+	.add-box ul{}
+	.add-box ul li{font-size: 16px; color: #333; font-weight: bold; padding: 10px; width: 90%; margin: 0 auto; border-bottom: 1px solid #f4f4f4; border-bottom: 1px solid #f4f4f4; box-sizing: border-box; font-family: pretendard;}
+	.add-box ul li a{}
+
+	.sub_depth1{display: none;}
+	.sub_depth2{display: none;}
+	.sub_depth3{display: none;}
+	.sub_depth4{display: none;}
+
+	.dbk_btn_m{background-color: #0099ff;}
+	.dbk_btn_m a{color: #fff;}
+</style>
+
+
+<div class="mo-view">
+	<div class="gnb_allmenu_wrap">
+		<div class="side-top">
+			<ul>
+				<li><a href="../member/login.php">로그인</a></li>
+				<li><a href="../member/join_method.php">회원가입</a></li>
+				<li><a href="../order/cart.php">장바구니</a></li>
+			</ul>
+		</div>
+		<div class="add-box">
+			<ul>
+				<li class="dbk_btn_m"><a href="https://www.itket.com/dbk/dbk_estimate_list.php?page=1&ptype=e">견적요청</a></li>
+			</ul>		
+			<!-- HP AI Station 랜딩 바로가기 (sub_depth0 밖에 두어야 펼침 스크립트에 막히지 않고 바로 이동) 26.11.25 -->
+			<ul>
+				<li><a href="https://www.itket.com/ws/ai_station.php">HP AI Station</a></li>
+			</ul>
+			<ul class="sub_depth0">
+				<li><a href="">제품</a>
+					<ul class="sub_depth1">
+						<li><a href="https://www.itket.com/gpu/gpu_main_intro.php">GPU서버/AI서버 전용관</a></li>
+						<li><a href="https://www.itket.com/ws/ws_intro.php">워크스테이션</a></li>
+						<li><a href="https://www.itket.com/hp/hp_intro.php">데스크탑/노트북/모니터</a></li>
+						<li><a href="https://www.itket.com/nb/hp_5g_notebook.php#5g">5G 특화망 AI 노트북</a></li>
+						<li><a href="https://www.itket.com/nb/hp_5g_notebook.php#ai">기업용 AI 노트북</a></li>
+						<li><a href="https://www.itket.com/server/server_intro.php">서버/주변장치</a></li>
+						<li><a href="https://www.itket.com/storage/storage_intro.php">스토리지</a></li>
+						<li><a href="https://www.itket.com/sw/sw_intro.php">소프트웨어</a></li>
+						<li><a href="https://www.itket.com/lg/lg_intro.php">LG전자칠판/사이니지</a></li>
+						<li><a href="https://www.itket.com/connexion/connexion_intro.php">3Dconnexion(CAD/SPACE)</a></li>
+						<li><a href="https://www.itket.com/ups/ups_intro.php">UPS(무정전전원공급장치)</a></li>
+						<li><a href="https://www.itket.com/ls/ls_intro.php">리스(Lease)</a></li>
+					</ul>
+				</li>
+			</ul>
+		</div>
+		<div class="add-box">
+			<ul class="sub_depth0">
+				<li><a href="https://www.itket.com/sol/sol_intro.php">솔루션</a>
+					<ul class="sub_depth1">
+						<li><a href="https://www.itket.com/sol/sol_intro.php">솔루션 전체</a></li>
+						<li><a href="https://www.itket.com/sol/hp_wxp.php">HP WXP</a></li>
+						<li><a href="https://www.itket.com/vc/vc_intro.php">화상회의</a></li>
+						<li><a href="https://www.itket.com/rs/rs_intro.php">이중화</a></li>
+						<li><a href="https://www.itket.com/fire/fw_intro.php">네트워크&#47;방화벽</a></li>
+						<li><a href="/backup/backup_intro.php">백업 솔루션</a></li>
+						<li><a href="/sw/sw_intro.php">소프트웨어</a></li>
+						<li><a href="https://www.itket.com/goods/goods_list.php?cateCd=015009">가상화 솔루션</a></li>
+					</ul>
+				</li>
+			</ul>		
+			<ul class="sub_depth0">
+				<li><a href="https://www.itket.com/smb/smb_package.php">중소기업 전용관</a>
+					<ul class="sub_depth1">
+						<li><a href="https://www.itket.com/smb/ransomeware_package.php">랜섬웨어 패키지</a></li>
+						<li><a href="https://www.itket.com/goods/goods_list.php?cateCd=015018005">OA 패키지</a></li>
+						<li><a href="https://www.itket.com/maint/consulting_intro.php">중소기업 컨설팅</a></li>
+						<li><a href="https://www.itket.com/ws/ai_station.php">HP AI Station</a></li>
+
+					</ul>
+				</li>
+			</ul>
+			<ul class="sub_depth0">
+				<li><a href="https://www.itket.com/demo/demo_intro.php">서비스</a>
+					<ul class="sub_depth1">
+						<li><a href="https://www.itket.com/demo/demo_intro.php">데모장비 지원</a></li>
+						<li><a href="https://www.itket.com/maint/maint_intro.php">유지보수</a></li>
+					</ul>
+				</li>
+			</ul>
+			<ul class="sub_depth0">
+				<li><a href="">고객지원</a>
+					<ul class="sub_depth1">
+						<li><a href="https://www.itket.com/board/list.php?bdId=notice">공지사항</a></li>
+						<li><a href="https://www.itket.com/board/list.php?bdId=event&period=current">프로모션</a></li>
+						<li><a href="https://www.itket.com/board/list.php?bdId=Constructioncase">구축사례</a></li>
+						<li><a href="https://www.itket.com/board/list.php?bdId=docuread">자료실</a></li>
+						<li><a href="https://www.itket.com/board/list.php?bdId=news">뉴스레터</a></li>
+						<li><a href="https://blog.naver.com/PostList.naver?blogId=itketblog&from=postList&categoryNo=8">기업소식</a></li>
+					</ul>
+				</li>
+			</ul>
+			
+			<ul class="sub_depth0">
+				<li><a href="https://www.itket.com/company/ceo.php">회사소개</a>
+					<ul class="sub_depth1">
+						<li><a href="https://www.itket.com/company/ceo.php">CEO인사말</a></li>
+						<li><a href="https://www.itket.com/company/philosophy.php">경영이념</a></li>
+						<li><a href="https://www.itket.com/company/history.php">기업연혁</a></li>
+						<li><a href="https://www.itket.com/company/Company.php">조직/문의</a></li>
+						<li><a href="https://www.itket.com/company/award.php">인증/수상</a></li>
+						<li><a href="https://www.itket.com/board/list.php?bdId=jobsearch">인재채용</a></li>
+					</ul>
+				</li>
+			</ul>
+		</div>
+		<!-- 마이 메뉴 -->
+		<div class="side-myshop">
+			<ul>
+				<li><a href="../mypage/index.php">마이페이지</a></li>
+				<li><a href="../mypage/order_list.php">주문조회</a></li>
+				<!--<li><a href="../board/list.php?bdId=goodsqa">Q&A</a></li>-->
+				<li><a href="../mypage/wish_list.php">찜리스트</a></li>
+			</ul>
+		</div>
+
+	</div>
+</div>
+						<!--// 전체 카테고리 레이어 팝업 -->
+						
+						<!-- 사이드 카테고리 출력 시작-->
+						<style>
+	.dbk_Btn .dbk_Btn{position: relative;}
+	.dbk_Btn .dbk_coupon{width: 40px; position: absolute; top: 75px; right: 0px; background-color: #f4f4f4; padding: 10px; border-radius: 10px;  animation: bounceMove 1s ease-in-out infinite; opacity: 0; transition: opacity 0.3s ease;}
+	.dbk_Btn:hover .dbk_coupon{opacity: 1 !important;}
+	.dbk_Btn .dbk_coupon img{width: 100%;}
+	@keyframes bounceMove{
+		0%{transform: translateY(0);}
+		50%{transform: translateY(-10px);}
+		100%{transform: translateY(0);}
+	}
+
+	.dbk_aistation .dbk_aistation{position: relative;}
+	.dbk_aistation .dbk_ai{width: 40px; position: absolute; top: 75px; right: 18px; background-color: #f4f4f4; padding: 10px; border-radius: 10px;  animation: bounceMove 1s ease-in-out infinite; opacity: 0; transition: opacity 0.3s ease;}
+	.dbk_aistation:hover .dbk_ai{opacity: 1 !important;}
+	.dbk_aistation .dbk_ai img{width: 100%;}
+
+	/* [추가 26.09.30] HP AI Station 메뉴 강조 — 흐르는 그라데이션 글자 */
+	.cate-menu > li.dbk_aistation > a{
+		position: relative !important;
+		background: linear-gradient(90deg, currentColor 0%, #38bdf8 25%, #818cf8 50%, currentColor 75%, currentColor 100%) !important;
+		background-size: 300% 100% !important;
+		-webkit-background-clip: text !important;
+		background-clip: text !important;
+		-webkit-text-fill-color: transparent !important;
+		font-weight: 700 !important;
+		animation: aisFlow 4s linear infinite;
+	}
+	@keyframes aisFlow{ to{ background-position: 300% 0; } }
+
+	/* [추가 26.09.30] HP AI Station 메뉴 강조 — NEW 배지 (흐르는 그라데이션) */
+	.cate-menu > li.dbk_aistation > a::after{
+		content: "NEW";
+		position: absolute; top: 50%; right: -26px; margin-top: -22px;
+		font-size: 9px; font-weight: 700; line-height: 1; letter-spacing: .3px;
+		padding: 3px 5px; border-radius: 6px;
+		background: linear-gradient(90deg, #2f6bea, #00b4ff, #7c5cff, #2f6bea);
+		background-size: 300% 100%;
+		color: #fff; -webkit-text-fill-color: #fff;
+		box-shadow: 0 2px 6px rgba(47, 107, 234, .35);
+		animation: aisBob 1.6s ease-in-out infinite, aisBadgeFlow 3s linear infinite;
+	}
+	@keyframes aisBob{ 0%,100%{ transform: translateY(0); } 50%{ transform: translateY(-3px); } }
+	@keyframes aisBadgeFlow{ to{ background-position: 300% 0; } }
+
+	/* 움직임 줄이기 설정을 켠 사용자는 애니메이션 없이 표시 */
+	@media (prefers-reduced-motion: reduce){
+		.cate-menu > li.dbk_aistation > a,
+		.cate-menu > li.dbk_aistation > a::after{ animation: none !important; }
+	}
+</style>
+
+<div class="sub_menu_box layer_type cate-main"><!-- N : 레이어 타입 : layer_type 추가, 트리형 타입 tree_type 추가 -->
+    <ul class="sub_depth0 sub_menu0 cate-menu">
+		
+		<!-- ai station 랜딩페이지 추가 26.09.28 -->
+		<li class="dbk_aistation"><a href="https://www.itket.com/ws/ai_station.php">HP AI Station</a>
+		<span class="dbk_ai"><img src="__LOCAL__/assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/icon/ai-station.png" alt="dbk_ai"></span>
+		</li>	
+				
+		<li class="group_tit menu-item">
+			<a href="https://www.itket.com/goods/goods_list.php?cateCd=029"><span>제품</span></a>
+			<ul class="sub_depth1">
+				<li class="menu-item"><!-- dbook.fe index 추가 -->
+
+ <!-- 중메뉴 이름 -->
+						<a href="/gpu/gpu_main_intro.php" >GPU서버 / AI서버 전용관</a>
+					<ul class="sub_depth2">
+							<li >
+
+								<a href="../goods/goods_list.php?cateCd=029004" >GPU 갯수별</a>
+								<ul class="sub_depth3">
+									<li >
+
+										<a href="../goods/goods_list.php?cateCd=029004004" >2 GPU</a>
+									</li>
+									<li >
+
+										<a href="../goods/goods_list.php?cateCd=029004003" >4 GPU</a>
+									</li>
+									<li >
+
+										<a href="../goods/goods_list.php?cateCd=029004002" >8 GPU</a>
+									</li>
+									<li >
+
+										<a href="../goods/goods_list.php?cateCd=029004001" >10 GPU</a>
+									</li>
+								</ul>
+							</li>
+							<li >
+
+								<a href="../goods/goods_list.php?cateCd=029008" >브랜드별 GPU서버</a>
+								<ul class="sub_depth3">
+									<li >
+
+										<a href="../goods/goods_list.php?cateCd=029008001" >ASUS</a>
+									</li>
+									<li >
+
+										<a href="../goods/goods_list.php?cateCd=029008005" >Mitac(TYAN)</a>
+									</li>
+								</ul>
+							</li>
+							<li >
+
+								<a href="../goods/goods_list.php?cateCd=029009" >AI 인프라 관리 솔루션</a>
+								<ul class="sub_depth3">
+									<li >
+
+ <!-- 중메뉴 이름 -->
+										<a href="/gpu/gpu_intro.php" >Astrago</a>
+									</li>
+								</ul>
+							</li>
+							<li >
+
+ <!-- 중메뉴 이름 -->
+								<a href="/super/supercomputer.php" >AI 슈퍼컴퓨터</a>
+							</li>
+							<li >
+
+ <!-- 중메뉴 이름 -->
+								<a href="/gpu/ai_server_backup.php" >AI 서버 이미지 백업</a>
+
+							</li>
+					</ul>
+				</li>
+				<li class="menu-item"><!-- dbook.fe index 추가 -->
+
+ <!-- 중메뉴 이름 -->
+						<a href="/ws/ws_intro.php" >[Z by HP] 워크스테이션</a>
+					<ul class="sub_depth2">
+							<li >
+
+								<a href="../goods/goods_list.php?cateCd=018011" >HP AI Station</a>
+								<ul class="sub_depth3">
+									<li >
+
+										<a href="../goods/goods_list.php?cateCd=018011001" >Personal AI Agent</a>
+									</li>
+									<li >
+
+										<a href="../goods/goods_list.php?cateCd=018011002" >Personal AI Station</a>
+									</li>
+									<li >
+
+										<a href="../goods/goods_list.php?cateCd=018011003" >Edge AI Station</a>
+									</li>
+									<li >
+
+										<a href="../goods/goods_list.php?cateCd=018011004" >Enterprise AI Station</a>
+									</li>
+								</ul>
+							</li>
+							<li >
+
+								<a href="../goods/goods_list.php?cateCd=018002" >데스크탑 워크스테이션</a>
+								<ul class="sub_depth3">
+									<li >
+
+										<a href="../goods/goods_list.php?cateCd=018002003" >HP Z1 Tower</a>
+										<ul class="sub_depth4">
+											<li >
+											<a href="../goods/goods_list.php?cateCd=018002003006" >[Z by HP] Z1 Tower G9</a>
+											</li>
+											<li >
+											<a href="../goods/goods_list.php?cateCd=018002003007" >[Z by HP] Z1 Tower G1i</a>
+											</li>
+										</ul>
+									</li>
+									<li >
+
+										<a href="../goods/goods_list.php?cateCd=018002001" >HP Z2 SFF</a>
+										<ul class="sub_depth4">
+											<li >
+											<a href="../goods/goods_list.php?cateCd=018002001011" >[Z by HP] Z2 SFF G1i BTO</a>
+											</li>
+										</ul>
+									</li>
+									<li >
+
+										<a href="../goods/goods_list.php?cateCd=018002011" >HP Z2 Mini</a>
+										<ul class="sub_depth4">
+											<li >
+											<a href="../goods/goods_list.php?cateCd=018002011001" >[Z by HP] Z2 Mini G1a</a>
+											</li>
+											<li >
+											<a href="../goods/goods_list.php?cateCd=018002011002" >[Z by HP] Z2 Mini G1i</a>
+											</li>
+										</ul>
+									</li>
+									<li >
+
+										<a href="../goods/goods_list.php?cateCd=018002004" >HP Z2 Tower</a>
+										<ul class="sub_depth4">
+											<li >
+											<a href="../goods/goods_list.php?cateCd=018002004010" >[Z by HP] Z2 Tower G1i</a>
+											</li>
+										</ul>
+									</li>
+									<li >
+
+										<a href="../goods/goods_list.php?cateCd=018002009" >HP ZCentral 4R</a>
+										<ul class="sub_depth4">
+											<li >
+											<a href="../goods/goods_list.php?cateCd=018002009001" >[Z by HP] ZCentral 4R BASIC</a>
+											</li>
+											<li >
+											<a href="../goods/goods_list.php?cateCd=018002009002" >[Z by HP] ZCentral 4R BEST</a>
+											</li>
+											<li >
+											<a href="../goods/goods_list.php?cateCd=018002009003" >[Z by HP] ZCentral 4R HIGH</a>
+											</li>
+										</ul>
+									</li>
+									<li >
+
+										<a href="../goods/goods_list.php?cateCd=018002005" >HP Z4 Tower</a>
+										<ul class="sub_depth4">
+											<li >
+											<a href="../goods/goods_list.php?cateCd=018002005006" >[Z by HP] Z4 G5 Tower BTO</a>
+											</li>
+											<li >
+											<a href="../goods/goods_list.php?cateCd=018002005007" >[Z by HP] Z4 G5 Tower BASIC</a>
+											</li>
+											<li >
+											<a href="../goods/goods_list.php?cateCd=018002005008" >[Z by HP] Z4 G5 Tower BEST</a>
+											</li>
+											<li >
+											<a href="../goods/goods_list.php?cateCd=018002005009" >[Z by HP] Z4 G5 Tower HIGH</a>
+											</li>
+											<li >
+											<a href="../goods/goods_list.php?cateCd=018002005010" >[Z by HP] Z4 G5 Tower GPGPU</a>
+											</li>
+											<li >
+											<a href="../goods/goods_list.php?cateCd=018002005011" >[Z by HP] Z4 G6i Tower</a>
+											</li>
+										</ul>
+									</li>
+									<li >
+
+										<a href="../goods/goods_list.php?cateCd=018002006" >HP Z6 Tower</a>
+										<ul class="sub_depth4">
+											<li >
+											<a href="../goods/goods_list.php?cateCd=018002006006" >[Z by HP] Z6 G5 Tower BASIC</a>
+											</li>
+											<li >
+											<a href="../goods/goods_list.php?cateCd=018002006007" >[Z by HP] Z6 G5 Tower BEST</a>
+											</li>
+											<li >
+											<a href="../goods/goods_list.php?cateCd=018002006008" >[Z by HP] Z6 G5 Tower HIGH</a>
+											</li>
+											<li >
+											<a href="../goods/goods_list.php?cateCd=018002006009" >[Z by HP] Z6 G5 Tower GPGPU</a>
+											</li>
+											<li >
+											<a href="../goods/goods_list.php?cateCd=018002006010" >[Z by HP] Z6 G5 A Tower BASIC</a>
+											</li>
+											<li >
+											<a href="../goods/goods_list.php?cateCd=018002006011" >[Z by HP] Z6 G5 A Tower BEST</a>
+											</li>
+											<li >
+											<a href="../goods/goods_list.php?cateCd=018002006012" >[Z by HP] Z6 G5 A Tower HIGH</a>
+											</li>
+											<li >
+											<a href="../goods/goods_list.php?cateCd=018002006013" >[Z by HP] Z6 G5 A Tower GPGPU</a>
+											</li>
+										</ul>
+									</li>
+									<li >
+
+										<a href="../goods/goods_list.php?cateCd=018002007" >HP Z8 Tower</a>
+										<ul class="sub_depth4">
+											<li >
+											<a href="../goods/goods_list.php?cateCd=018002007007" >[Z by HP] Z8 G5 Tower BASIC</a>
+											</li>
+											<li >
+											<a href="../goods/goods_list.php?cateCd=018002007008" >[Z by HP] Z8 G5 Tower BEST</a>
+											</li>
+											<li >
+											<a href="../goods/goods_list.php?cateCd=018002007009" >[Z by HP] Z8 G5 Tower HIGH</a>
+											</li>
+											<li >
+											<a href="../goods/goods_list.php?cateCd=018002007010" >[Z by HP] Z8 G5 Tower GPGPU</a>
+											</li>
+											<li >
+											<a href="../goods/goods_list.php?cateCd=018002007011" >[Z by HP] Z8 Fury G5 BASIC</a>
+											</li>
+											<li >
+											<a href="../goods/goods_list.php?cateCd=018002007012" >[Z by HP] Z8 Fury G5 BEST</a>
+											</li>
+											<li >
+											<a href="../goods/goods_list.php?cateCd=018002007013" >[Z by HP] Z8 Fury G5 HIGH</a>
+											</li>
+											<li >
+											<a href="../goods/goods_list.php?cateCd=018002007006" >[Z by HP] Z8 Fury G5 GPGPU</a>
+											</li>
+											<li >
+											<a href="../goods/goods_list.php?cateCd=018002007014" >[Z by HP] Z8 Fury G6i Tower</a>
+											</li>
+										</ul>
+									</li>
+									<li >
+
+										<a href="../goods/goods_list.php?cateCd=018002012" >HP ZGX Nano G1n AI Station</a>
+									</li>
+									<li >
+
+										<a href="../goods/goods_list.php?cateCd=018002013" >HP ZGX Fury G1n AI Station</a>
+									</li>
+									<li >
+
+										<a href="../goods/goods_list.php?cateCd=018002010" >워크스테이션 단종제품</a>
+									</li>
+								</ul>
+							</li>
+							<li >
+
+								<a href="../goods/goods_list.php?cateCd=018003" >모바일 워크스테이션</a>
+								<ul class="sub_depth3">
+									<li >
+
+										<a href="../goods/goods_list.php?cateCd=018003013" >[Z by HP] ZBook Fury 16</a>
+										<ul class="sub_depth4">
+											<li >
+											<a href="../goods/goods_list.php?cateCd=018003013004" >[Z by HP] ZBook Fury G1i 16</a>
+											</li>
+										</ul>
+									</li>
+									<li >
+
+										<a href="../goods/goods_list.php?cateCd=018003015" >[Z by HP] ZBook Fury 18</a>
+										<ul class="sub_depth4">
+											<li >
+											<a href="../goods/goods_list.php?cateCd=018003015001" >[Z by HP] ZBook Fury G1i 18</a>
+											</li>
+										</ul>
+									</li>
+									<li >
+
+										<a href="../goods/goods_list.php?cateCd=018003014" >[Z by HP] ZBook X (Power)</a>
+										<ul class="sub_depth4">
+											<li >
+											<a href="../goods/goods_list.php?cateCd=018003014001" >[Z by HP] ZBook X G1i</a>
+											</li>
+											<li >
+											<a href="../goods/goods_list.php?cateCd=018003014005" >[Z by HP] ZBook X G2i</a>
+											</li>
+										</ul>
+									</li>
+									<li >
+
+										<a href="../goods/goods_list.php?cateCd=018003016" >[Z by HP] ZBook Ultra</a>
+										<ul class="sub_depth4">
+											<li >
+											<a href="../goods/goods_list.php?cateCd=018003016001" >[Z by HP] ZBook Ultra G1a</a>
+											</li>
+										</ul>
+									</li>
+								</ul>
+							</li>
+							<li >
+
+								<a href="../goods/goods_list.php?cateCd=018010" >워크스테이션 모니터</a>
+								<ul class="sub_depth3">
+									<li >
+
+										<a href="../goods/goods_list.php?cateCd=018010001" >[HP] Series 7 Pro</a>
+									</li>
+								</ul>
+							</li>
+					</ul>
+				</li>
+				<li class="menu-item"><!-- dbook.fe index 추가 -->
+
+ <!-- 중메뉴 이름 -->
+						<a href="/hp/hp_intro.php" >데스크탑 / 노트북 / 모니터</a>
+					<ul class="sub_depth2">
+							<li >
+
+ <!-- 중메뉴 이름 -->
+								<a href="/hp/hp_mini_intro.php" >Mini PC</a>
+								<ul class="sub_depth3">
+									<li >
+
+										<a href="../goods/goods_list.php?cateCd=019019001" >ProDesk Mini</a>
+										<ul class="sub_depth4">
+											<li >
+											<a href="../goods/goods_list.php?cateCd=019019001001" >ProMini 260 G9</a>
+											</li>
+											<li >
+											<a href="../goods/goods_list.php?cateCd=019019001002" >ProMini 4 G1i</a>
+											</li>
+										</ul>
+									</li>
+									<li >
+
+										<a href="../goods/goods_list.php?cateCd=019019003" >EliteDesk Mini</a>
+										<ul class="sub_depth4">
+											<li >
+											<a href="../goods/goods_list.php?cateCd=019019003001" >EliteMini 8 G1i</a>
+											</li>
+										</ul>
+									</li>
+								</ul>
+							</li>
+							<li >
+
+								<a href="../goods/goods_list.php?cateCd=019013" >데스크탑</a>
+								<ul class="sub_depth3">
+									<li >
+
+										<a href="../goods/goods_list.php?cateCd=019013002" >[HP] ProDesk</a>
+									</li>
+									<li >
+
+										<a href="../goods/goods_list.php?cateCd=019013004" >[HP] EliteDesk</a>
+										<ul class="sub_depth4">
+											<li >
+											<a href="../goods/goods_list.php?cateCd=019013004001" >EliteDesk 8 G1i</a>
+											</li>
+											<li >
+											<a href="../goods/goods_list.php?cateCd=019013004002" >EliteDesk 800 G9</a>
+											</li>
+										</ul>
+									</li>
+									<li >
+
+										<a href="../goods/goods_list.php?cateCd=019013005" >[HP] EliteBoard</a>
+									</li>
+									<li >
+
+										<a href="../goods/goods_list.php?cateCd=019013006" >[HP] All in One</a>
+									</li>
+								</ul>
+							</li>
+							<li >
+
+								<a href="../goods/goods_list.php?cateCd=019014" >노트북</a>
+								<ul class="sub_depth3">
+									<li >
+
+										<a href="../goods/goods_list.php?cateCd=019014001" >HP</a>
+										<ul class="sub_depth4">
+											<li >
+											<a href="../goods/goods_list.php?cateCd=019014001001" >[HP] ProBook</a>
+											</li>
+											<li >
+											<a href="../goods/goods_list.php?cateCd=019014001002" >[HP] EliteBook</a>
+											</li>
+											<li >
+											<a href="../goods/goods_list.php?cateCd=019014001007" >[HP] 250/255 시리즈</a>
+											</li>
+										</ul>
+									</li>
+									<li >
+
+ <!-- 중메뉴 이름 -->
+										<a href="https://www.itket.com/nb/hp_5g_notebook.php#5g" >5G 특화망 AI 노트북</a>
+									</li>
+									<li >
+
+ <!-- 중메뉴 이름 -->
+										<a href="https://www.itket.com/nb/hp_5g_notebook.php#ai" >기업용 AI 노트북</a>
+										
+									</li>
+									<li >
+
+										<a href="../goods/goods_list.php?cateCd=019014002" >마이크로소프트</a>
+										<ul class="sub_depth4">
+											<li >
+											<a href="../goods/goods_list.php?cateCd=019014002001" >Surface Pro 10</a>
+											</li>
+											<li >
+											<a href="../goods/goods_list.php?cateCd=019014002002" >Surface Pro 11</a>
+											</li>
+											<li >
+											<a href="../goods/goods_list.php?cateCd=019014002005" >Surface Pro 12</a>
+											</li>
+											<li >
+											<a href="../goods/goods_list.php?cateCd=019014002004" >Surface ACC(악세사리)</a>
+											</li>
+										</ul>
+									</li>
+								</ul>
+							</li>
+							<li >
+
+								<a href="../goods/goods_list.php?cateCd=019015" >모니터</a>
+								<ul class="sub_depth3">
+									<li >
+
+										<a href="../goods/goods_list.php?cateCd=019015002" >[HP] Series 3 Pro</a>
+									</li>
+									<li >
+
+										<a href="../goods/goods_list.php?cateCd=019015003" >[HP] Elite모니터</a>
+									</li>
+									<li >
+
+										<a href="../goods/goods_list.php?cateCd=019015005" >[HP] Series 5 Pro</a>
+									</li>
+								</ul>
+							</li>
+							<li >
+
+								<a href="../goods/goods_list.php?cateCd=019017" >악세서리</a>
+								<ul class="sub_depth3">
+									<li >
+
+										<a href="../goods/goods_list.php?cateCd=019017002" >프린트</a>
+									</li>
+									<li >
+
+										<a href="../goods/goods_list.php?cateCd=019017003" >마우스</a>
+									</li>
+									<li >
+
+										<a href="../goods/goods_list.php?cateCd=019017001" >키보드</a>
+									</li>
+								</ul>
+							</li>
+					</ul>
+				</li>
+				<li class="menu-item"><!-- dbook.fe index 추가 -->
+
+ <!-- 중메뉴 이름 -->
+						<a href="/server/server_intro.php" >서버 / 주변장치</a>
+					<ul class="sub_depth2">
+							<li >
+
+								<a href="../goods/goods_list.php?cateCd=021001" >HPE ProLiant 서버</a>
+								<ul class="sub_depth3">
+									<li >
+
+										<a href="../goods/goods_list.php?cateCd=021001004" >ProLiant Micro서버</a>
+										<ul class="sub_depth4">
+											<li >
+											<a href="../goods/goods_list.php?cateCd=021001004001" >(1Way) MicroServer Gen11</a>
+											</li>
+										</ul>
+									</li>
+									<li >
+
+										<a href="../goods/goods_list.php?cateCd=021001001" >ProLiant ML (Tower형)</a>
+										<ul class="sub_depth4">
+											<li >
+											<a href="../goods/goods_list.php?cateCd=021001001007" >(1Way) ProLiant ML30 Gen11</a>
+											</li>
+											<li >
+											<a href="../goods/goods_list.php?cateCd=021001001005" >(1Way) ProLiant ML110 Gen11</a>
+											</li>
+										</ul>
+									</li>
+									<li >
+
+										<a href="../goods/goods_list.php?cateCd=021001002" >ProLiant DL (Rack형)</a>
+										<ul class="sub_depth4">
+											<li >
+											<a href="../goods/goods_list.php?cateCd=021001002012" >(1Way) HPE DL20 G11</a>
+											</li>
+											<li >
+											<a href="../goods/goods_list.php?cateCd=021001002018" >(1Way) HPE DL145 G11</a>
+											</li>
+											<li >
+											<a href="../goods/goods_list.php?cateCd=021001002013" >(1Way) HPE DL320 G11</a>
+											</li>
+											<li >
+											<a href="../goods/goods_list.php?cateCd=021001002014" >(1Way) HPE DL325 G11</a>
+											</li>
+											<li >
+											<a href="../goods/goods_list.php?cateCd=021001002015" >(2Way) HPE DL360 G11</a>
+											</li>
+											<li >
+											<a href="../goods/goods_list.php?cateCd=021001002016" >(2Way) HPE DL360 G12</a>
+											</li>
+											<li >
+											<a href="../goods/goods_list.php?cateCd=021001002011" >(2Way) HPE DL380 G11</a>
+											</li>
+											<li >
+											<a href="../goods/goods_list.php?cateCd=021001002017" >(2Way) HPE DL380 G12</a>
+											</li>
+										</ul>
+									</li>
+								</ul>
+							</li>
+							<li >
+
+								<a href="../goods/goods_list.php?cateCd=021003" >Dell PowerEdge 서버 (EMC)</a>
+								<ul class="sub_depth3">
+									<li >
+
+										<a href="../goods/goods_list.php?cateCd=021003001" >[EMC] PowerEdge (Tower형)</a>
+										<ul class="sub_depth4">
+											<li >
+											<a href="../goods/goods_list.php?cateCd=021003001003" >(2Way) PowerEdge T560</a>
+											</li>
+											<li >
+											<a href="../goods/goods_list.php?cateCd=021003001006" >(1Way) PowerEdge T160</a>
+											</li>
+											<li >
+											<a href="../goods/goods_list.php?cateCd=021003001007" >(1Way) PowerEdge T360</a>
+											</li>
+										</ul>
+									</li>
+									<li >
+
+										<a href="../goods/goods_list.php?cateCd=021003002" >[EMC] PowerEdge (Rack형)</a>
+										<ul class="sub_depth4">
+											<li >
+											<a href="../goods/goods_list.php?cateCd=021003002014" >(1Way) PowerEdge R260</a>
+											</li>
+											<li >
+											<a href="../goods/goods_list.php?cateCd=021003002019" >(1Way) PowerEdge R360</a>
+											</li>
+											<li >
+											<a href="../goods/goods_list.php?cateCd=021003002015" >(2Way) PowerEdge R450</a>
+											</li>
+											<li >
+											<a href="../goods/goods_list.php?cateCd=021003002022" >(2Way) PowerEdge R570</a>
+											</li>
+											<li >
+											<a href="../goods/goods_list.php?cateCd=021003002017" >(2Way) PowerEdge R660</a>
+											</li>
+											<li >
+											<a href="../goods/goods_list.php?cateCd=021003002020" >(2Way) PowerEdge R760xs</a>
+											</li>
+											<li >
+											<a href="../goods/goods_list.php?cateCd=021003002018" >(2Way) PowerEdge R760</a>
+											</li>
+											<li >
+											<a href="../goods/goods_list.php?cateCd=021003002021" >(8GPU) PowerEdge XE9680</a>
+											</li>
+										</ul>
+									</li>
+								</ul>
+							</li>
+							<li >
+
+								<a href="../goods/goods_list.php?cateCd=021002" >Lenovo ThinkSystem 서버</a>
+								<ul class="sub_depth3">
+									<li >
+
+										<a href="../goods/goods_list.php?cateCd=021002002" >ThinkSystem (Rack형)</a>
+										<ul class="sub_depth4">
+											<li >
+											<a href="../goods/goods_list.php?cateCd=021002002001" >(1WAY) ThinkSystem SR250</a>
+											</li>
+											<li >
+											<a href="../goods/goods_list.php?cateCd=021002002008" >(2WAY) ThinkSystem SR630</a>
+											</li>
+											<li >
+											<a href="../goods/goods_list.php?cateCd=021002002009" >(2WAY) ThinkSystem SR650</a>
+											</li>
+										</ul>
+									</li>
+								</ul>
+							</li>
+							<li >
+
+								<a href="../goods/goods_list.php?cateCd=021011" >주변장치</a>
+								<ul class="sub_depth3">
+									<li >
+
+										<a href="../goods/goods_list.php?cateCd=021011001" >RACK(랙)</a>
+									</li>
+									<li >
+
+										<a href="../goods/goods_list.php?cateCd=021011002" >KVM</a>
+									</li>
+								</ul>
+							</li>
+					</ul>
+				</li>
+				<li class="menu-item"><!-- dbook.fe index 추가 -->
+
+ <!-- 중메뉴 이름 -->
+						<a href="/storage/storage_intro.php" >스토리지</a>
+					<ul class="sub_depth2">
+							<li >
+
+								<a href="../goods/goods_list.php?cateCd=038006" >중견기업 스토리지</a>
+								<ul class="sub_depth3">
+									<li >
+
+										<a href="../goods/goods_list.php?cateCd=038006001" >NetApp 스토리지</a>
+										<ul class="sub_depth4">
+											<li >
+											<a href="../goods/goods_list.php?cateCd=038006001001" >NetApp All Flash</a>
+											</li>
+											<li >
+											<a href="../goods/goods_list.php?cateCd=038006001002" >NetApp Hybrid</a>
+											</li>
+											<li >
+											<a href="../goods/goods_list.php?cateCd=038006001003" >NetApp Backup/DR</a>
+											</li>
+										</ul>
+									</li>
+									<li >
+
+										<a href="../goods/goods_list.php?cateCd=038006003" >HUAWEI 스토리지</a>
+										<ul class="sub_depth4">
+											<li >
+											<a href="../goods/goods_list.php?cateCd=038006003001" >All-Flash Storage</a>
+											</li>
+											<li >
+											<a href="../goods/goods_list.php?cateCd=038006003004" >AI Storage</a>
+											</li>
+											<li >
+											<a href="../goods/goods_list.php?cateCd=038006003005" >Scale-Out Storage</a>
+											</li>
+											<li >
+											<a href="../goods/goods_list.php?cateCd=038006003002" >Hybrid Flash Storage</a>
+											</li>
+											<li >
+											<a href="../goods/goods_list.php?cateCd=038006003006" >Hyper-Converged Infrastructure</a>
+											</li>
+										</ul>
+									</li>
+									<li >
+
+										<a href="../goods/goods_list.php?cateCd=038006004" >HPE MSA 스토리지</a>
+									</li>
+								</ul>
+							</li>
+							<li >
+
+								<a href="../goods/goods_list.php?cateCd=038007" >중소기업 스토리지</a>
+								<ul class="sub_depth3">
+									<li >
+
+										<a href="../goods/goods_list.php?cateCd=038007001" >Synology NAS</a>
+										<ul class="sub_depth4">
+											<li >
+											<a href="../goods/goods_list.php?cateCd=038007001003" >타워형 NAS</a>
+											</li>
+											<li >
+											<a href="../goods/goods_list.php?cateCd=038007001004" >렉형 NAS</a>
+											</li>
+										</ul>
+									</li>
+									<li >
+
+										<a href="../goods/goods_list.php?cateCd=038007002" >QNAP NAS</a>
+										<ul class="sub_depth4">
+											<li >
+											<a href="../goods/goods_list.php?cateCd=038007002002" >SMB NAS</a>
+											</li>
+										</ul>
+									</li>
+								</ul>
+							</li>
+					</ul>
+				</li>
+				<li class="menu-item"><!-- dbook.fe index 추가 -->
+
+ <!-- 중메뉴 이름 -->
+						<a href="/connexion/connexion_intro.php" >3Dconnexion(CAD/SPACE)</a>
+					<ul class="sub_depth2">
+							<li >
+
+								<a href="../goods/goods_list.php?cateCd=031001" >SpaceMouse</a>
+							</li>
+							<li >
+
+								<a href="../goods/goods_list.php?cateCd=031002" >CadMouse</a>
+							</li>
+							<li >
+
+								<a href="../goods/goods_list.php?cateCd=031004" >CadMouse Pad</a>
+							</li>
+							<li >
+
+								<a href="../goods/goods_list.php?cateCd=031005" >Kits</a>
+							</li>
+					</ul>
+				</li>
+				<li class="menu-item"><!-- dbook.fe index 추가 -->
+
+ <!-- 중메뉴 이름 -->
+						<a href="/lg/lg_intro.php" >LG 전자칠판 / 사이니지</a>
+					<ul class="sub_depth2">
+							<li >
+
+								<a href="../goods/goods_list.php?cateCd=032002" >LG 사이니지</a>
+								<ul class="sub_depth3">
+									<li >
+
+										<a href="../goods/goods_list.php?cateCd=032002001" >디지털 사이니지</a>
+									</li>
+									<li >
+
+										<a href="../goods/goods_list.php?cateCd=032002002" >올레드 사이니지</a>
+									</li>
+								</ul>
+							</li>
+							<li >
+
+								<a href="../goods/goods_list.php?cateCd=032001" >LG 전자칠판</a>
+							</li>
+					</ul>
+				</li>
+				<li class="menu-item"><!-- dbook.fe index 추가 -->
+
+ <!-- 중메뉴 이름 -->
+						<a href="/ups/ups_intro.php" >UPS(무정전전원공급장치)</a>
+					<ul class="sub_depth2">
+							<li >
+
+								<a href="../goods/goods_list.php?cateCd=040006" >타워형UPS</a>
+							</li>
+							<li >
+
+								<a href="../goods/goods_list.php?cateCd=040005" >랙장착형UPS</a>
+							</li>
+							<li >
+
+								<a href="../goods/goods_list.php?cateCd=040008" >UPS배터리</a>
+							</li>
+							<li >
+
+								<a href="../goods/goods_list.php?cateCd=040009" >UPS악세서리</a>
+							</li>
+					</ul>
+				</li>
+			</ul>
+		</li>
+
+		<li><a href="https://www.itket.com/sol/sol_intro.php">솔루션</a>
+			<ul class="sub_depth1">
+				
+				<li><a href="https://www.itket.com/sol/hp_wxp.php">HP WXP</a>
+				<li><a href="https://www.itket.com/vc/vc_intro.php">화상회의</a>
+					<ul class="sub_depth2">
+						<li><a href="https://www.itket.com/poly/poly_intro.php">Poly 화상회의 솔루션</a></li>
+					</ul>
+				</li>
+				<li><a href="https://www.itket.com/rs/rs_intro.php">이중화</a>
+					<ul class="sub_depth2">
+						<li><a href="https://www.itket.com/goods/goods_list.php?cateCd=015005010">iTPLEX</a></li>
+						<li><a href="https://www.itket.com/goods/goods_list.php?cateCd=015005005">맨텍 MCCS</a></li>
+						<li><a href="https://www.itket.com/goods/goods_list.php?cateCd=015005007">Rose Datasystems</a></li>
+						<li><a href="https://www.itket.com/goods/goods_list.php?cateCd=015005011">HA_SYS</a></li>
+					</ul>
+				</li>
+				<li><a href="https://www.itket.com/fire/fw_intro.php">네트워크 &#47; 방화벽</a>
+					<ul class="sub_depth2">
+						<li><a href="https://www.itket.com/huawei/huawei_intro.php">화웨이</a></li>
+						<li><a href="https://www.itket.com/goods/goods_list.php?cateCd=015011001">FortiGate</a></li>
+						<li><a href="https://www.itket.com/goods/goods_list.php?cateCd=015011003">PaloAlto</a></li>
+					</ul>
+				</li>
+				<li><a href="/backup/backup_intro.php">백업 솔루션</a>
+					<ul class="sub_depth2">
+						<li><a href="https://www.itket.com/goods/goods_list.php?cateCd=015010002">Veeam</a></li>
+						<li><a href="https://www.itket.com/goods/goods_list.php?cateCd=015010006">COHESITY</a></li>
+						<li><a href="https://www.itket.com/goods/goods_list.php?cateCd=015010001">Arctera</a></li>
+						<li><a href="https://www.itket.com/goods/goods_list.php?cateCd=015010005">CLONIX</a></li>
+					</ul>
+				</li>
+				<li><a href="/sw/sw_intro.php">소프트웨어</a>
+					<ul class="sub_depth2">
+						<li><a href="https://www.itket.com/goods/goods_list.php?cateCd=015017001">보안 소프트웨어</a>
+						<li><a href="https://www.itket.com/goods/goods_list.php?cateCd=015017002">운영체제(OS)</a>
+						<li><a href="https://www.itket.com/goods/goods_list.php?cateCd=015017003">오피스</a>
+						<li><a href="https://www.itket.com/goods/goods_list.php?cateCd=015017004">CAD 소프트웨어</a>
+						<li><a href="https://www.itket.com/goods/goods_list.php?cateCd=015017005">한글과 컴퓨터</a>
+					</ul>
+				</li>
+				</li>
+				
+				<li><a href="https://www.itket.com/goods/goods_list.php?cateCd=015009">가상화 솔루션</a>
+					<ul class="sub_depth2">
+						<li><a href="https://www.itket.com/goods/goods_list.php?cateCd=015009001">VMware</a></li>
+					</ul>
+				</li>
+			</ul>
+		</li>
+		<li><a href="https://www.itket.com/smb/smb_package.php">중소기업 전용관</a>
+			<ul class="sub_depth1">
+				<li><a href="https://www.itket.com/smb/ransomeware_package.php">랜섬웨어 패키지</a></li>
+				<li><a href="https://www.itket.com/goods/goods_list.php?cateCd=015018005">OA 패키지</a></li>
+				<li><a href="https://www.itket.com/maint/consulting_intro.php">중소기업 컨설팅</a></li>
+
+			</ul>
+		</li>
+		<li><a href="https://www.itket.com/demo/demo_intro.php">서비스</a>
+			<ul class="sub_depth1">
+				
+				<li><a href="https://www.itket.com/sol/hp_wxp.php">HP WXP</a>
+				<li><a href="https://www.itket.com/demo/demo_intro.php">데모장비 지원</a></li>
+				<li><a href="https://www.itket.com/maint/maint_intro.php">유지보수</a></li>
+				<li><a href="https://www.itket.com/ls/ls_intro.php">리스</a></li>
+			</ul>
+		</li>
+		<li><a href="https://www.itket.com/board/list.php?bdId=notice">고객지원</a>
+			<ul class="sub_depth1">
+				<li><a href="https://www.itket.com/board/list.php?bdId=notice">공지사항</a></li>
+				<li><a href="https://www.itket.com/board/list.php?bdId=event&period=current">프로모션</a></li>
+				<li><a href="https://www.itket.com/board/list.php?bdId=Constructioncase">구축사례</a></li>
+				<li><a href="https://www.itket.com/board/list.php?bdId=docuread">자료실</a></li>
+				<li><a href="https://www.itket.com/board/list.php?bdId=news">뉴스레터</a></li>
+				<li><a href="https://blog.naver.com/PostList.naver?blogId=itketblog&from=postList&categoryNo=8" target="_blank">기업소식</a></li>
+			</ul>
+		</li>
+		<li class="dbk_Btn">
+			<a href="https://www.itket.com/dbk/dbk_estimate_list.php?page=1&ptype=e">견적요청</a>
+			<span class="dbk_coupon"><img src="__LOCAL__/assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/icon/dbk_coupon.png" alt="dbk_coupon"></span>
+		</li>
+		
+		<li><a href="https://www.itket.com/company/ceo.php">회사소개</a>
+			<ul class="sub_depth1">
+				<li><a href="https://www.itket.com/company/ceo.php">CEO인사말</a></li>
+				<li><a href="https://www.itket.com/company/philosophy.php">경영이념</a></li>
+				<li><a href="https://www.itket.com/company/history.php">기업연혁</a></li>
+				<li><a href="https://www.itket.com/company/Company.php">조직/문의</a></li>
+				<li><a href="https://www.itket.com/company/award.php">인증/수상</a></li>
+				<li><a href="https://www.itket.com/board/list.php?bdId=jobsearch">인재채용</a></li>
+			</ul>
+		</li>
+    </ul>
+</div>
+
+
+
+<!-- //sub_menu_box -->
+						<!-- 사이드 카테고리 출력 끝 -->
+						
+					</div>
+				</div>
+				<div class="header-right">
+					<!-- 검색 레이어 -->
+					<div class="search-layer">
+						<div class="search-close-btn"><span><img src="__LOCAL__/assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/_dbook/img/common/layer_close_btn.png" alt="닫기" /></span></div>
+						<!-- 검색 폼 -->
+						<div class="top_search">
+    <form name="frmSearchTop" id="frmSearchTop" action="../goods/goods_search.php" method="get">
+        <fieldset>
+            <legend>검색폼</legend>
+            <div class="top_search_cont">
+                <div class="top_text_cont">
+                    <input type="text" id="search_form" name="keyword" class="top_srarch_text" title=""  placeholder="" autocomplete="off"/>
+                    <input type="image" src="/data/skin/front/designbook_air_RES/img/common/btn/btn_top_search.png" id="btnSearchTop" class="btn_top_srarch" title="검색" value="검색" alt="검색"/>
+                </div>
+                <!-- //top_text_cont -->
+                <div class="search_cont" style="display:none;">
+                    <input type="hidden" name="recentCount" value="5" />
+
+                    
+<div class="js_recom_box ">
+    <dl>
+        <dt>추천상품</dt>
+        <dd>
+            <div class="recom_item_cont">
+                <!-- //recom_icon_box -->
+                <div class="recom_tit_box">
+                    <a href="../goods/goods_view.php?goodsNo=">
+                    </a>
+                </div>
+                <!-- //recom_tit_box -->
+                <div class="recom_money_box">
+                </div>
+                <!-- //recom_money_box -->
+                <div class="recom_number_box">
+                </div>
+                <!-- //recom_number_box -->
+            </div>
+            <!-- //recom_item_cont -->
+        </dd>
+    </dl>
+</div>
+
+                    <!-- //recom_box -->
+
+                    <div class="recent_box">
+                        <dl class="js_recent_area">
+                            <dt>최근검색어</dt>
+                            <dd>최근 검색어가 없습니다.</dd>
+                        </dl>
+                    </div>
+                    <!-- //recent_box -->
+                    <div class="seach_top_all">
+                        <button type="button" class="btn_top_search_close"><strong>닫기</strong></button>
+                    </div>
+                    <!-- //seach_top_all -->
+
+                </div>
+                <!-- //search_cont -->
+            </div>
+            <!-- //top_search_cont -->
+        </fieldset>
+    </form>
+</div>
+<!-- //top_search -->
+						<!-- 검색 폼 -->
+					</div>
+					<!-- 회원메뉴 -->
+					<div class="top-account">
+						<ul>
+							<li class="search"><a href="#none">검색</a></li>
+							<li class="mypage pc-view display-inline">
+								<a href="../mypage/index.php">마이페이지</a>
+								<div class="mypage-sub">
+									<ul>
+										<li class="log"><a href="../member/login.php">로그인</a></li>
+										<li class="join"><a href="../member/join_method.php">회원가입</a></li>
+										<li><a href="../mypage/index.php">마이페이지</a></li>
+										<li><a href="../order/cart.php">장바구니</a></li>
+										<li><a href="../service/index.php">고객센터</a></li>
+									</ul>
+								</div>
+							</li>
+                            <!-- 전체 카테고리 열기 버튼 -->
+					        <li class="all-btn-open m-view"><div></div></li>
+						</ul>
+						<!-- 멀티상점 선택 -->
+						
+						<!-- 멀티상점 선택 -->
+					</div>
+					
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+
+
+
+
+
+
+
+<!-- //header -->
+    </div>
+    <!-- //header_warp -->
+
+    <div id="container">
+
+
+		<div class="sub_top mo-view">
+			<div class="sub_top_left">
+				<a href="" class="all_page_prev js_bn_back" onclick="history.go(-1);return false;">이전</a>
+			</div>
+			<h2><a href="#none" class="js_page_reload ">목록</a></h2>
+		</div>
+
+        <div id="contents">
+        <!-- 본문 시작 -->
+
+            <!-- //location_wrap -->
+
+            <div class="sub_content">
+                <!-- //side_cont -->
+<style>
+    .board_title{font-size: 38px; font-weight: 700; color: #0e0e0e;}
+    .board_sub_title{font-size: 20px; color: #777; font-weight: 500;}
+    .tabmenu ul{display: flex;}
+    .tabmenu ul li{width: auto; padding: 5px 40px 0 0; margin: 30px 0;}
+    .tabmenu ul li a{font-size: 16px; font-weight: 500; display: block;}
+    .tabmenu ul li a.on{color: #0099ff;}
+
+    .chosen-container{width: auto !important;}
+    .board_search_box #frmList{display: flex; align-items: center; justify-content: end; gap: 10px;}
+
+      body.page-constructioncase .board_list_gallery .board_img{
+        display: block;
+        aspect-ratio: 4 / 3;
+        height: auto;
+      }
+      body.page-constructioncase .board_list_gallery .board_img > a {
+        height: 100%;
+      }
+      body.page-constructioncase .board_list_gallery .board_img > a > img {
+        /* ✅ 원하는 스타일 여기 적용 */
+        border-radius: 0;
+        position: relative;
+        top: 0;
+      }
+
+
+    /*배너 숨김*/
+    .addition_zone{display: none;}
+
+    /*img_위치값 반응형 코드*/
+    .board_view_content .seem_cont img{max-width: 100%;}
+
+    @media all and (max-width:1000px) {
+        #wrap .chosen-single{font-size: 16px; width: 90px;}
+        .btn_board_search{font-size: 16px; width: 25px; height: 25px;}
+        input[type="text"], input[type="password"]{width: 220px; height: 30px; font-size: 16px;}
+    }
+
+    @media all and (max-width:768px) {
+       .content{padding: 10px !important;}
+        .board_title{font-size: 25px; }
+        .board_sub_title{font-size: 16px; margin-top: 0;}
+
+        .board_zone_sec + .board_zone_cont, .board_zone_cont + .board_zone_cont{margin: 0;}
+        .board_zone_tit{padding: 0;}
+
+        .tabmenu ul li{padding: 5px 12px 0 0; margin: 30px 0 20px 0;}
+        .tabmenu ul li a{font-size: 14px;}
+
+        #wrap .chosen-single{width: 70px; font-size: 14px;}
+        .btn_board_search{width: 20px; height: 20px; font-size: 14px;}
+        input[type="text"]{width: 50% !important; height: 30px;}
+        input[type="text"], input[type="password"]{width: 220px; height: 30px; font-size: 14px;}
+
+        body.page-constructioncase .board_list_gallery .board_img{
+        display: block;
+        height: auto;
+      }
+    }
+</style>
+
+<!--이미지 위치값 반응형-->
+
+
+ <!--제목 위 작은 제목(영어로) 자동 바꿈-->
+ 
+
+<!--해당 페이지에 맞게 li color색 변경-->
+
+
+<!--event페이지 필요없는 요소 삭제 (.board_zone_cont)-->
+
+
+<!--유튜브게시판 margin 없애기-->
+
+
+
+
+<!--프로모션 날짜 지났을 때 효과 적용-->
+
+
+  <!--인증/수상 내용만 위에 tabmenu 변경-->
+  
+  <!--인재채용 tabmenu 변경-->
+  
+  <!--인증/수상 필요없는 요소 지우기-->
+  
+
+
+<!--자료실 margin-->
+
+
+<!--인재채용 상단 배너 노출-->
+
+
+
+<!--구축사례 카테고리 탭-->
+
+
+<div class="content">
+    <p class="board_sub_title"></p>
+    <h2 class="board_title">구축사례</h2>
+    <div class="tabmenu">
+        <ul>
+            <li><a href="https://www.itket.com/board/list.php?bdId=notice">공지사항</a></li>
+            <li><a href="https://www.itket.com/board/list.php?bdId=event&period=current">프로모션</a></li>
+            <li><a href="https://www.itket.com/board/list.php?bdId=Constructioncase">구축사례</a></li>
+            <li><a href="https://www.itket.com/board/list.php?bdId=docuread">자료실</a></li>
+            <li><a href="https://www.itket.com/board/list.php?bdId=news">뉴스레터</a></li>
+            <li><a href="https://blog.naver.com/PostList.naver?blogId=itketblog&from=postList&categoryNo=8" target="_blank">기업소식</a></li>
+        </ul>
+    </div>
+<div class="addition_zone">
+	<p><p><br style="clear:both;"> </p></p>
+</div>
+<div class="board_zone_sec">
+	<div class="board_zone_tit">
+		<h2>구축사례</h2>
+	</div>
+
+	
+
+	<div class="board_zone_cont">
+		<div class="board_zone_list">
+			<div class="board_list_gallery">
+				<ul>
+					<li style="width:25%">
+						<div class="gallery_cont">
+							<div class="board_img">
+								<a href="../board/view.php?bdId=Constructioncase&sno=119" onclick="gd_btn_view('Constructioncase',119 , 'y'); return false;">									<img src="__LOCAL__/assets/itketweb.hgodo.com/data/img/아이티켓/게시판/구축사례/2026-08-19-아사히카세이/구축사례_아이티켓 썸네일.jpg" width="178" height="227" class="js_image_load" alt="구축사례_아이티켓 썸네일.jpg"/>
+								</a>
+							</div>
+							<div class="gallery_info_cont">
+
+								<div class="board_tit">
+<em class="board_category">[UPS(기타)]</em>										<a href="../board/view.php?bdId=Constructioncase&sno=119" onclick="gd_btn_view('Constructioncase',119 , 'y'); return false;">																				<strong>[UPS] 무중단 전원 공급 시스템 강화를 위한 SMT...
+										</strong>
+									</a>
+									<img src="__LOCAL__/assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/board/skin/gallery/img/icon/icon_board_attach_img.png" alt="이미지첨부 있음"/>
+									<img src="__LOCAL__/assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/board/skin/gallery/img/icon/icon_board_hot.png" alt="인기글"/>
+								</div>
+
+								<div class="board_name_day">
+									<span class="board_name">관리자</span>
+									<span class="board_day"><span>2026.10.26</span></span>
+								</div>
+								<div class="board_likeit_hits">
+									<span class="board_hits">조회 146</span>
+								</div>
+							</div>
+							<!-- //gallery_info_cont -->
+						</div>
+						<!-- //gallery_cont -->
+					</li>
+					<li style="width:25%">
+						<div class="gallery_cont">
+							<div class="board_img">
+								<a href="../board/view.php?bdId=Constructioncase&sno=117" onclick="gd_btn_view('Constructioncase',117 , 'y'); return false;">									<img src="__LOCAL__/assets/itketweb.hgodo.com/data/img/아이티켓/게시판/구축사례/2026-08-13-말레이시아대사관/구축사례_아이티켓 썸네일.jpg" width="178" height="227" class="js_image_load" alt="구축사례_아이티켓 썸네일.jpg"/>
+								</a>
+							</div>
+							<div class="gallery_info_cont">
+
+								<div class="board_tit">
+<em class="board_category">[UPS(기타)]</em>										<a href="../board/view.php?bdId=Constructioncase&sno=117" onclick="gd_btn_view('Constructioncase',117 , 'y'); return false;">																				<strong>[UPS] 대사관 중요 전산 시스템 보호를 위한 APC...
+										</strong>
+									</a>
+									<img src="__LOCAL__/assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/board/skin/gallery/img/icon/icon_board_attach_img.png" alt="이미지첨부 있음"/>
+									<img src="__LOCAL__/assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/board/skin/gallery/img/icon/icon_board_hot.png" alt="인기글"/>
+								</div>
+
+								<div class="board_name_day">
+									<span class="board_name">관리자</span>
+									<span class="board_day"><span>2026.10.23</span></span>
+								</div>
+								<div class="board_likeit_hits">
+									<span class="board_hits">조회 124</span>
+								</div>
+							</div>
+							<!-- //gallery_info_cont -->
+						</div>
+						<!-- //gallery_cont -->
+					</li>
+					<li style="width:25%">
+						<div class="gallery_cont">
+							<div class="board_img">
+								<a href="../board/view.php?bdId=Constructioncase&sno=115" onclick="gd_btn_view('Constructioncase',115 , 'y'); return false;">									<img src="__LOCAL__/assets/itketweb.hgodo.com/data/img/아이티켓/게시판/구축사례/2026-07-29-아사히카세이/구축사례_아이티켓 썸네일.jpg" width="178" height="227" class="js_image_load" alt="구축사례_아이티켓 썸네일.jpg"/>
+								</a>
+							</div>
+							<div class="gallery_info_cont">
+
+								<div class="board_tit">
+<em class="board_category">[UPS(기타)]</em>										<a href="../board/view.php?bdId=Constructioncase&sno=115" onclick="gd_btn_view('Constructioncase',115 , 'y'); return false;">																				<strong>[UPS] 노후 배터리 교체로 전원 리스크 예방
+										</strong>
+									</a>
+									<img src="__LOCAL__/assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/board/skin/gallery/img/icon/icon_board_attach_img.png" alt="이미지첨부 있음"/>
+									<img src="__LOCAL__/assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/board/skin/gallery/img/icon/icon_board_hot.png" alt="인기글"/>
+								</div>
+
+								<div class="board_name_day">
+									<span class="board_name">관리자</span>
+									<span class="board_day"><span>2026.10.22</span></span>
+								</div>
+								<div class="board_likeit_hits">
+									<span class="board_hits">조회 142</span>
+								</div>
+							</div>
+							<!-- //gallery_info_cont -->
+						</div>
+						<!-- //gallery_cont -->
+					</li>
+					<li style="width:25%">
+						<div class="gallery_cont">
+							<div class="board_img">
+								<a href="../board/view.php?bdId=Constructioncase&sno=107" onclick="gd_btn_view('Constructioncase',107 , 'y'); return false;">									<img src="__LOCAL__/assets/itketweb.hgodo.com/data/img/아이티켓/게시판/구축사례/2026-06-25-홍익대학교/구축사례_아이티켓 썸네일.jpg" width="178" height="227" class="js_image_load" alt="구축사례_아이티켓 썸네일.jpg"/>
+								</a>
+							</div>
+							<div class="gallery_info_cont">
+
+								<div class="board_tit">
+<em class="board_category">[UPS(기타)]</em>										<a href="../board/view.php?bdId=Constructioncase&sno=107" onclick="gd_btn_view('Constructioncase',107 , 'y'); return false;">																				<strong>[UPS] 핵심 인프라 보호를 위한 APC SMT220...
+										</strong>
+									</a>
+									<img src="__LOCAL__/assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/board/skin/gallery/img/icon/icon_board_attach_img.png" alt="이미지첨부 있음"/>
+									<img src="__LOCAL__/assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/board/skin/gallery/img/icon/icon_board_hot.png" alt="인기글"/>
+								</div>
+
+								<div class="board_name_day">
+									<span class="board_name">관리자</span>
+									<span class="board_day"><span>2026.10.19</span></span>
+								</div>
+								<div class="board_likeit_hits">
+									<span class="board_hits">조회 206</span>
+								</div>
+							</div>
+							<!-- //gallery_info_cont -->
+						</div>
+						<!-- //gallery_cont -->
+					</li>
+					<li style="width:25%">
+						<div class="gallery_cont">
+							<div class="board_img">
+								<a href="../board/view.php?bdId=Constructioncase&sno=68" onclick="gd_btn_view('Constructioncase',68 , 'y'); return false;">									<img src="__LOCAL__/assets/itketweb.hgodo.com/data/img/아이티켓/게시판/구축사례/2026-03-05-위스텍/위스텍_아이티켓 썸네일.jpg" width="178" height="227" class="js_image_load" alt="위스텍_아이티켓 썸네일.jpg"/>
+								</a>
+							</div>
+							<div class="gallery_info_cont">
+
+								<div class="board_tit">
+<em class="board_category">[UPS(기타)]</em>										<a href="../board/view.php?bdId=Constructioncase&sno=68" onclick="gd_btn_view('Constructioncase',68 , 'y'); return false;">																				<strong>[아이티스정보통신/구축사례][UPS] APC Smart...
+										</strong>
+									</a>
+									<img src="__LOCAL__/assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/board/skin/gallery/img/icon/icon_board_attach_img.png" alt="이미지첨부 있음"/>
+									<img src="__LOCAL__/assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/board/skin/gallery/img/icon/icon_board_hot.png" alt="인기글"/>
+								</div>
+
+								<div class="board_name_day">
+									<span class="board_name">관리자</span>
+									<span class="board_day"><span>2026.05.14</span></span>
+								</div>
+								<div class="board_likeit_hits">
+									<span class="board_hits">조회 175</span>
+								</div>
+							</div>
+							<!-- //gallery_info_cont -->
+						</div>
+						<!-- //gallery_cont -->
+					</li>
+					<li style="width:25%">
+						<div class="gallery_cont">
+							<div class="board_img">
+								<a href="../board/view.php?bdId=Constructioncase&sno=41" onclick="gd_btn_view('Constructioncase',41 , 'y'); return false;">									<img src="__LOCAL__/assets/itketweb.hgodo.com/data/img/아이티켓/게시판/구축사례/2025-11-11-숭실대학교/구축사례_숭실대학교.jpg" width="178" height="227" class="js_image_load" alt="구축사례_숭실대학교.jpg"/>
+								</a>
+							</div>
+							<div class="gallery_info_cont">
+
+								<div class="board_tit">
+<em class="board_category">[UPS(기타)]</em>										<a href="../board/view.php?bdId=Constructioncase&sno=41" onclick="gd_btn_view('Constructioncase',41 , 'y'); return false;">																				<strong>[아이티스정보통신/구축사례][UPS] UPS 기반 대학...
+										</strong>
+									</a>
+									<img src="__LOCAL__/assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/board/skin/gallery/img/icon/icon_board_attach_img.png" alt="이미지첨부 있음"/>
+									<img src="__LOCAL__/assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/board/skin/gallery/img/icon/icon_board_hot.png" alt="인기글"/>
+								</div>
+
+								<div class="board_name_day">
+									<span class="board_name">관리자</span>
+									<span class="board_day"><span>2025.12.11</span></span>
+								</div>
+								<div class="board_likeit_hits">
+									<span class="board_hits">조회 203</span>
+								</div>
+							</div>
+							<!-- //gallery_info_cont -->
+						</div>
+						<!-- //gallery_cont -->
+					</li>
+					<li style="width:25%">
+						<div class="gallery_cont">
+							<div class="board_img">
+								<a href="../board/view.php?bdId=Constructioncase&sno=12" onclick="gd_btn_view('Constructioncase',12 , 'y'); return false;">									<img src="__LOCAL__/assets/itketweb.hgodo.com/data/img/아이티켓/게시판/구축사례/2025-08-08-킵스바이오파마/킵스바이오파마-ups-구축사례-썸네일-블로그.jpg" width="178" height="227" class="js_image_load" alt="킵스바이오파마-ups-구축사례-썸네일-블로그.jpg"/>
+								</a>
+							</div>
+							<div class="gallery_info_cont">
+
+								<div class="board_tit">
+<em class="board_category">[UPS(기타)]</em>										<a href="../board/view.php?bdId=Constructioncase&sno=12" onclick="gd_btn_view('Constructioncase',12 , 'y'); return false;">																				<strong>[아이티스정보통신/구축사례] UPS 교체 작업 정리
+										</strong>
+									</a>
+									<img src="__LOCAL__/assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/board/skin/gallery/img/icon/icon_board_attach_img.png" alt="이미지첨부 있음"/>
+									<img src="__LOCAL__/assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/board/skin/gallery/img/icon/icon_board_hot.png" alt="인기글"/>
+								</div>
+
+								<div class="board_name_day">
+									<span class="board_name">관리자</span>
+									<span class="board_day"><span>2025.08.12</span></span>
+								</div>
+								<div class="board_likeit_hits">
+									<span class="board_hits">조회 217</span>
+								</div>
+							</div>
+							<!-- //gallery_info_cont -->
+						</div>
+						<!-- //gallery_cont -->
+					</li>
+					<li style="width:25%">
+						<div class="gallery_cont">
+							<div class="board_img">
+								<a href="../board/view.php?bdId=Constructioncase&sno=8" onclick="gd_btn_view('Constructioncase',8 , 'y'); return false;">									<img src="__LOCAL__/assets/itketweb.hgodo.com/data/img/아이티켓/게시판/구축사례/2025-06-26-파콤/파콤-ups-구축사례-썸네일-블로그.jpg" width="178" height="227" class="js_image_load" alt="파콤-ups-구축사례-썸네일-블로그.jpg"/>
+								</a>
+							</div>
+							<div class="gallery_info_cont">
+
+								<div class="board_tit">
+<em class="board_category">[UPS(기타)]</em>										<a href="../board/view.php?bdId=Constructioncase&sno=8" onclick="gd_btn_view('Constructioncase',8 , 'y'); return false;">																				<strong>[아이티스정보통신/구축사례] 파* - UPS, KVM,...
+										</strong>
+									</a>
+									<img src="__LOCAL__/assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/board/skin/gallery/img/icon/icon_board_attach_file.png" alt="파일첨부 있음"/>
+									<img src="__LOCAL__/assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/board/skin/gallery/img/icon/icon_board_attach_img.png" alt="이미지첨부 있음"/>
+									<img src="__LOCAL__/assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/board/skin/gallery/img/icon/icon_board_hot.png" alt="인기글"/>
+								</div>
+
+								<div class="board_name_day">
+									<span class="board_name">관리자</span>
+									<span class="board_day"><span>2025.06.30</span></span>
+								</div>
+								<div class="board_likeit_hits">
+									<span class="board_hits">조회 253</span>
+								</div>
+							</div>
+							<!-- //gallery_info_cont -->
+						</div>
+						<!-- //gallery_cont -->
+					</li>
+				</ul>
+			</div>
+			<!-- //board_list_gallery -->
+
+			<div class="pagination"><ul><li class="on"><span>1</span></li></ul></div>
+			<!-- //pagination -->
+
+			<div class="board_search_box">
+				<form name="frmList" id="frmList" action="list.php" method="get">
+					<input type="hidden" name="bdId" value="Constructioncase"/>
+					<input type="hidden" name="memNo" value=""/>
+					<input type="hidden" name="noheader" value=""/>
+					<input type="hidden" name="mypageFl" value=""/>
+
+					<select class=" chosen-select" id="category" name="category" style="width: 80px;"><option value="">선택</option><option value="GPU서버"  >GPU서버</option><option value="서버"  >서버</option><option value="워크스테이션"  >워크스테이션</option><option value="HP 데스크탑/노트북"  >HP 데스크탑/노트북</option><option value="화상회의 솔루션"  >화상회의 솔루션</option><option value="네트워크/방화벽"  >네트워크/방화벽</option><option value="스토리지"  >스토리지</option><option value="UPS(기타)" selected="selected" >UPS(기타)</option><option value="전자칠판(기타)"  >전자칠판(기타)</option><option value="플로터(기타)"  >플로터(기타)</option><option value="직접입력(기타)"  >직접입력(기타)</option></select>
+					<select class="chosen-select" name="searchField">
+						<option value="subject"
+ >제목</option>
+						<option value="contents"
+ >내용</option>
+						<option value="writerNm"
+ >작성자</option>
+					</select>
+
+					<input type="text" class="text" name="searchWord" value=""/>
+					<button class="btn_board_search"><em>검색</em></button>
+				</form>
+					<div class="board_zone_cont">
+		<div class="board_zone_list" align="center">
+			<table class="board_list_table" style="width:100%"">
+				<colgroup>
+					<col style="width:60px">
+					<col style="width:80px">
+					<col>
+					<col style="width:100px">
+					<col style="width:80px">
+					<col style="width:60px">
+				</colgroup>
+				<thead class="dn">
+				<tr>
+					<th>번호</th>
+					<th>말머리</th>
+					<th>제목</th>
+					<th>날짜</th>
+					<th>작성자</th>
+					<th>조회</th>
+				</tr>
+				</thead>
+				<tbody>
+				<li class="notice_point">
+					<td> <img src="__LOCAL__/assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/board/skin/gallery/img/icon/icon_board_notice.png" alt="공지"/> </td>
+					<td>
+[직접입력(기타)]					</td>
+					<td class="board_tit">
+							<a href="../board/view.php?bdId=Constructioncase&sno=36" onclick="gd_btn_view('Constructioncase',36 , 'y'); return false;">
+							<strong>[아이티스정보통신/구축사례] GPU 서버 전문기업</strong>
+						</a>
+					</td>
+					<td> 2025.11.14 </td>
+					<td> 관리자 </td>
+					<td> 839 </td>
+				</li>
+				</tbody>
+			</table>
+		</div>
+		<!-- //board_zone_list -->
+	</div>
+	<!-- //board_zone_cont -->
+			</div>
+			<!-- //board_search_box -->
+
+
+		</div>
+		<!-- //board_zone_list -->
+	</div>
+	<!-- //board_zone_cont -->
+
+</div>
+<!-- //board_zone_sec -->
+<div class="addition_zone">
+	<p><p><br></p></p>
+</div>
+
+<form id="frmWritePassword">
+	<div id="lyPassword" class="dn layer_wrap password_layer" style="height: 226px">
+		<div class="layer_wrap_cont">
+			<div class="ly_tit">
+				<h4>비밀번호 인증</h4>
+			</div>
+			<div class="ly_cont">
+				<div class="scroll_box">
+					<p>비밀번호를 입력해 주세요.</p>
+					<input type="password" name="writerPw" class="text"/>
+				</div>
+				<!-- // -->
+				<div class="btn_center_box">
+					<button type="button" class="btn_ly_password js_submit"><strong>확인</strong></button>
+				</div>
+			</div>
+			<!-- //ly_cont -->
+			<a href="#close" class="ly_close layer_close"><img src="__LOCAL__/assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/common/layer/btn_layer_close.png" alt="닫기"></a>
+		</div>
+		<!-- //layer_wrap_cont -->
+	</div>
+	<!-- //layer_wrap -->
+</form>
+
+<div id="layerDim" class="dn">&nbsp;</div>
+
+
+
+</div>
+<!-- //content -->
+            </div>
+            <!-- //sub_content -->
+        </div>
+        <!-- //본문 끝 contents -->
+
+		<!-- 플로팅 -->
+		<link type="text/css" rel="stylesheet" href="/data/skin/front/designbook_air_RES/_dbook/css/side_floating.css" />
+
+
+<!-- 사이드 플로팅 -->
+<div class="side-floating">
+	<a href="#top" class="top-btn"><span>TOP</span></a>
+</div>
+
+    </div>
+    <!-- //container -->
+
+    <div id="footer_wrap">
+<style>
+	.side-floating{display: block; position: fixed; bottom: 370px; right: 13px; z-index: 300; opacity: 0; pointer-events: none; transition: opacity 0.4s ease-in-out;}
+	.side-floating > a span { display:block; width:34px; height:34px; font-size:0; border:1px solid #dfdfdf; background:rgba(255,255,255,0.5) url('/data/skin/front/designbook_air_RES/_dbook/img/side_up_icon.png') no-repeat 50%; background-size:14px auto; border-radius:50%; text-indent:-9999px; }
+
+	.body-goods-view .side-floating { bottom:75px; }
+
+	.side-floating.visible{opacity: 1; pointer-events: auto; }
+
+	@media all and (max-width:850px){
+		.sticky-button p.q_menu_btn span{display: none;}
+		.sticky-button p.carbon_footprint span{display: none;}
+	}
+</style>
+
+
+<!--사이드 플로팅 js코드 (top버튼)-->
+
+
+
+
+<div id="footer">
+	<div class="footer-inner">
+		<div class="footer-wrap">
+			<div class="footer-content">
+				<!-- 하단 로고 -->
+				<span class="footer-logo pc-view" style="display: none;">
+<img  src="__LOCAL__/assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/c0c1c62af954b011f290388600de25af_46261.gif"  alt="하단로고" title="하단로고"   />				</span>
+				<!-- 하단 메뉴 -->
+				<div class="footer-menu">
+					<ul>
+						<li><a href="/data/skin/front/designbook_air_RES/company/company_introduction.pdf">회사소개</a></li>
+						<li><a href="../service/agreement.php">이용약관</a></li>
+						<li><a href="../service/private.php"><strong>개인정보처리방침</strong></a></li>
+						<li><a href="../service/guide.php">이용안내</a></li>
+						<li><a href="../service/cooperation.php">광고/제휴 문의</a></li>
+					</ul>
+				</div>
+				<!-- 고객센터 -->
+				<div class="cs-info" module="Layout_Info" style="display: none;">
+					<h3 class="pc-view">CUSTOMER CENTER</h3>
+					<strong><em>일반 : </em>02-785-1511</strong>
+					<strong><em>기술지원 : </em>02-785-1512</strong>
+					<!--<p>평일 : AM 09:00 - PM 06:00<br />
+점심시간 : PM 12:00 - PM 13:00<br />
+토/일/공휴일 휴무</p>-->
+					<p>
+						평일 09:00 ~ 18:00 (점심 11:30 ~ 13:00) <br/>
+						토, 일, 공휴일 휴무
+					</p>
+				</div>
+			</div>
+			<div class="footer-right">
+				<div class="footer-sns">
+					<ul>
+						<li><a href="http://pf.kakao.com/_qxkxaxgxl" target="_blank"><img src="__LOCAL__/assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/_dbook/img/footer_sns_icon1.png" alt=""></a></li>
+						<li><a href="https://blog.naver.com/itketblog" target="_blank"><img src="__LOCAL__/assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/_dbook/img/footer_sns_icon5.png" alt=""></a></li>
+						<li><a href="https://m.facebook.com/itket.shop" target="_blank"><img style="width: 6px;" src="__LOCAL__/assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/_dbook/img/footer_sns_icon3.png" alt=""></a></li>
+						<li><a href="https://www.instagram.com/itket.shop" target="_blank"><img src="__LOCAL__/assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/_dbook/img/footer_sns_icon4.png" alt=""></a></li>
+						<li><a href="https://script.google.com/macros/s/AKfycbww0CvnrJK8b-bz2IsYAzb1JPgFxIIzRWbYNMx9Ztf4hBJbyMA3z53zG7w0j9fhamzI/exec" target="_blank" style="font-size: 10px; line-height: 1;">직원<br>전용</a></li>
+					</ul>
+				</div>
+			</div>
+		</div>
+			<!-- 회사 정보 -->
+			<div class="shop-info">
+				<div class="address" style="display: flex; justify-content: flex-start; flex-wrap: wrap; width: 100%;">
+					<dl>
+						<dt>상호 :</dt><dd>아이티스정보통신(주)</dd>
+						<dt>대표 :</dt><dd>박래경</dd>
+					</dl>
+					<dl>
+						<dt>주소 :</dt><dd>서울특별시 영등포구 63로 32 (콤비빌딩) 210, 217~222호</dd>
+					</dl>
+					<dl>
+						<dt>사업자등록번호 : </dt><dd>106-81-94881 <a href="#" class="btn_licensee_info" onclick="gd_popup_bizInfo('1068194881'); return false;">[사업자번호조회]</a></dd>
+					</dl>
+					<dl>
+						<dt>통신판매업신고번호 : </dt><dd>2004-01869</dd>
+						<dt style="display: none;">개인정보관리자 :</dt><dd style="display: none;">송승한</dd>
+					</dl>
+					<dl>
+						<dt>대표번호 :</dt><dd>02-785-1511</dd>
+						<dt>팩스번호 :</dt><dd>02-785-7511</dd>
+					</dl>
+					<dl>
+						<dt>메일 :</dt><dd>itket@itket.com</dd>
+						<dt style="display: none;"><p class="hosting">호스팅제공 : 엔에이치엔커머스(주)</p></dt>
+					</dl>
+				</div>
+				<p class="copyright">Copyright &copy; <strong>www.itket.com</strong>. All rights reserved.</p>
+			</div>
+	</div>		
+		
+
+
+	<div class="footer-inner">
+		<div class="foot_certify dn">
+			<span></span>
+			<span></span>
+			<span></span>
+		</div>
+		<!-- //foot_certify -->
+    </div>
+
+	<!-- 사이드 플로팅 -->
+	<div class="side-floating">
+		<a href="#top" class="top-btn"><span>TOP</span></a>
+	</div>
+
+	<div class="sticky-button">
+		<p class="q_menu_btn">
+			<img src="__LOCAL__/assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/_dbook/img/quickmenu_icon.png" alt="quickmenu">
+			<span>🤩 빠르게 메뉴 선택 가능!</span>
+		</p>
+		<div class="q_menu">
+			<a href="https://www.itket.com/dbk/dbk_estimate_list.php?page=1&ptype=e" class="fixed_btn"><p class="display_btn">견적요청</p><div class="q_imgbox"><img src="__LOCAL__/assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/icon/sticky_dbk.png" alt="dbk"></div></a>
+			<a href="https://www.itket.com/board/list.php?bdId=event&period=current" class="fixed_btn"><p class="display_btn">프로모션</p><div class="q_imgbox"><img src="__LOCAL__/assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/icon/sticky_promotion.png" alt="promotion"></div></a>
+			<a href="https://www.itket.com/faq/faq_intro.php" class="fixed_btn"><p class="display_btn">FAQ</p><div class="q_imgbox"><img src="__LOCAL__/assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/icon/sticky_faq.png" alt="faq"></div></a>
+			<a href="https://367.co.kr/" class="fixed_btn" target="_blank"><p class="display_btn">원격지원</p><div class="q_imgbox"><img src="__LOCAL__/assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/icon/sticky_remote.png" alt="remote"></div></a>
+		</div>
+		<p class="carbon_footprint">
+			<a href="https://www.itket.com/smb/smb_package.php" target="_blank">
+				<img src="__LOCAL__/assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/_dbook/img/smb_package.png" alt="smb_package">
+				<!--<span id="carbon-rotate-text">따로 사면 손해! 패키지로 비용 30% 절감! 💸</span>-->
+			</a>
+		</p>
+
+<style>
+	#carbon-rotate-text {
+		transition: opacity 0.45s ease, transform 0.45s ease;
+	}
+	#carbon-rotate-text.fade-out {
+		opacity: 0 !important;
+		transform: translateY(-6px);
+	}
+	#carbon-rotate-text.fade-in {
+		opacity: 1 !important;
+		transform: translateY(0);
+	}
+</style>
+
+
+		
+	</div>
+</div>
+<!-- //footer -->
+    </div>
+    <!-- //footer_wrap -->
+
+
+    <div class="scroll_wrap">
+
+        <!-- 좌측 스크롤 배너 -->
+        <div id="scroll_left">
+<link type="text/css" rel="stylesheet" href="/data/skin/front/designbook_air_RES/_dbook/css/scroll_left.css" />
+
+        </div>
+        <!-- //scroll_left -->
+        <!-- //좌측 스크롤 배너 -->
+
+
+        <!-- 우측 스크롤 배너 -->
+        <div id="scroll_right">
+<link type="text/css" rel="stylesheet" href="/data/skin/front/designbook_air_RES/_dbook/css/scroll_right.css" />
+<div class="right_banner">
+</div>
+<div class="scroll_right_cont">
+    <h4>TODAY VIEW</h4>
+
+    <div class="scr_paging">
+        <button type="button" class="bnt_scroll_prev" title="최근본 이전 상품"><img src="__LOCAL__/assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/common/btn/btn_scroll_prev.png" alt="최근본 이전 상품"></button>
+        <span><strong class="js_current">0</strong>/<span class="js_total" style="float:none;width:auto;">2</span></span>
+        <button type="button" class="bnt_scroll_next" title="최근본 다음 상품"><img src="__LOCAL__/assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/common/btn/btn_scroll_next.png" alt="최근본 다음 상품"></button>
+    </div>
+    <!-- //scr_paging -->
+</div>
+<span class="btn_scroll_top"><a href="#TOP"><img src="__LOCAL__/assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/common/btn/btn_scroll_top.png" alt="상단으로 이동"/></a></span>
+
+
+        </div>
+        <!-- //scroll_right -->
+        <!-- //우측 스크롤 배너 -->
+
+
+    </div>
+    <!-- //scroll_wrap -->
+
+    <!-- 퀵 검색 폼 -->
+    <!-- 퀵 검색 폼 -->
+
+</div>
+<!-- //wrap -->
+
+<!-- 쇼핑 카트 탭 -->
+
+<!-- //쇼핑 카트 탭 -->
+
+<!-- 회원가입 유도 푸시 -->
+
+<!-- //회원가입 유도 푸시 -->
+
+<!-- 절대! 지우지마세요 : Start -->
+<div id="layerDim" class="dn">&nbsp;</div>
+<iframe name="ifrmProcess" src='/blank.php' style="display:none" width="100%" height="0" bgcolor="#000"></iframe>
+<!-- 절대! 지우지마세요 : End -->
+
+<!-- 외부 스크립트 -->
+
+
+</body>
+</html>

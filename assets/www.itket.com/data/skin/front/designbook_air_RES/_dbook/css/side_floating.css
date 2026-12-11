@@ -1,0 +1,20 @@
+@charset "utf-8";
+
+/*========================================================================
+사이드 플로팅
+========================================================================*/
+.side-floating { display:none; position:fixed; bottom:300px !important; right:34px !important; z-index:300; transition: bottom 0.35s ease-in-out;}
+.side-floating > a span { display:block; width:34px; height:34px; font-size:0; border:1px solid #dfdfdf; background:rgba(255,255,255,0.5) url('../img/side_up_icon.png') no-repeat 50%; background-size:14px auto; border-radius:50%; text-indent:-9999px; }
+/*.side-floating.end-stop { position:absolute; bottom:10px; }*/
+
+.body-goods-view .side-floating { bottom:75px; }
+/*.body-goods-view .side-floating.end-stop { bottom:10px; }*/
+
+@media all and (max-width:768px) {
+    .side-floating{bottom: 270px !important; right:24px !important;}
+
+}
+
+@media all and (max-width:500px){
+    .side-floating{right: 22px; bottom: 270px;}
+}

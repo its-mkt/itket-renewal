@@ -1,0 +1,26 @@
+# 아이티켓 메인 리뉴얼 작업본
+
+https://www.itket.com/ 메인 페이지의 정적 클론 (2026-12-11 수집). 메인 리뉴얼 시안 작업·공유용이며 **실제 쇼핑몰이 아닙니다.**
+
+- 미리보기: https://its.itket.com/itket-renewal/
+- 로컬 확인: `npx http-server . -p 7000 -c-1` → http://localhost:7000/
+
+## 구조
+- `index.html` — 메인 페이지 (빌드 결과, 리뉴얼은 이 파일을 고친다)
+- `assets/<호스트>/<원래 경로>` — 내려받은 CSS·JS·이미지 (`www.itket.com/data/skin/front/designbook_air_RES/…` 가 스킨)
+- `board/case-list-*.html` — 메인 「구축사례」가 불러오는 게시판 목록 사본 (탭별)
+- `_source/index.html` — 수집한 운영 메인 원본
+- `_tools/build.js` — 원본 → 클론 변환 스크립트
+
+## 클론에서 바뀐 점
+- 메뉴·상품·게시글 링크는 운영 사이트(https://www.itket.com)로 이동
+- 분석·광고·방문 집계 스크립트(GA, 네이버, 고도몰 방문통계, ChatGPT 픽셀, 방문자 카운터)는 제거 — 클론 방문이 운영 통계에 잡히지 않게
+- 상담 채팅(channel.io)은 연결을 끊고 버튼 모양만 남김
+- 서버 기능(검색·로그인·장바구니·팝업 설정 조회 등)은 동작하지 않음
+- 검색엔진 수집 막음 (`noindex`)
+
+## 다시 수집
+```bash
+node _tools/build.js --fetch   # 운영 메인을 새로 받아 다시 빌드 (index.html 을 덮어쓰므로 리뉴얼 작업 전에만)
+node _tools/build.js           # _source/index.html 로 다시 빌드
+```

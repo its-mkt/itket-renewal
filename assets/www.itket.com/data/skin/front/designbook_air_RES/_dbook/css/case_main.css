@@ -1,0 +1,45 @@
+/* 메인 구축사례: 카테고리 탭 + 최근 4개 카드 (_dbook/js/case_main.js 가 채운다) */
+.case-main { margin-top: 30px; display: none; }
+.case-main.is-ready { display: block; }
+/* 탭 - 구축사례 게시판 카테고리 탭(board.css .case-cat-tab)과 같은 모양, 글 수 배지 없음 */
+.case-main-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 40px; padding: 0; }
+.case-main-tabs button { display: inline-block; margin: 0; padding: 8px 16px; border: 1px solid #e3e6ea; border-radius: 999px; background-color: #fff; color: #555; font-family: inherit; font-size: 15px; line-height: 1.4; white-space: nowrap; cursor: pointer; transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease; }
+.case-main-tabs button:hover { border-color: #0099ff; color: #0099ff; }
+.case-main-tabs button.on { border-color: #0099ff; background-color: #0099ff; color: #fff; font-weight: 600; }
+.case-main-tabs button:focus-visible { outline: 2px solid #0099ff; outline-offset: 2px; }
+.case-main-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; padding-bottom: 18px; transition: opacity 0.2s ease; }
+.case-main-grid.is-loading { opacity: 0.4; pointer-events: none; }
+.case-main-empty { grid-column: 1 / -1; padding: 60px 0; text-align: center; color: #888; font-size: 15px; }
+/* 카드 - 구축사례 게시판 목록(board.css 갤러리형)과 같은 모양 */
+.case-main .gallery_cont { position: relative; cursor: pointer; border: 1px solid #e3e6ea; border-radius: 20px; overflow: hidden; box-sizing: border-box; background-color: #fff; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06); transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+.case-main .gallery_cont:hover { border-color: #0099ff; box-shadow: 0 6px 16px rgba(0, 153, 255, 0.15); }
+.case-main .board_img { position: relative; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; }
+.case-main .board_img a { display: block; height: 100%; }
+.case-main .board_img img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+.case-main .gallery_info_cont { padding: 12px 16px 14px; text-align: left; color: #333; }
+.case-main .board_tit { margin: 5px 0 0 0; font-size: 16px; line-height: 1.4; height: 2.8em; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.case-main .board_tit em { display: inline; margin: 0 4px 0 0; color: #0099ff; font-size: inherit; font-weight: 700; font-style: normal; }
+.case-main .board_tit strong { font-size: 16px; font-weight: 700; color: #333; }
+.case-main .gallery_cont:hover .board_tit strong { text-decoration: underline; }
+/* 카드 어디를 눌러도 게시글로 이동 - 제목 링크의 클릭 영역을 카드 전체로 넓힘 */
+.case-main .board_tit a::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 1; border-radius: 20px; }
+.case-main .board_tit img { margin: 0 2px; vertical-align: middle; }
+.case-main .board_name_day { margin: 5px 0 3px 0; font-size: 14px; }
+.case-main .board_name { display: inline-block; padding: 0 3px 0 0; }
+.case-main .board_day { display: inline-block; padding: 0 0 0 5px; border-left: 1px solid #cccccc; line-height: 1; }
+.case-main .board_day span { font-size: 14px; }
+.case-main .board_likeit_hits { font-size: 14px; color: #b2b2b2; }
+@media all and (max-width: 1000px) {
+	.case-main-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+}
+@media all and (max-width: 768px) {
+	.case-main-tabs { flex-wrap: nowrap; overflow-x: auto; margin-bottom: 24px; padding-bottom: 4px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+	.case-main-tabs::-webkit-scrollbar { display: none; }
+	.case-main-tabs button { flex: 0 0 auto; padding: 7px 14px; font-size: 14px; }
+	.case-main-grid { gap: 12px; }
+}
+@media all and (max-width: 650px) {
+	.case-main .gallery_info_cont { padding: 10px 12px 12px; }
+	.case-main .board_tit, .case-main .board_tit strong { font-size: 14px; }
+	.case-main .board_name_day, .case-main .board_day span, .case-main .board_likeit_hits { font-size: 12px; }
+}
