@@ -4,6 +4,7 @@ https://www.itket.com/ 메인 페이지의 정적 클론 (2026-12-11 수집). �
 
 - 미리보기: https://its.itket.com/itket-renewal/
 - 시안: 우측 상단 드롭다운으로 전환 (`index.html`=1 구성 상담실, `design-2`=서버 랙, `design-3`=구축 현장, `design-4`=제품 전시실, `design-5`=견적 접수대, `original.html`=운영 화면 클론, 드롭다운에는 시안 1~5만)
+- **헤더·푸터는 바꾸지 않는다.** 시안은 메인 본문만: `drafts/1~5.html` 을 고치고 `node _tools/make-drafts.js` → `index.html`, `design-2~5.html` 이 만들어진다 (직접 고치지 않음)
 - 시안 공용: `shared/`(전환 버튼·견적함·데이터), 데이터 갱신 `node _tools/designs-data.js`
 - 로컬 확인: `start-local.cmd` 더블클릭 (서버를 켜고 브라우저를 엶) 또는
 - 직접 실행: `npx http-server . -p 7000 -c-1` → http://localhost:7000/

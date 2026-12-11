@@ -1,0 +1,90 @@
+<!-- 시안 4 제품 전시실 : 메인 본문만. 헤더·푸터는 original.html 것을 쓴다. 고친 뒤 node _tools/make-drafts.js -->
+<title>아이티켓 시안 4 · 제품 전시실</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap">
+<style>
+body{background:#fff;color:#111418}
+.big{font-family:'Black Han Sans',sans-serif;font-weight:400;letter-spacing:-.01em}
+.top{position:relative;z-index:2}
+/* 전시실 한 칸 = 화면 한 장, 색은 카테고리 */
+.room{background:var(--c);color:var(--t,#fff);min-height:calc(100vh - 64px);display:grid;grid-template-rows:auto 1fr auto;padding:32px 24px 84px;position:relative;overflow:hidden}
+.room h2,.room h1{font-size:clamp(52px,9vw,140px);line-height:1}
+.room .say{font-size:18px;line-height:1.7;margin-top:14px;max-width:46ch}
+.piece{display:grid;grid-template-columns:1fr minmax(0,620px) 1fr;align-items:center;gap:24px}
+/* 흰 배경 제품 사진을 색면에 얹는다 */
+.piece .obj{grid-column:2;background:#f4f4f4;border-radius:50%;aspect-ratio:1;width:min(100%,46vh);justify-self:center;display:grid;place-items:center;padding:11%}
+.piece .obj img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.plate{grid-column:3;align-self:end;font-size:14px;line-height:1.7;max-width:320px}
+.plate h3{font-size:18px;line-height:1.45;margin-bottom:10px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.acts button,.acts a{border:2px solid currentColor;background:transparent;border-radius:999px;padding:10px 18px;font-weight:800;font-size:14px}
+.acts button[aria-pressed=true]{background:var(--t,#fff);border-color:var(--t,#fff);color:var(--c)}
+.picks{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+.picks button{width:76px;height:76px;border-radius:50%;background:#fff;border:3px solid transparent;padding:10px}
+.picks button[aria-pressed=true]{border-color:#111418}
+.picks img{width:100%;height:100%;object-fit:contain}
+.dir{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:5;display:flex;gap:2px;background:#111418;color:#fff;border-radius:999px;padding:5px;max-width:calc(100% - 24px);overflow:auto;white-space:nowrap;scrollbar-width:none;font-size:14px;font-weight:700}
+.dir a{padding:8px 14px;border-radius:999px}
+.dir a:hover{background:#333a44}
+.hall{padding:96px 0}
+.hall h2{font-size:clamp(40px,6vw,88px);line-height:1.05;margin-bottom:36px}
+.hall .g{display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
+.hall .g a{position:relative;display:block}
+.hall .g img{width:100%;aspect-ratio:1;object-fit:cover}
+.hall .g span{display:block;padding:12px 4px 28px;font-size:14px;line-height:1.55}
+.names{display:flex;flex-wrap:wrap;gap:28px 44px;align-items:center;justify-content:center}
+.names img{height:30px;object-fit:contain}
+footer{background:#111418;color:#c5ccd6;padding:56px 0 96px;font-size:14px;line-height:1.9}
+footer .big{color:#fff;font-size:clamp(40px,7vw,96px);display:block;line-height:1.2;margin-bottom:20px}
+@media(max-width:900px){.piece{grid-template-columns:1fr}.piece .obj,.plate{grid-column:1}.piece .obj{width:min(100%,360px)}.plate{max-width:none}.hall .g{grid-template-columns:1fr 1fr}.room{padding:32px 16px}}
+.room:first-child{padding-top:150px}
+.dir{position:sticky;transform:none;left:auto;width:max-content;margin:-58px auto 0;bottom:14px}
+@media(max-width:1000px){.room:first-child{padding-top:32px}}
+</style>
+<main-body>
+<div>
+<main id="rooms"></main>
+<nav class="dir" id="dir" aria-label="전시실 이동"></nav>
+</div>
+
+<section class="wr hall" id="cases">
+  <h2 class="big">설치된 곳</h2>
+  <div class="g" id="caseGrid"></div>
+</section>
+<section class="wr hall" style="padding-top:0">
+  <h2 class="big">함께한 고객</h2>
+  <div class="names" id="names"></div>
+</section>
+</main-body>
+<script>
+(function(){
+  var esc = ITKShop.esc, P = ITK.products;
+  var ROOMS = [
+    ['gpu','AI 서버','책상 위 AI Station부터 랙에 올리는 GPU 서버까지, 학습 규모에 맞춰 고릅니다.','#1d3bd1'],
+    ['ws','워크스테이션','설계와 해석, 영상 작업을 멈추지 않는 HP Z.','#d9381e'],
+    ['server','서버','사내 업무와 데이터를 지키는 HPE ProLiant.','#0f6b4f'],
+    ['mws','들고 다니는 힘','워크스테이션 성능을 현장으로 가져가는 ZBook.','#5b2a86'],
+    ['pc','직원의 책상','전사 교체에 맞춘 엘리트북과 프로북.','#f2b705','#111418']
+  ];
+  var rooms = document.getElementById('rooms');
+  rooms.innerHTML = ROOMS.map(function(r,i){
+    var H = i ? 'h2' : 'h1';
+    return '<section class="room" id="r-'+r[0]+'" data-g="'+r[0]+'" style="--c:'+r[3]+(r[4]?';--t:'+r[4]:'')+'">'+
+      '<div><'+H+' class="big">'+r[1]+'</'+H+'><p class="say">'+r[2]+'</p></div>'+
+      '<div class="piece"></div><div class="picks"></div></section>';
+  }).join('');
+  function items(g){var l=P.filter(function(p){return p.group===g;}); if(g==='gpu') l.sort(function(a,b){return (b.no==='11012')-(a.no==='11012');}); return l;}
+  function show(room, no){
+    var l = items(room.dataset.g), p = l.filter(function(x){return x.no===no;})[0] || l[0];
+    room.querySelector('.piece').innerHTML = '<a class="obj" href="'+p.url+'"><img src="'+p.img+'" alt="'+esc(p.name)+'"></a>'+
+      '<div class="plate"><h3>'+esc(p.name)+'</h3>'+p.spec.slice(0,4).map(esc).join('<br>')+
+      '<div class="acts"><button type="button" data-add="'+p.no+'"></button><a href="'+p.url+'">상세 보기</a></div></div>';
+    room.querySelector('.picks').innerHTML = l.map(function(x){return '<button type="button" data-no="'+x.no+'" aria-pressed="'+(x===p)+'" aria-label="'+esc(x.name)+'"><img src="'+x.img+'" alt=""></button>';}).join('');
+    ITKShop.paint();
+  }
+  rooms.querySelectorAll('.room').forEach(function(r){show(r);});
+  rooms.addEventListener('click', function(e){var b=e.target.closest('button[data-no]'); if(b) show(b.closest('.room'), b.dataset.no);});
+  document.getElementById('dir').innerHTML = ROOMS.map(function(r){return '<a href="#r-'+r[0]+'">'+r[1]+'</a>';}).join('')+'<a href="#cases">설치된 곳</a>';
+  document.getElementById('caseGrid').innerHTML = ITK.cases.map(function(c){return '<a href="'+c.url+'"><img src="'+c.img+'" alt="" loading="lazy"><span>'+esc(c.title)+'</span></a>';}).join('');
+  document.getElementById('names').innerHTML = ITK.logos.filter(function(s){return /kaist|SK_Hynix|Kepco|kia|hyundai|LIGNex|tesla|Coupang|seouluni|koreauni|asan|furiosa|daewoo|twelvelabs/i.test(s);}).slice(0,14).map(function(s){return '<img src="'+s+'" alt="" loading="lazy">';}).join('');
+})();
+</script>

@@ -27,17 +27,19 @@
   }
 
   var css = [
-    '#itk-sw{position:fixed;top:10px;right:12px;z-index:2147483000;font:600 14px/1.2 Pretendard,system-ui,sans-serif;text-align:left}',
-    '#itk-sw .btn{display:flex;align-items:center;gap:10px;height:40px;padding:0 16px 0 18px;border-radius:999px;background:#1b2330;color:#fff;border:1px solid #fff;box-shadow:0 6px 20px rgba(10,20,40,.25);font:inherit;cursor:pointer}',
-    '#itk-sw .btn i{width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}',
-    '#itk-sw .btn[aria-expanded=true] i{transform:translateY(2px) rotate(225deg)}',
+    '#itk-sw{position:fixed;top:100px;right:24px;z-index:2147483000;font:600 14px/1.2 Pretendard,system-ui,sans-serif;text-align:left}',
+    '#itk-sw .itk-sw-btn{display:flex;align-items:center;gap:10px;width:auto;margin:0;height:40px;padding:0 16px 0 18px;border-radius:999px;background:#1b2330;color:#fff;border:1px solid #fff;box-shadow:0 6px 20px rgba(10,20,40,.25);font:inherit;cursor:pointer}',
+    '#itk-sw .itk-sw-btn i{width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}',
+    '#itk-sw .itk-sw-btn[aria-expanded=true] i{transform:translateY(2px) rotate(225deg)}',
     '#itk-sw ul{position:absolute;top:calc(100% + 6px);right:0;margin:0;padding:6px;list-style:none;min-width:200px;background:#fff;border:1px solid #d5d9e0;border-radius:14px;box-shadow:0 14px 36px rgba(10,20,40,.22)}',
     '#itk-sw ul[hidden]{display:none}',
     '#itk-sw ul a{display:flex;gap:12px;padding:11px 14px;border-radius:9px;color:#1b2330;text-decoration:none;white-space:nowrap}',
     '#itk-sw ul a b{min-width:44px}',
     '#itk-sw ul a:hover,#itk-sw ul a:focus-visible{background:#eef1f6}',
     '#itk-sw ul a[aria-current=page]{background:#1b2330;color:#fff}',
-    'body.itk-original #itk-sw{top:100px;right:24px}',
+    '@media(max-width:900px){#itk-sw{top:17px;right:96px}#itk-sw .itk-sw-btn{height:36px;padding:0 12px 0 14px}}',
+    '#itk-fab{position:fixed;left:50%;transform:translateX(-50%);bottom:80px;z-index:100000;height:46px;padding:0 24px;border-radius:999px;border:2px solid #fff;background:#ff5b1f;color:#fff;font:700 15px Pretendard,system-ui,sans-serif;box-shadow:0 8px 24px rgba(10,20,40,.3);cursor:pointer}',
+    '#itk-fab[hidden]{display:none}',
     '#itk-drawer{position:fixed;inset:0;z-index:2147483001;display:none;font:400 14px/1.5 Pretendard,system-ui,sans-serif;color:#161c26;text-align:left}',
     '#itk-drawer.on{display:block}',
     '#itk-drawer .dim{position:absolute;inset:0;background:rgba(10,16,28,.5)}',
@@ -62,13 +64,15 @@
   drawer.id = 'itk-drawer';
 
   function paint() {
-    document.querySelectorAll('[data-count]').forEach(function (el) { el.textContent = list.length; });
-    document.querySelectorAll('[data-add]').forEach(function (btn) {
+    document.querySelectorAll('#itk [data-count],#itk-fab [data-count]').forEach(function (el) { el.textContent = list.length; });
+    document.querySelectorAll('#itk [data-add]').forEach(function (btn) {
       var on = list.indexOf(btn.getAttribute('data-add')) >= 0;
       btn.setAttribute('aria-pressed', on);
       var label = on ? btn.getAttribute('data-on') || '담김' : btn.getAttribute('data-off') || '견적함에 담기';
       if (btn.textContent !== label) btn.textContent = label;
     });
+    var fab = document.getElementById('itk-fab');
+    if (fab) fab.hidden = !list.length;
     var rows = list.map(function (n) {
       var p = byNo[n];
       return '<li><img src="' + esc(p.img) + '" alt=""><a href="' + p.url + '">' + esc(p.name) + '</a><button type="button" data-remove="' + n + '">빼기</button></li>';
@@ -109,18 +113,30 @@
     nav.id = 'itk-sw';
     nav.setAttribute('aria-label', '시안 선택');
     var now = PAGES.filter(function (p) { return p[0] === file; })[0] || (file === '' ? PAGES[0] : null);
-    nav.innerHTML = '<button type="button" class="btn" aria-expanded="false" aria-controls="itk-sw-list">' +
+    nav.innerHTML = '<button type="button" class="itk-sw-btn" aria-expanded="false" aria-controls="itk-sw-list">' +
       (now ? '시안 ' + now[1] : '시안 선택') + '<i aria-hidden="true"></i></button><ul id="itk-sw-list" hidden>' + PAGES.map(function (p) {
         return '<li><a href="' + p[0] + '"' + (p === now ? ' aria-current="page"' : '') + '><b>시안 ' + p[1] + '</b>' + p[2] + '</a></li>';
       }).join('') + '</ul>';
-    var btn = nav.querySelector('.btn'), menu = nav.querySelector('ul');
+    var btn = nav.querySelector('.itk-sw-btn'), menu = nav.querySelector('ul');
     var toggle = function (on) { menu.hidden = !on; btn.setAttribute('aria-expanded', on); };
     btn.addEventListener('click', function () { toggle(menu.hidden); });
     document.addEventListener('click', function (e) { if (!nav.contains(e.target)) toggle(false); }, true);
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) { toggle(false); btn.focus(); } });
-    if (file === 'original.html') document.body.classList.add('itk-original');
     document.body.appendChild(nav);
-    if (!original) { document.body.appendChild(drawer); paint(); }
+    if (!original) {
+      var fab = document.createElement('button');
+      fab.type = 'button'; fab.id = 'itk-fab'; fab.hidden = true;
+      fab.setAttribute('data-open-basket', '');
+      fab.innerHTML = '견적함 <span data-count>0</span>개 보기';
+      document.body.appendChild(fab);
+      document.body.appendChild(drawer);
+      paint();
+      // 푸터가 보이면 담기 버튼이 푸터 글자를 가리지 않게 숨긴다
+      var foot = document.getElementById('footer_wrap');
+      if (foot && window.IntersectionObserver) new IntersectionObserver(function (en) {
+        fab.style.visibility = en[0].isIntersecting ? 'hidden' : '';
+      }).observe(foot);
+    }
   }
 
   window.ITKShop = { LIVE: LIVE, esc: esc, add: add, open: open, paint: paint, get: function () { return list.slice(); }, product: function (n) { return byNo[n]; } };
