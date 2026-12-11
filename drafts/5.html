@@ -146,6 +146,30 @@ a.call:hover,a.smb:hover,a.news:hover{transform:translateY(-4px);filter:brightne
 .story .kind:hover{text-decoration:underline}
 }
 @media(prefers-reduced-motion:reduce){.bento img,.bento a{transform:none!important}}
+/* 여백: 타일 간격·안쪽 여백을 늘리고, 묶음 사이를 띄우고, 사진 묶음은 흰 상자를 걷어냄 */
+.bento{gap:24px;padding-bottom:112px}
+.t{padding:36px}
+.cat,.case{padding:0}
+.cat{padding:28px;min-height:250px}
+.hero,.story,.ev{background:transparent;color:#fff;border-radius:0;padding:0;overflow:visible}
+.story,.list,.quote,.ev,.part{margin-top:56px}
+.bizh,.caseh{padding-top:56px}
+.hero{margin-top:32px}
+.hero ul,.story ul,.ev ul{gap:24px}
+.story ul,.ev ul{margin-top:24px}
+.story h2,.ev h2{font-size:28px;letter-spacing:-.03em}
+.story .kind{color:#a9bbdd;margin-top:12px}
+.call,.smb,.news{margin-top:32px;min-height:200px}
+.rows{margin-top:18px}
+.rows li{padding:20px 0}
+.why{gap:32px}
+.why dl{padding-top:26px}
+.board li{padding:15px 0}
+.case span{padding:20px 22px 24px}
+.part,.cust{gap:34px 28px}
+@media(max-width:1000px){.bento{gap:14px;padding-bottom:64px}.t{padding:22px}.cat{padding:18px;min-height:180px}.hero,.story,.ev{padding:0}.case{padding:0}
+.story,.list,.quote,.ev,.part,.hero{margin-top:26px}.quote{margin-top:0}.bizh,.caseh{padding-top:34px}.call,.smb,.news{margin-top:12px;min-height:150px}
+.hero ul,.story ul,.ev ul{gap:14px}.story ul,.ev ul{margin-top:16px}.story h2,.ev h2{font-size:22px}.rows li{padding:14px 0}.part,.cust{gap:22px 14px}}
 </style>
 <main-body>
 <div class="wr bento">
