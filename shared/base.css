@@ -12,7 +12,7 @@ body{overflow:visible}
 #itk :where(ul,ol){list-style:none}
 #itk :where(button,input){font:inherit;color:inherit;cursor:pointer}
 #itk :focus-visible{outline:3px solid #ff8a00;outline-offset:2px}
-#itk .wr{width:min(1280px,100% - 48px);margin-inline:auto}
+#itk .wr{width:min(1390px,100% - 76px);margin-inline:auto}
 #itk .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media(max-width:900px){#itk .wr{width:calc(100% - 32px)}}
 @media(prefers-reduced-motion:reduce){#itk *{animation:none!important;transition:none!important}}

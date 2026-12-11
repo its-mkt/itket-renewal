@@ -33,7 +33,9 @@ a.t:hover{transform:translateY(-4px)}
 .add{border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:999px;padding:9px 18px;font-weight:700;font-size:14px;white-space:nowrap}
 .add[aria-pressed=true]{background:var(--ink);color:#fff}
 .num{display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-height:150px;font-size:13px;line-height:1.5;font-weight:600}
-.num strong{font-size:clamp(34px,3.8vw,54px);line-height:1;letter-spacing:-.045em}
+.num{padding:24px 20px}
+.num strong{font-size:clamp(34px,3.4vw,50px);line-height:1;letter-spacing:-.045em;white-space:nowrap}
+.num strong small{font-size:.5em;letter-spacing:-.02em;margin-left:2px}
 .n1{grid-area:n1;background:var(--orange);color:#fff}
 .n2{grid-area:n2}
 .n3{grid-area:n3;background:var(--sky)}
@@ -71,9 +73,10 @@ a.t:hover{transform:translateY(-4px)}
 .call strong{font-size:clamp(22px,2.2vw,30px);letter-spacing:-.02em}
 .smb{grid-area:smb;background:var(--orange);color:#fff;display:flex;flex-direction:column;justify-content:space-between;gap:14px;font-size:13px;line-height:1.6}
 .smb strong{font-size:22px;line-height:1.35}
-.cust{grid-area:cust;display:flex;flex-wrap:wrap;gap:22px 38px;align-items:center;justify-content:space-between}
-.cust h2{width:100%}
-.cust img{height:28px;object-fit:contain}
+.cust{grid-area:cust;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px 24px;align-items:center;justify-items:center}
+.cust h2{grid-column:1/-1;justify-self:start}
+.cust img{height:28px;max-width:100%;object-fit:contain}
+@media(max-width:600px){.cust{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:1000px){.bento{grid-template-columns:repeat(2,minmax(0,1fr));padding-top:20px;
 grid-template-areas:"find find" "pick pick" "n1 n2" "n3 n4" "list list" "quote quote" "gpu ws" "srv sol" "c1 c1" "c2 c3" "call smb" "cust cust"}
 .t{padding:18px;border-radius:20px}.find{padding:22px}.case{padding:0}.cat{min-height:180px}.c1 img{height:auto}
@@ -91,21 +94,21 @@ grid-template-areas:"find find" "pick pick" "n1 n2" "n3 n4" "list list" "quote q
     <div class="hints" id="hints"></div>
   </section>
   <section class="t pick" id="pick" aria-label="추천 장비"></section>
-  <div class="t num n1"><strong>26년</strong>2000년부터 IT 인프라 공급</div>
-  <div class="t num n2"><strong>750+</strong>함께한 고객사</div>
-  <div class="t num n3"><strong>200+</strong>IT 유지보수 계약</div>
-  <div class="t num n4"><strong>2시간</strong>평일 견적요청 회신</div>
+  <div class="t num n1"><strong>26<small>년</small></strong>업력 26년차의 전문기업</div>
+  <div class="t num n2"><strong>750<small>개사+</small></strong>26년 기준 고객사 수</div>
+  <div class="t num n3"><strong>200<small>건+</small></strong>IT 유지보수 계약 고객 수</div>
+  <div class="t num n4"><strong>2<small>시간</small></strong>평일 견적 요청 시 회신 시간</div>
   <section class="t list" aria-live="polite"><h2 id="head"></h2><ul class="rows" id="rows"></ul></section>
-  <section class="t quote"><h2>방금 들어온 견적요청</h2><ul class="board" id="board"></ul></section>
+  <section class="t quote"><h2>온라인 견적요청 현황</h2><ul class="board" id="board"></ul></section>
   <a class="t cat gpu" href="https://www.itket.com/gpu/gpu_main_intro.php"><img src="assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/slider_4269136848/34ba8b6edb202572288b2092339650b6_31385.png" alt=""><b>GPU 서버</b><span>AI 학습·딥러닝</span></a>
-  <a class="t cat ws" href="https://www.itket.com/ws/ws_intro.php"><img src="assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/slider_4269136848/1dbb8bfa393b7d1f29233fa6268eba2a_96820.png" alt=""><b>워크스테이션</b><span>설계·해석·영상</span></a>
-  <a class="t cat srv" href="https://www.itket.com/server/server_intro.php"><img src="assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/slider_4269136848/c2bacaf15bbe389460474ca23202097c_62455.jpg" alt=""><b>서버·스토리지</b><span>사내 업무와 백업</span></a>
+  <a class="t cat ws" href="https://www.itket.com/ws/ws_intro.php"><img src="assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/slider_4269136848/1dbb8bfa393b7d1f29233fa6268eba2a_96820.png" alt=""><b>워크스테이션</b><span>설계, 그래픽, 영상 편집</span></a>
+  <a class="t cat srv" href="https://www.itket.com/server/server_intro.php"><img src="assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/slider_4269136848/c2bacaf15bbe389460474ca23202097c_62455.jpg" alt=""><b>서버·스토리지</b><span>서버와 대용량 스토리지</span></a>
   <a class="t cat sol" href="https://www.itket.com/sol/sol_intro.php"><img src="assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/slider_4269136848/b78448b67da18864780a16605948bb8b_61690.jpg" alt=""><b>솔루션·네트워크</b><span>보안, 이중화, 화상회의</span></a>
   <a class="t case c1" id="c1"></a>
   <a class="t case c2" id="c2"></a>
   <a class="t case c3" id="c3"></a>
   <a class="t call" href="tel:02-785-1511"><span>전화 상담 (평일 09:00~18:00)</span><strong>02-785-1511</strong><span>기술지원 02-785-1512</span></a>
-  <a class="t smb" href="https://www.itket.com/smb/smb_package.php"><span>중소기업 전용관</span><strong>랜섬웨어 대비와 OA 패키지를 한 번에</strong><span>패키지 보러 가기</span></a>
+  <a class="t smb" href="https://www.itket.com/smb/smb_package.php"><span>중소기업 전용관</span><strong>랜섬웨어 패키지<br>OA 패키지</strong><span>패키지 보러 가기</span></a>
   <section class="t cust" id="trust" aria-label="고객사"></section>
 </div>
 </main-body>
@@ -113,7 +116,7 @@ grid-template-areas:"find find" "pick pick" "n1 n2" "n3 n4" "list list" "quote q
 (function(){
   var esc = ITKShop.esc, P = ITK.products;
   var q = document.getElementById('q'), rows = document.getElementById('rows'), head = document.getElementById('head'), hints = document.getElementById('hints');
-  var HINTS = [['','많이 찾는 장비'],['ZGX','AI Station'],['Z8','HP Z8'],['ProLiant','HPE 서버'],['ZBook','ZBook'],['프로북','업무용 노트북']];
+  var HINTS = [['','추천 장비'],['ZGX','AI Station'],['Z8','HP Z8'],['ProLiant','HPE 서버'],['ZBook','ZBook'],['프로북','업무용 노트북']];
   hints.innerHTML = HINTS.map(function(h){return '<button type="button" data-q="'+h[0]+'">'+h[1]+'</button>';}).join('');
   var searchUrl = function(v){return ITKShop.LIVE + '/goods/goods_search.php?keyword=' + encodeURIComponent(v);};
   var pick = ITKShop.product('11012') || P[0];
@@ -122,7 +125,7 @@ grid-template-areas:"find find" "pick pick" "n1 n2" "n3 n4" "list list" "quote q
     var v = q.value.trim().toLowerCase(), words = v.split(/\s+/);
     var found = v ? P.filter(function(p){var s=(p.name+' '+p.spec.join(' ')+' '+p.groupLabel).toLowerCase(); return words.every(function(w){return s.indexOf(w)>=0;});})
                   : ['9558','11265','10905','10950'].map(function(n){return ITKShop.product(n);}).filter(Boolean);
-    head.textContent = v ? '「'+q.value.trim()+'」에 맞는 장비 '+found.length+'개' : '많이 찾는 장비';
+    head.textContent = v ? '「'+q.value.trim()+'」에 맞는 장비 '+found.length+'개' : '추천 장비';
     rows.innerHTML = found.length ? found.slice(0,4).map(function(p){
       return '<li><a href="'+p.url+'"><img src="'+p.img+'" alt=""></a><div><h3><a href="'+p.url+'">'+esc(p.name)+'</a></h3><p>'+esc(p.spec.slice(0,3).join(' / '))+'</p></div><button type="button" class="add" data-add="'+p.no+'"></button></li>';}).join('')
       : '<li style="display:block" class="none">여기에는 없는 장비입니다. <a href="'+searchUrl(q.value.trim())+'">쇼핑몰 전체에서 찾기</a>를 누르거나, <a href="'+ITKShop.LIVE+'/dbk/dbk_estimate_list.php?page=1&ptype=e">필요한 사양을 견적요청으로 남겨 주세요.</a></li>';
@@ -135,6 +138,6 @@ grid-template-areas:"find find" "pick pick" "n1 n2" "n3 n4" "list list" "quote q
   draw();
   document.getElementById('board').innerHTML = ITK.quotes.slice(0,5).map(function(r){return '<li><span class="tt">'+esc(r.title)+'</span><span class="meta"><span class="'+(r.state==='견적진행'?'go':'')+'">'+r.state+'</span><time>'+r.date+'</time></span></li>';}).join('');
   ['c1','c2','c3'].forEach(function(id,i){var c=ITK.cases[[2,0,1][i]], a=document.getElementById(id); a.href=c.url; a.innerHTML='<img src="'+c.img+'" alt="" loading="lazy"><span>'+esc(c.title)+'</span>';});
-  document.getElementById('trust').innerHTML = '<h2>이런 곳들이 맡겼습니다</h2>' + ITK.logos.filter(function(s){return /kaist|SK_Hynix|Kepco|kia_|LIGNex|tesla|Coupang|seouluni|furiosa|daewoo/i.test(s);}).slice(0,10).map(function(s){return '<img src="'+s+'" alt="" loading="lazy">';}).join('');
+  document.getElementById('trust').innerHTML = '<h2>아이티스정보통신 고객사</h2>' + ITK.logos.filter(function(s){return /kaist|SK_Hynix|Kepco|kia_|LIGNex|tesla|Coupang|seouluni|furiosa|daewoo/i.test(s);}).slice(0,10).map(function(s){return '<img src="'+s+'" alt="" loading="lazy">';}).join('');
 })();
 </script>
