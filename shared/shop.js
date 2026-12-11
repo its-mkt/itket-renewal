@@ -1,4 +1,4 @@
-/* 시안 공용: 시안 전환 버튼(우측 상단) + 견적함(담기) */
+/* 시안 공용: 시안 선택 드롭다운(우측 상단) + 견적함(담기) */
 (function () {
   var LIVE = 'https://www.itket.com';
   var PAGES = [
@@ -6,8 +6,7 @@
     ['design-2.html', '2', '서버 랙'],
     ['design-3.html', '3', '구축 현장'],
     ['design-4.html', '4', '제품 전시실'],
-    ['design-5.html', '5', '견적 접수대'],
-    ['original.html', '현재', '운영 중인 화면']
+    ['design-5.html', '5', '견적 접수대']
   ];
   var KEY = 'itk_quote_basket';
   var file = location.pathname.split('/').pop() || 'index.html';
@@ -28,15 +27,17 @@
   }
 
   var css = [
-    '#itk-sw{position:fixed;top:10px;right:12px;z-index:2147483000;display:flex;align-items:center;gap:2px;padding:4px;border-radius:999px;background:#fff;border:1px solid #d5d9e0;box-shadow:0 6px 20px rgba(10,20,40,.18);font:600 13px/1 Pretendard,system-ui,sans-serif}',
-    '#itk-sw span{padding:0 8px 0 10px;color:#5b6472}',
-    '#itk-sw a{display:flex;align-items:center;justify-content:center;min-width:30px;height:30px;padding:0 9px;border-radius:999px;color:#1b2330;text-decoration:none}',
-    '#itk-sw a:hover{background:#eef1f6}',
-    '#itk-sw a[aria-current=page]{background:#1b2330;color:#fff}',
-    '#itk-sw select{display:none;height:32px;border:0;background:transparent;font:inherit;color:#1b2330;padding:0 6px}',
+    '#itk-sw{position:fixed;top:10px;right:12px;z-index:2147483000;font:600 14px/1.2 Pretendard,system-ui,sans-serif;text-align:left}',
+    '#itk-sw .btn{display:flex;align-items:center;gap:10px;height:40px;padding:0 16px 0 18px;border-radius:999px;background:#1b2330;color:#fff;border:1px solid #fff;box-shadow:0 6px 20px rgba(10,20,40,.25);font:inherit;cursor:pointer}',
+    '#itk-sw .btn i{width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}',
+    '#itk-sw .btn[aria-expanded=true] i{transform:translateY(2px) rotate(225deg)}',
+    '#itk-sw ul{position:absolute;top:calc(100% + 6px);right:0;margin:0;padding:6px;list-style:none;min-width:200px;background:#fff;border:1px solid #d5d9e0;border-radius:14px;box-shadow:0 14px 36px rgba(10,20,40,.22)}',
+    '#itk-sw ul[hidden]{display:none}',
+    '#itk-sw ul a{display:flex;gap:12px;padding:11px 14px;border-radius:9px;color:#1b2330;text-decoration:none;white-space:nowrap}',
+    '#itk-sw ul a b{min-width:44px}',
+    '#itk-sw ul a:hover,#itk-sw ul a:focus-visible{background:#eef1f6}',
+    '#itk-sw ul a[aria-current=page]{background:#1b2330;color:#fff}',
     'body.itk-original #itk-sw{top:100px;right:24px}',
-    'body.itk-view #itk-sw{top:6px}',
-    '@media(max-width:900px){#itk-sw a,#itk-sw span{display:none}#itk-sw select{display:block}}',
     '#itk-drawer{position:fixed;inset:0;z-index:2147483001;display:none;font:400 14px/1.5 Pretendard,system-ui,sans-serif;color:#161c26;text-align:left}',
     '#itk-drawer.on{display:block}',
     '#itk-drawer .dim{position:absolute;inset:0;background:rgba(10,16,28,.5)}',
@@ -102,41 +103,26 @@
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') drawer.classList.remove('on'); });
 
-  // 운영 페이지 링크 → view.html(시안 선택 버튼이 있는 틀) 안에서 열기.
-  // 운영 사이트는 *.itket.com(https) 에서만 틀 안 표시를 허용하므로 그 밖에서는 원래 주소로 이동한다.
-  var canFrame = location.protocol === 'https:' && /(^|\.)itket\.com$/.test(location.hostname) && location.hostname !== 'www.itket.com';
-  function viewUrl(href) {
-    var u;
-    try { u = new URL(href, location.href); } catch (e) { return href; }
-    if (!canFrame || !/^(www\.)?itket\.com$/.test(u.hostname) || /\.(pdf|zip|exe)$/i.test(u.pathname)) return href;
-    var from = file === 'view.html' ? 'index.html' : file;
-    return 'view.html?from=' + from + '&p=' + encodeURIComponent(u.pathname + u.search + u.hash);
-  }
-  if (file !== 'view.html') document.addEventListener('click', function (e) {
-    if (e.button || e.ctrlKey || e.metaKey || e.shiftKey) return;
-    var a = e.target.closest && e.target.closest('a[href]');
-    if (!a) return;
-    var to = viewUrl(a.href);
-    if (to !== a.href) { e.preventDefault(); location.href = to; }
-  }, true);
-
   function init() {
     document.head.appendChild(style);
     var nav = document.createElement('nav');
     nav.id = 'itk-sw';
-    nav.setAttribute('aria-label', '시안 바꾸기');
-    nav.innerHTML = '<span>시안</span>' + PAGES.map(function (p) {
-      return '<a href="' + p[0] + '" title="' + p[2] + '"' + (p[0] === file ? ' aria-current="page"' : '') + '>' + p[1] + '</a>';
-    }).join('') + '<select aria-label="시안 선택">' + PAGES.map(function (p) {
-      return '<option value="' + p[0] + '"' + (p[0] === file ? ' selected' : '') + '>' + (p[1] === '현재' ? '현재 화면' : '시안 ' + p[1]) + '</option>';
-    }).join('') + '</select>';
-    nav.querySelector('select').addEventListener('change', function () { location.href = this.value; });
+    nav.setAttribute('aria-label', '시안 선택');
+    var now = PAGES.filter(function (p) { return p[0] === file; })[0] || (file === '' ? PAGES[0] : null);
+    nav.innerHTML = '<button type="button" class="btn" aria-expanded="false" aria-controls="itk-sw-list">' +
+      (now ? '시안 ' + now[1] : '시안 선택') + '<i aria-hidden="true"></i></button><ul id="itk-sw-list" hidden>' + PAGES.map(function (p) {
+        return '<li><a href="' + p[0] + '"' + (p === now ? ' aria-current="page"' : '') + '><b>시안 ' + p[1] + '</b>' + p[2] + '</a></li>';
+      }).join('') + '</ul>';
+    var btn = nav.querySelector('.btn'), menu = nav.querySelector('ul');
+    var toggle = function (on) { menu.hidden = !on; btn.setAttribute('aria-expanded', on); };
+    btn.addEventListener('click', function () { toggle(menu.hidden); });
+    document.addEventListener('click', function (e) { if (!nav.contains(e.target)) toggle(false); }, true);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) { toggle(false); btn.focus(); } });
     if (file === 'original.html') document.body.classList.add('itk-original');
-    if (file === 'view.html') document.body.classList.add('itk-view');
     document.body.appendChild(nav);
     if (!original) { document.body.appendChild(drawer); paint(); }
   }
 
-  window.ITKShop = { go: function (u) { location.href = viewUrl(u); }, LIVE: LIVE, esc: esc, add: add, open: open, paint: paint, get: function () { return list.slice(); }, product: function (n) { return byNo[n]; } };
+  window.ITKShop = { LIVE: LIVE, esc: esc, add: add, open: open, paint: paint, get: function () { return list.slice(); }, product: function (n) { return byNo[n]; } };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

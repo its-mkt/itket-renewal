@@ -120,7 +120,7 @@ footer{padding:28px 0 56px;font-size:14px;line-height:1.9;color:var(--gray);text
   }
   q.addEventListener('input', draw);
   hints.addEventListener('click', function(e){var b=e.target.closest('button'); if(b){q.value=b.dataset.q; draw();}});
-  document.getElementById('ask').addEventListener('submit', function(e){e.preventDefault(); ITKShop.go(searchUrl(q.value.trim()));});
+  document.getElementById('ask').addEventListener('submit', function(e){e.preventDefault(); location.href = searchUrl(q.value.trim());});
   draw();
   document.getElementById('board').innerHTML = ITK.quotes.map(function(r){return '<li><span class="s'+(r.state==='견적진행'?' go':'')+'">'+r.state+'</span><span class="t">'+esc(r.title)+'</span><time>'+r.date+'</time></li>';}).join('');
   document.getElementById('cases').innerHTML = ITK.cases.slice(0,4).map(function(c){return '<a href="'+c.url+'"><img src="'+c.img+'" alt="" loading="lazy"><span>'+esc(c.title)+'</span></a>';}).join('');
