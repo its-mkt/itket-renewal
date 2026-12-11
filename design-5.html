@@ -244,12 +244,15 @@
 #itk .bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;padding-top:156px;padding-bottom:64px;
 grid-template-areas:
 "find find find find find find find find pick pick pick pick"
-"n1 n1 n2 n2 n3 n3 n4 n4 pick pick pick pick"
+"why why why why why why why why pick pick pick pick"
+"story story story story story story story story story story story story"
 "list list list list list list list list quote quote quote quote"
 "ev ev ev ev ev ev ev ev ev ev ev ev"
-"gpu gpu gpu ws ws ws srv srv srv sol sol sol"
-"c1 c1 c1 c1 c1 c1 c2 c2 c2 c3 c3 c3"
-"c1 c1 c1 c1 c1 c1 call call call smb smb smb"
+"gpu gpu gpu ws ws ws srv srv srv pc pc pc"
+"sol sol sol sol sw sw sw sw ups ups ups ups"
+"c1 c1 c1 c1 c2 c2 c2 c2 c3 c3 c3 c3"
+"call call call call smb smb smb smb news news news news"
+"part part part part part part part part part part part part"
 "cust cust cust cust cust cust cust cust cust cust cust cust"}
 #itk .t{background:var(--tile);color:var(--ink);border-radius:26px;padding:26px;min-width:0;position:relative;overflow:hidden}
 #itk .t h2{font-size:20px;letter-spacing:-.02em}
@@ -271,14 +274,33 @@ grid-template-areas:
 #itk .pick p{color:var(--gray);font-size:13px;line-height:1.6}
 #itk .add{border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:999px;padding:9px 18px;font-weight:700;font-size:14px;white-space:nowrap}
 #itk .add[aria-pressed=true]{background:var(--ink);color:#fff}
-#itk .num{display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-height:150px;font-size:13px;line-height:1.5;font-weight:600}
-#itk .num{padding:24px 20px}
-#itk .num strong{font-size:clamp(34px,3.4vw,50px);line-height:1;letter-spacing:-.045em;white-space:nowrap}
-#itk .num strong small{font-size:.5em;letter-spacing:-.02em;margin-left:2px}
-#itk .n1{grid-area:n1;background:var(--orange);color:#fff}
-#itk .n2{grid-area:n2}
-#itk .n3{grid-area:n3;background:var(--sky)}
-#itk .n4{grid-area:n4;background:#ffd84d}
+#itk .why{grid-area:why;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+#itk .why p{color:var(--gray);font-size:14.5px;line-height:1.75;margin-top:8px;max-width:72ch}
+#itk .why dl{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #e4ebf7;padding-top:18px}
+#itk .why dl div{padding:0 14px;border-left:1px solid #e4ebf7}
+#itk .why dl div:first-child{padding-left:0;border-left:0}
+#itk .why dt{font-size:clamp(26px,2.8vw,40px);font-weight:800;letter-spacing:-.04em;line-height:1.1;white-space:nowrap}
+#itk .why dt small{font-size:.5em;margin-left:2px}
+#itk .why dd{margin:6px 0 0;font-size:12.5px;color:var(--gray);line-height:1.45}
+#itk .story{grid-area:story}
+#itk .story .head,#itk .ev h2{display:block}
+#itk .story ul{margin-top:14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#itk .story img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px}
+#itk .story span{display:block;margin-top:10px;font-size:12.5px;color:var(--blue);font-weight:700}
+#itk .story b{display:block;margin-top:2px;font-size:15px;line-height:1.45}
+#itk .pc{grid-area:pc}
+#itk .sw{grid-area:sw}
+#itk .ups{grid-area:ups}
+#itk .news{grid-area:news;background:#16294a;color:#fff;display:flex;flex-direction:column;justify-content:space-between;gap:14px;font-size:13px}
+#itk .news strong{font-size:22px;line-height:1.35}
+#itk .part{grid-area:part;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:18px;align-items:center;justify-items:center;background:var(--sky)}
+#itk .part h2{grid-column:1/-1;justify-self:start}
+#itk .part img{height:24px;max-width:100%;object-fit:contain;filter:brightness(0);opacity:.7}
+@media(max-width:700px){#itk .why dl{grid-template-columns:1fr 1fr;row-gap:16px}
+#itk .why dl div:nth-child(3){padding-left:0;border-left:0}
+#itk .story ul{grid-template-columns:1fr}
+#itk .part{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
 #itk .ev{grid-area:ev}
 #itk .ev ul{margin-top:14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 #itk .ev img{width:100%;aspect-ratio:626/500;object-fit:cover;border-radius:14px}
@@ -298,7 +320,7 @@ grid-template-areas:
 #itk .board .tt{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #itk .board .meta{display:flex;justify-content:space-between;margin-top:5px;font-size:12px;color:#9fb2d6}
 #itk .board .go{color:var(--orange);font-weight:800}
-#itk .cat{min-height:250px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff}
+#itk .cat{min-height:220px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff}
 #itk .cat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 #itk .cat::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(6,14,30,.88))}
 #itk .cat b,#itk .cat span{position:relative;z-index:1}
@@ -314,11 +336,7 @@ grid-template-areas:
 #itk .c1{grid-area:c1}
 #itk .c2{grid-area:c2}
 #itk .c3{grid-area:c3}
-#itk .c1 img{height:0}
-#itk .c2 img,#itk .c3 img{flex:none;height:auto;aspect-ratio:1}
-#itk .c2,#itk .c3{background:#0048a0;color:#fff}
-#itk .c2 span,#itk .c3 span{margin-top:auto}
-#itk .c1 span{font-size:17px}
+#itk .case img{flex:none;height:auto;aspect-ratio:1}
 #itk .call{grid-area:call;background:var(--sky);display:flex;flex-direction:column;justify-content:space-between;gap:14px;font-size:13px;line-height:1.6}
 #itk .call strong{font-size:clamp(22px,2.2vw,30px);letter-spacing:-.02em}
 #itk .smb{grid-area:smb;background:var(--orange);color:#fff;display:flex;flex-direction:column;justify-content:space-between;gap:14px;font-size:13px;line-height:1.6}
@@ -329,7 +347,7 @@ grid-template-areas:
 @media(max-width:600px){#itk .cust{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:1000px){#itk .bento{grid-template-columns:repeat(2,minmax(0,1fr));padding-top:20px;
-grid-template-areas:"find find" "pick pick" "n1 n2" "n3 n4" "list list" "quote quote" "ev ev" "gpu ws" "srv sol" "c1 c1" "c2 c3" "call smb" "cust cust"}
+grid-template-areas:"find find" "why why" "pick pick" "story story" "list list" "quote quote" "ev ev" "gpu ws" "srv pc" "sol sw" "ups ups" "c1 c1" "c2 c2" "c3 c3" "call smb" "news news" "part part" "cust cust"}
 #itk .t{padding:18px;border-radius:20px}
 #itk .find{padding:22px}
 #itk .case{padding:0}
@@ -1805,10 +1823,21 @@ document.addEventListener("DOMContentLoaded", function() {
     <div class="hints" id="hints"></div>
   </section>
   <section class="t pick" id="pick" aria-label="추천 장비"></section>
-  <div class="t num n1"><strong>26<small>년</small></strong>업력 26년차의 전문기업</div>
-  <div class="t num n2"><strong>750<small>개사+</small></strong>26년 기준 고객사 수</div>
-  <div class="t num n3"><strong>200<small>건+</small></strong>IT 유지보수 계약 고객 수</div>
-  <div class="t num n4"><strong>2<small>시간</small></strong>평일 견적 요청 시 회신 시간</div>
+  <section class="t why">
+    <div><h2>WHY ITKET? 신뢰와 경험으로 만들어가는 차별화된 서비스</h2>
+    <p>2000년 설립된 아이티스정보통신(주)가 운영하는 HP 공식 파트너입니다. HP Z 워크스테이션·HP AI Station, HPE·Dell·Lenovo 서버, GPU 서버를 구성 상담부터 설치·유지보수까지 직접 지원하며, KAIST·SK하이닉스·한국전력공사 등 750개사 이상의 고객사와 함께하고 있습니다.</p></div>
+    <dl>
+      <div><dt>26<small>년</small></dt><dd>업력 26년차의 전문기업</dd></div>
+      <div><dt>200<small>건+</small></dt><dd>IT 유지보수 계약 고객 수</dd></div>
+      <div><dt>2<small>시간</small></dt><dd>평일 견적 요청 시 회신 시간</dd></div>
+      <div><dt>750<small>개사+</small></dt><dd>26년 기준 고객사 수</dd></div>
+    </dl>
+  </section>
+  <section class="t story"><h2>새로운 소식과 업데이트를 놓치지 마세요!</h2><ul>
+    <li><a href="https://www.itket.com/board/view.php?&bdId=docuread&sno=256"><img src="assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/slider_3025507688/f3d29e837e0ad2e2f2bf7a489e4a94dd_25791.jpg" alt="" loading="lazy"><span>자료실</span><b>HP OmniDesk Mini를 소개합니다</b></a></li>
+    <li><a href="https://www.itket.com/board/view.php?&bdId=news&sno=40"><img src="assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/slider_3025507688/eada880b1ee10dc90068a72dcaf933f0_44723.jpg" alt="" loading="lazy"><span>뉴스레터</span><b>아이티스정보통신(주) 11월호 Vol.34</b></a></li>
+    <li><a href="https://blog.naver.com/itketblog/224499716734"><img src="assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/slider_3025507688/7ad6f1f90495a5933eeb32b65d945320_48934.jpg" alt="" loading="lazy"><span>기업소식</span><b>HP Brand Day 세미나 리뷰</b></a></li>
+  </ul></section>
   <section class="t list" aria-live="polite"><h2 id="head"></h2><ul class="rows" id="rows"></ul></section>
   <section class="t quote"><h2>온라인 견적요청 현황</h2><ul class="board" id="board"></ul></section>
   <section class="t ev"><h2>신제품·이벤트</h2><ul>
@@ -1823,11 +1852,16 @@ document.addEventListener("DOMContentLoaded", function() {
   <a class="t cat ws" href="https://www.itket.com/ws/ws_intro.php"><img src="assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/slider_4269136848/1dbb8bfa393b7d1f29233fa6268eba2a_96820.png" alt=""><b>워크스테이션</b><span>설계, 그래픽, 영상 편집</span></a>
   <a class="t cat srv" href="https://www.itket.com/server/server_intro.php"><img src="assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/slider_4269136848/c2bacaf15bbe389460474ca23202097c_62455.jpg" alt=""><b>서버·스토리지</b><span>서버와 대용량 스토리지</span></a>
   <a class="t cat sol" href="https://www.itket.com/sol/sol_intro.php"><img src="assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/slider_4269136848/b78448b67da18864780a16605948bb8b_61690.jpg" alt=""><b>솔루션·네트워크</b><span>보안, 이중화, 화상회의</span></a>
+  <a class="t cat pc" href="https://www.itket.com/hp/hp_intro.php"><img src="assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/slider_4269136848/88b2be1ee95d3a87468d4f833dabda30_88441.png" alt="" loading="lazy"><b>데스크탑·노트북·모니터</b><span>업무 환경에 맞춘 데스크탑과 노트북</span></a>
+  <a class="t cat sw" href="https://www.itket.com/sw/sw_intro.php"><img src="assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/slider_4269136848/2930d8f27b17205c494ec42d2598b6de_49589.jpg" alt="" loading="lazy"><b>소프트웨어</b><span>운영체제, 오피스, 보안, 설계</span></a>
+  <a class="t cat ups" href="https://www.itket.com/ups/ups_intro.php"><img src="assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/slider_4269136848/7ba8ca4e77bcc9cbdaa800a9c68465f3_16565.jpg" alt="" loading="lazy"><b>UPS</b><span>서버와 장비를 지키는 전력 공급</span></a>
   <a class="t case c1" id="c1"></a>
   <a class="t case c2" id="c2"></a>
   <a class="t case c3" id="c3"></a>
   <a class="t call" href="tel:02-785-1511"><span>전화 상담 (평일 09:00~18:00)</span><strong>02-785-1511</strong><span>기술지원 02-785-1512</span></a>
   <a class="t smb" href="https://www.itket.com/smb/smb_package.php"><span>중소기업 전용관</span><strong>랜섬웨어 패키지<br>OA 패키지</strong><span>패키지 보러 가기</span></a>
+  <a class="t news" href="https://page.stibee.com/subscriptions/437351" target="_blank" rel="noopener"><span>뉴스레터</span><strong>뉴스레터 구독하기</strong><span>아이티스정보통신(주) 11월호 Vol.34</span></a>
+  <section class="t part" aria-label="파트너"><h2>Partners</h2><img src="assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/partners/hp.png" alt="" loading="lazy"><img src="assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/partners/hpe.png" alt="" loading="lazy"><img src="assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/partners/dell.png" alt="" loading="lazy"><img src="assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/partners/lenovo.png" alt="" loading="lazy"><img src="assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/partners/asus.png" alt="" loading="lazy"><img src="assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/partners/mitac.png" alt="" loading="lazy"><img src="assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/partners/huawei.png" alt="" loading="lazy"><img src="assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/partners/lg.png" alt="" loading="lazy"><img src="assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/partners/ms.png" alt="" loading="lazy"><img src="assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/partners/3d.png" alt="" loading="lazy"><img src="assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/partners/gstarcad.png" alt="" loading="lazy"><img src="assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/partners/etevers.png" alt="" loading="lazy"><img src="assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/partners/interi.png" alt="" loading="lazy"><img src="assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/partners/kmc.png" alt="" loading="lazy"></section>
   <section class="t cust" id="trust" aria-label="고객사"></section>
 </div>
 </div>
