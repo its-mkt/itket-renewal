@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>아이티켓 시안 3 · 구축 현장</title>
+<link rel="stylesheet" href="shared/base.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#fff;--ink:#14201d;--green:#0e4a3b;--sun:#ffcc33;--soft:#e8efec}
+body{background:var(--bg);color:var(--ink)}
+.serif,h1,h2,h3{font-family:'Hahmlet',serif}
+.top{background:var(--green);color:#fff}
+.cover{background:var(--green);color:#fff;padding:48px 0 0}
+.cover .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end}
+.cover h1{font-size:clamp(36px,5.4vw,76px);line-height:1.24;font-weight:800;letter-spacing:-.04em;padding-bottom:56px}
+.cover .side{align-self:stretch;display:flex;flex-direction:column;justify-content:flex-end}
+.cover p.lead{font-size:18px;line-height:1.85;color:#d6e6e0;max-width:42ch;margin-bottom:28px}
+.cover figure{background:#fff;color:var(--ink);border-radius:200px 200px 0 0;padding:64px 40px 0;overflow:hidden}
+.cover figure img{width:100%;aspect-ratio:1;object-fit:cover}
+.cover figcaption{padding:18px 0 22px;font-size:15px;font-weight:600;line-height:1.5}
+.story{padding:96px 0 0;display:grid;grid-template-columns:7fr 5fr;gap:56px;align-items:center}
+.story:nth-child(even) .ph{order:2}
+.story .ph img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px}
+.story h2{font-size:clamp(24px,2.6vw,36px);line-height:1.4;letter-spacing:-.025em}
+.story .when{margin-top:12px;color:#5c6e68;font-size:14px}
+.story .read{display:inline-block;margin-top:16px;border-bottom:3px solid var(--sun);font-weight:700;padding-bottom:2px}
+.used{margin-top:34px;background:var(--soft);border-radius:10px;padding:20px}
+.used h3{font-size:16px;margin-bottom:12px}
+.used li{display:grid;grid-template-columns:68px 1fr auto;gap:14px;align-items:center;padding:10px 0;border-top:1px solid #cbdad4}
+.used img{width:68px;height:68px;object-fit:contain;background:#fff;border-radius:6px}
+.used a{font-size:14px;line-height:1.5}
+.used button,.shelf button{background:var(--green);color:#fff;border:0;border-radius:999px;padding:9px 15px;font-size:13px;font-weight:700;white-space:nowrap}
+.used button[aria-pressed=true],.shelf button[aria-pressed=true]{background:var(--sun);color:var(--ink)}
+.index{margin-top:112px;background:var(--sun);padding:72px 0}
+.index h2,.shelf-sec h2,.people h2{font-size:32px;letter-spacing:-.03em;margin-bottom:28px}
+.index ul{display:grid;grid-template-columns:repeat(3,1fr);column-gap:32px}
+.index a{display:block;border-top:2px solid var(--ink);padding:16px 0 30px;font-family:'Hahmlet',serif;font-size:24px;font-weight:600}
+.index a span{display:block;font-family:'Pretendard Variable',sans-serif;font-size:14px;font-weight:400;margin-top:8px;line-height:1.7}
+.shelf-sec{padding:80px 0}
+.shelf{display:grid;grid-auto-flow:column;grid-auto-columns:250px;gap:20px;overflow-x:auto;padding-bottom:18px}
+.shelf li{display:flex;flex-direction:column;gap:12px}
+.shelf img{width:100%;aspect-ratio:1;object-fit:contain;border:1px solid var(--soft);border-radius:125px 125px 8px 8px;padding:24px}
+.shelf a.n{font-size:14px;line-height:1.55;flex:1}
+.shelf button{align-self:start}
+.people{background:var(--green);color:#fff;padding:80px 0}
+.people ul{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.people li{background:#fff;border-radius:6px;height:72px;display:grid;place-items:center;padding:14px}
+.people img{max-height:38px;object-fit:contain}
+.people .cta{margin-top:48px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+.people .cta strong{font-family:'Hahmlet',serif;font-size:28px}
+.people .cta a{background:var(--sun);color:var(--ink);padding:16px 28px;border-radius:999px;font-weight:800}
+footer{padding:32px 0 60px;font-size:14px;line-height:1.9;color:#4f615b}
+@media(max-width:960px){.cover .wrap,.story{grid-template-columns:1fr;gap:24px}.cover h1{padding-bottom:0}.story{padding-top:64px}.story:nth-child(even) .ph{order:0}.index ul{grid-template-columns:1fr}.people ul{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){.used li{grid-template-columns:52px 1fr}.used img{width:52px;height:52px}.used button{grid-column:2;justify-self:start}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo serif" href="design-3.html">아이티켓</a>
+  <nav>
+    <a href="https://www.itket.com/board/list.php?bdId=Constructioncase">구축사례</a><a href="https://www.itket.com/gpu/gpu_main_intro.php">GPU서버</a><a href="https://www.itket.com/ws/ws_intro.php">워크스테이션</a><a href="https://www.itket.com/server/server_intro.php">서버·스토리지</a><a href="https://www.itket.com/sol/sol_intro.php">솔루션</a><a href="https://www.itket.com/company/ceo.php">회사소개</a>
+  </nav>
+  <div class="util"><a href="https://www.itket.com/member/login.php">로그인</a><button type="button" data-open-basket style="color:inherit">견적함 <span data-count>0</span></button></div>
+</header>
+
+<main>
+  <section class="cover">
+    <div class="wrap">
+      <div class="side">
+        <h1>장비가 놓인<br>자리까지<br>책임집니다</h1>
+        <p class="lead">2000년부터 연구실, 공장, 학교, 공공기관의 서버실을 채워 왔습니다. 어디에 무엇을 설치했는지 보고, 같은 구성을 그대로 담아 견적을 받으세요.</p>
+      </div>
+      <figure id="coverCase"></figure>
+    </div>
+  </section>
+
+  <div class="wrap" id="stories"></div>
+
+  <section class="index">
+    <div class="wrap">
+      <h2>무엇을 찾으세요?</h2>
+      <ul>
+        <li><a href="https://www.itket.com/gpu/gpu_main_intro.php">AI·딥러닝 인프라<span>GPU 서버, AI Station, 관리 솔루션</span></a></li>
+        <li><a href="https://www.itket.com/ws/ws_intro.php">설계·영상 작업<span>HP Z 워크스테이션과 모바일 워크스테이션</span></a></li>
+        <li><a href="https://www.itket.com/server/server_intro.php">사내 서버와 저장공간<span>HPE·Dell·Lenovo 서버, 스토리지, 백업</span></a></li>
+        <li><a href="https://www.itket.com/fire/fw_intro.php">네트워크와 보안<span>방화벽, 랜섬웨어 대비 패키지</span></a></li>
+        <li><a href="https://www.itket.com/hp/hp_intro.php">직원용 PC<span>데스크탑, 노트북, 모니터</span></a></li>
+        <li><a href="https://www.itket.com/maint/maint_intro.php">운영과 유지보수<span>장애 대응, 원격지원, 리스</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap shelf-sec">
+    <h2>지금 많이 상담하는 장비</h2>
+    <ul class="shelf" id="shelf"></ul>
+  </section>
+
+  <section class="people">
+    <div class="wrap">
+      <h2>이런 곳들이 맡겼습니다</h2>
+      <ul id="logos"></ul>
+      <div class="cta"><strong>우리 현장도 상담받고 싶다면</strong><a href="https://www.itket.com/dbk/dbk_estimate_list.php?page=1&ptype=e">견적요청 남기기</a></div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">아이티스정보통신(주), 서울특별시 영등포구 63로 32 콤비빌딩 210, 217~222호<br>02-785-1511 / 기술지원 02-785-1512, 평일 09:00~18:00</div></footer>
+
+<script src="shared/data.js"></script>
+<script src="shared/shop.js"></script>
+<script>
+(function(){
+  var esc = ITKShop.esc, P = ITK.products, C = ITK.cases;
+  function by(g){return P.filter(function(p){return p.group===g;});}
+  function clean(t){return t.replace(/^\[[^\]]+\]\s*/, '').replace(/\.\.\.$/, '…');}
+  function tag(t){var m=t.match(/^\[([^\]]+)\]/);return m?m[1]:'';}
+  function groupFor(c){return /GPU/.test(tag(c.title))?'gpu':'server';}
+  var cover = C.filter(function(c){return /GPU/.test(c.title);})[0] || C[0];
+  document.getElementById('coverCase').innerHTML = '<a href="'+cover.url+'"><img src="'+cover.img+'" alt=""><figcaption>'+esc(clean(cover.title))+'</figcaption></a>';
+  // 담아 둔 상품군(GPU·서버·스토리지)과 맞는 사례만 장비를 곁들인다
+  var picked = C.filter(function(c){return c!==cover && /^\[(GPU서버|서버|스토리지)\]/.test(c.title);}).slice(0,3);
+  document.getElementById('stories').innerHTML = picked.map(function(c,i){
+    var all = by(groupFor(c)), gear = [all[i % all.length], all[(i+1) % all.length]];
+    return '<article class="story"><a class="ph" href="'+c.url+'"><img src="'+c.img+'" alt="" loading="lazy"></a><div>'+
+      '<h2>'+esc(clean(c.title))+'</h2><p class="when">'+esc(tag(c.title))+' 구축, '+c.date+'</p><a class="read" href="'+c.url+'">구축 과정 읽기</a>'+
+      '<div class="used"><h3>비슷한 현장에 제안하는 장비</h3><ul>'+gear.map(function(p){
+        return '<li><img src="'+p.img+'" alt=""><a href="'+p.url+'">'+esc(p.name)+'</a><button type="button" data-add="'+p.no+'" data-off="담기"></button></li>';}).join('')+'</ul></div></div></article>';
+  }).join('');
+  document.getElementById('shelf').innerHTML = ['gpu','ws','ai','mws','server','pc'].reduce(function(a,g){return a.concat(by(g).slice(0,2));},[]).map(function(p){
+    return '<li><a href="'+p.url+'"><img src="'+p.img+'" alt="" loading="lazy"></a><a class="n" href="'+p.url+'">'+esc(p.name)+'</a><button type="button" data-add="'+p.no+'"></button></li>';}).join('');
+  document.getElementById('logos').innerHTML = ITK.logos.filter(function(s){return /kaist|SK_Hynix|Kepco|kia|hyundai|LIGNex|tesla|Coupang|seouluni|koreauni|asan|nts_|Gmarket|hdo_|daewoo|furiosa|hanyang|kma_/i.test(s);}).slice(0,18).map(function(s){return '<li><img src="'+s+'" alt="" loading="lazy"></li>';}).join('');
+  ITKShop.paint();
+})();
+</script>
+</body>
+</html>

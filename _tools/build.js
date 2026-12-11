@@ -1,5 +1,5 @@
 // itket.com 메인 페이지 정적 클론 빌드
-// 사용: node _tools/build.js            (_source/index.html → index.html + assets/)
+// 사용: node _tools/build.js            (_source/index.html → original.html + assets/)
 //       node _tools/build.js --fetch    (운영 메인을 새로 받아 _source/index.html 갱신 후 빌드)
 // - 이미지·CSS·JS 는 assets/<호스트>/<원래 경로> 로 내려받고 주소를 바꾼다
 // - 메뉴·상품 링크는 운영 사이트(https://www.itket.com) 절대 주소로 바꾼다
@@ -182,7 +182,9 @@ async function main() {
   let out = rewriteHtml(fs.readFileSync(src, 'utf8'));
   const boardMap = await buildBoardCache();
   out = out.replace(/<\/head>/i, caseShim(boardMap) + '\n</head>');
-  fs.writeFileSync(path.join(ROOT, 'index.html'), out);
+  // 시안 전환 버튼
+  out = out.replace(/<\/body>/i, '<script src="shared/shop.js"></script>\n</body>');
+  fs.writeFileSync(path.join(ROOT, 'original.html'), out);
 
   // 자원 내려받기 (CSS 안의 url() 은 받으면서 큐에 추가)
   const done = new Set();
@@ -204,7 +206,7 @@ async function main() {
       }
     }
   }
-  console.log(`index.html 작성, 자원 ${n}개 받음, 실패 ${failed.length}개`);
+  console.log(`original.html 작성, 자원 ${n}개 받음, 실패 ${failed.length}개`);
   if (failed.length) {
     fs.writeFileSync(path.join(ROOT, '_tools', 'failed.txt'), failed.join('\n') + '\n');
     console.log(failed.join('\n'));

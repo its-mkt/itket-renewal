@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>아이티켓 시안 5 · 견적 접수대</title>
+<link rel="stylesheet" href="shared/base.css">
+<style>
+:root{--sky:#dceaff;--ink:#0d1b33;--orange:#ff5b1f;--white:#fff;--gray:#56668a}
+body{background:var(--sky);color:var(--ink)}
+.desk{padding:7vh 0 48px;text-align:center}
+.desk h1{font-size:clamp(30px,4.8vw,62px);font-weight:850;letter-spacing:-.04em;line-height:1.22}
+.ask{margin:34px auto 0;max-width:860px;display:flex;gap:8px;background:var(--white);border-radius:999px;padding:9px;border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink)}
+.ask input{flex:1;min-width:0;border:0;outline:0;background:transparent;font-size:19px;padding:12px 22px}
+.ask:focus-within{box-shadow:8px 8px 0 var(--orange)}
+.ask button{border:0;border-radius:999px;background:var(--orange);color:#fff;font-weight:800;padding:0 28px;white-space:nowrap}
+.hints{margin-top:24px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.hints button{border:0;background:#fff;border-radius:999px;padding:9px 16px;font-size:14px;font-weight:600}
+.hints button[aria-pressed=true]{background:var(--ink);color:#fff}
+.answer{background:#fff;border-radius:28px;padding:28px;min-height:200px}
+.answer .head{font-size:17px;font-weight:700;margin-bottom:8px}
+.rows li{display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:20px;align-items:center;padding:14px 0;border-top:1px solid #e4ebf7}
+.rows img{width:88px;height:72px;object-fit:contain}
+.rows h3{font-size:16px;line-height:1.45}
+.rows p{color:var(--gray);font-size:13px;margin-top:4px;line-height:1.55}
+.rows button{border:2px solid var(--ink);background:#fff;border-radius:999px;padding:9px 18px;font-weight:700;font-size:14px;white-space:nowrap}
+.rows button[aria-pressed=true]{background:var(--ink);color:#fff}
+.none{padding:28px 0;color:var(--gray);line-height:1.8}
+.none a{color:var(--orange);font-weight:700;text-decoration:underline}
+.cols{display:grid;grid-template-columns:7fr 5fr;gap:20px;margin-top:20px;align-items:start}
+.card{background:#fff;border-radius:28px;padding:28px}
+.card.dark{background:var(--ink);color:#fff}
+.card h2{font-size:21px;margin-bottom:14px;letter-spacing:-.02em}
+.board li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:13px 0;border-top:1px solid #24375c;font-size:14px}
+.board .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.board .s{font-size:12px;font-weight:800;border-radius:999px;padding:5px 11px;background:#fff;color:var(--ink)}
+.board .s.go{background:var(--orange);color:#fff}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.menu a{background:var(--sky);border-radius:16px;padding:16px;font-weight:800}
+.menu a span{display:block;font-weight:400;font-size:13px;color:var(--gray);margin-top:4px}
+.menu a:hover{background:#c8dbff}
+.cases{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:20px}
+.cases a{background:#fff;border-radius:22px;overflow:hidden}
+.cases img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.cases span{display:block;padding:14px 16px 18px;font-size:14px;line-height:1.55;font-weight:600}
+.trust{margin:20px 0;background:#fff;border-radius:28px;padding:28px;display:flex;flex-wrap:wrap;gap:24px 40px;justify-content:space-between;align-items:center}
+.trust img{height:26px;object-fit:contain}
+footer{padding:28px 0 56px;font-size:14px;line-height:1.9;color:var(--gray);text-align:center}
+@media(max-width:900px){.cols{grid-template-columns:1fr}.cases{grid-template-columns:1fr 1fr}.ask{border-radius:24px;flex-direction:column}.ask button{padding:14px;border-radius:16px}.answer,.card{padding:18px}.rows li{grid-template-columns:60px minmax(0,1fr)}.rows img{width:60px;height:56px}.rows button{grid-column:2;justify-self:start}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="design-5.html">아이티켓</a>
+  <nav>
+    <a href="https://www.itket.com/dbk/dbk_estimate_list.php?page=1&ptype=e">견적요청</a><a href="https://www.itket.com/board/list.php?bdId=Constructioncase">구축사례</a><a href="https://www.itket.com/board/list.php?bdId=event&period=current">프로모션</a><a href="https://367.co.kr/">원격지원</a><a href="https://www.itket.com/faq/faq_intro.php">자주 묻는 질문</a>
+  </nav>
+  <div class="util"><a href="https://www.itket.com/member/login.php">로그인</a><button type="button" data-open-basket>견적함 <span data-count>0</span></button></div>
+</header>
+
+<main class="wrap">
+  <section class="desk">
+    <h1>어떤 장비를 찾으세요?</h1>
+    <form class="ask" id="ask" role="search">
+      <label class="sr" for="q">장비 이름이나 사양</label>
+      <input id="q" type="search" placeholder="예: Z8, RTX, 랙 서버, 노트북 32GB" autocomplete="off">
+      <button>쇼핑몰 전체에서 찾기</button>
+    </form>
+    <div class="hints" id="hints"></div>
+  </section>
+
+  <section class="answer" aria-live="polite">
+    <p class="head" id="head"></p>
+    <ul class="rows" id="rows"></ul>
+  </section>
+
+  <div class="cols">
+    <section class="card dark">
+      <h2>방금 들어온 견적요청</h2>
+      <ul class="board" id="board"></ul>
+    </section>
+    <section class="card">
+      <h2>바로 가기</h2>
+      <div class="menu">
+        <a href="https://www.itket.com/gpu/gpu_main_intro.php">GPU서버<span>AI·딥러닝</span></a>
+        <a href="https://www.itket.com/ws/ws_intro.php">워크스테이션<span>HP Z</span></a>
+        <a href="https://www.itket.com/server/server_intro.php">서버<span>HPE, Dell, Lenovo</span></a>
+        <a href="https://www.itket.com/storage/storage_intro.php">스토리지<span>백업, 이중화</span></a>
+        <a href="https://www.itket.com/smb/smb_package.php">중소기업 전용관<span>패키지, 컨설팅</span></a>
+        <a href="https://www.itket.com/maint/maint_intro.php">유지보수<span>장애 대응</span></a>
+      </div>
+    </section>
+  </div>
+
+  <section class="cases" id="cases"></section>
+  <section class="trust" id="trust" aria-label="고객사"></section>
+</main>
+<footer>평일 02-785-1511 (09:00~18:00), 기술지원 02-785-1512<br>아이티스정보통신(주), 서울특별시 영등포구 63로 32 콤비빌딩 210, 217~222호</footer>
+
+<script src="shared/data.js"></script>
+<script src="shared/shop.js"></script>
+<script>
+(function(){
+  var esc = ITKShop.esc, P = ITK.products;
+  var q = document.getElementById('q'), rows = document.getElementById('rows'), head = document.getElementById('head'), hints = document.getElementById('hints');
+  var HINTS = [['','많이 찾는 장비'],['ZGX','AI Station'],['Z8','HP Z8'],['ProLiant','HPE 서버'],['ZBook','ZBook'],['프로북','업무용 노트북']];
+  hints.innerHTML = HINTS.map(function(h){return '<button type="button" data-q="'+h[0]+'">'+h[1]+'</button>';}).join('');
+  var searchUrl = function(v){return ITKShop.LIVE + '/goods/goods_search.php?keyword=' + encodeURIComponent(v);};
+  function draw(){
+    var v = q.value.trim().toLowerCase(), words = v.split(/\s+/);
+    var found = v ? P.filter(function(p){var s=(p.name+' '+p.spec.join(' ')+' '+p.groupLabel).toLowerCase(); return words.every(function(w){return s.indexOf(w)>=0;});})
+                  : ['11012','9558','11265','10905'].map(function(n){return ITKShop.product(n);}).filter(Boolean);
+    head.textContent = v ? '「'+q.value.trim()+'」에 맞는 장비 '+found.length+'개' : '많이 찾는 장비';
+    rows.innerHTML = found.length ? found.slice(0,6).map(function(p){
+      return '<li><a href="'+p.url+'"><img src="'+p.img+'" alt=""></a><div><h3><a href="'+p.url+'">'+esc(p.name)+'</a></h3><p>'+esc(p.spec.slice(0,3).join(' / '))+'</p></div><button type="button" data-add="'+p.no+'"></button></li>';}).join('')
+      : '<li style="display:block" class="none">여기에는 없는 장비입니다. <a href="'+searchUrl(q.value.trim())+'">쇼핑몰 전체에서 찾기</a>를 누르거나, <a href="'+ITKShop.LIVE+'/dbk/dbk_estimate_list.php?page=1&ptype=e">필요한 사양을 견적요청으로 남겨 주세요.</a></li>';
+    hints.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed', b.dataset.q.toLowerCase()===v);});
+    ITKShop.paint();
+  }
+  q.addEventListener('input', draw);
+  hints.addEventListener('click', function(e){var b=e.target.closest('button'); if(b){q.value=b.dataset.q; draw();}});
+  document.getElementById('ask').addEventListener('submit', function(e){e.preventDefault(); location.href = searchUrl(q.value.trim());});
+  draw();
+  document.getElementById('board').innerHTML = ITK.quotes.map(function(r){return '<li><span class="s'+(r.state==='견적진행'?' go':'')+'">'+r.state+'</span><span class="t">'+esc(r.title)+'</span><time>'+r.date+'</time></li>';}).join('');
+  document.getElementById('cases').innerHTML = ITK.cases.slice(0,4).map(function(c){return '<a href="'+c.url+'"><img src="'+c.img+'" alt="" loading="lazy"><span>'+esc(c.title)+'</span></a>';}).join('');
+  document.getElementById('trust').innerHTML = ITK.logos.filter(function(s){return /kaist|SK_Hynix|Kepco|kia_|LIGNex|tesla|Coupang|seouluni|furiosa|daewoo/i.test(s);}).slice(0,9).map(function(s){return '<img src="'+s+'" alt="" loading="lazy">';}).join('');
+})();
+</script>
+</body>
+</html>

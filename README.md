@@ -3,10 +3,13 @@
 https://www.itket.com/ 메인 페이지의 정적 클론 (2026-12-11 수집). 메인 리뉴얼 시안 작업·공유용이며 **실제 쇼핑몰이 아닙니다.**
 
 - 미리보기: https://its.itket.com/itket-renewal/
+- 시안: 우측 상단 버튼으로 전환 (`index.html`=1 구성 상담실, `design-2`=서버 랙, `design-3`=구축 현장, `design-4`=제품 전시실, `design-5`=견적 접수대, `original.html`=운영 화면 클론)
+- 시안 공용: `shared/`(전환 버튼·견적함·데이터), 데이터 갱신 `node _tools/designs-data.js`
 - 로컬 확인: `npx http-server . -p 7000 -c-1` → http://localhost:7000/
 
 ## 구조
-- `index.html` — 메인 페이지 (빌드 결과, 리뉴얼은 이 파일을 고친다)
+- `index.html`, `design-2~5.html` — 리뉴얼 시안
+- `original.html` — 운영 메인 클론 (빌드 결과)
 - `assets/<호스트>/<원래 경로>` — 내려받은 CSS·JS·이미지 (`www.itket.com/data/skin/front/designbook_air_RES/…` 가 스킨)
 - `board/case-list-*.html` — 메인 「구축사례」가 불러오는 게시판 목록 사본 (탭별)
 - `_source/index.html` — 수집한 운영 메인 원본
@@ -21,6 +24,6 @@ https://www.itket.com/ 메인 페이지의 정적 클론 (2026-12-11 수집). �
 
 ## 다시 수집
 ```bash
-node _tools/build.js --fetch   # 운영 메인을 새로 받아 다시 빌드 (index.html 을 덮어쓰므로 리뉴얼 작업 전에만)
+node _tools/build.js --fetch   # 운영 메인을 새로 받아 다시 빌드 (original.html 만 다시 만듦, 시안은 그대로)
 node _tools/build.js           # _source/index.html 로 다시 빌드
 ```
