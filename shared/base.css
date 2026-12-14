@@ -11,13 +11,12 @@ body{overflow:visible}
 #itk :where(h1,h2,h3,p,ul,ol,figure,dl){margin:0;padding:0}
 #itk :where(ul,ol){list-style:none}
 #itk :where(button,input){font:inherit;color:inherit;cursor:pointer}
-#itk :focus-visible{outline:3px solid #ff8a00;outline-offset:2px}
+#itk :focus-visible{outline:3px solid #FF5050;outline-offset:2px}
 #itk .wr{width:min(1390px,100% - 76px);margin-inline:auto}
 #itk .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media(max-width:900px){#itk .wr{width:calc(100% - 32px)}}
 @media(prefers-reduced-motion:reduce){#itk *{animation:none!important;transition:none!important}}
-/* 시안 1(애플 스타일): 본문 밖에 붙는 견적함 버튼·서랍도 같은 모양으로 */
-body:has(.itk-1) #itk-fab{background:#0066cc;border:0;font-weight:400;box-shadow:none}
-body:has(.itk-1) #itk-drawer{color:#1d1d1f}
-body:has(.itk-1) #itk-drawer aside footer a{background:#0066cc;border-color:#0066cc;border-radius:999px;color:#fff}
-body:has(.itk-1) #itk-drawer aside footer button{border-color:#0066cc;color:#0066cc;border-radius:999px}
+/* 시안 3: 본문 밖의 견적함 버튼도 알약 모양을 쓰지 않는다 */
+body:has(.itk-3) #itk-fab,body:has(.itk-3) #itk-drawer aside footer :is(a,button){border-radius:8px}
+/* HP 브랜드 색 — 시안 전체가 이 팔레트만 쓴다. 규칙: docs/hp-brand-color.md (예전 #0096D6 금지) */
+#itk{--hp-blue:#024AD8;--hp-blue-4:#72A3FF;--hp-blue-5:#518CFF;--hp-blue-6:#296EF9;--hp-blue-0:#E4EEFA;--hp-blue-9:#0E3191;--hp-storm:#6D9AAB;--hp-storm-4:#7FADBE;--hp-storm-6:#568393;--hp-storm-7:#447180;--hp-bloom:#FF5050;--hp-bloom-4:#FD7370;--hp-bloom-6:#E54041;--hp-bloom-7:#CC2D32}
