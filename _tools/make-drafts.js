@@ -18,6 +18,7 @@ function scope(css) {
     const inner = css.slice(open + 1, j - 1);
     i = j;
     if (sel.startsWith('@media')) { out += `${sel}{${scope(inner)}}\n`; continue; }
+    if (/^@(-webkit-)?keyframes/.test(sel)) { out += `${sel}{${inner}}\n`; continue; }
     const list = sel.split(',').map((s) => s.trim())
       .filter((s) => !/^(footer|\.top\b)/.test(s))
       .map((s) => (s === ':root' || s === 'body' ? '#itk' : '#itk ' + s));
@@ -36,7 +37,7 @@ if (start < 0 || floating < 0 || end < 0) throw new Error('original.html 에서 
 const headerCss = (shell.slice(start, floating).match(/<link [^>]*\/main\.css"[^>]*>/) || [])[0];
 if (!headerCss) throw new Error('main.css 링크를 찾지 못함');
 
-for (let n = 1; n <= 5; n++) {
+for (let n = 1; n <= 8; n++) {
   const src = read(`drafts/${n}.html`);
   const title = src.match(/<title>([\s\S]*?)<\/title>/)[1];
   const fonts = (src.match(/<link [^>]*>/g) || []).join('\n');
@@ -47,6 +48,7 @@ for (let n = 1; n <= 5; n++) {
 ${headerCss}
 <div id="itk" class="itk-${n}">${body}</div>
 <script src="shared/data.js"></script>
+<script src="shared/shelf.js"></script>
 <script src="shared/shop.js"></script>
 <script>document.addEventListener('DOMContentLoaded', function () {${script}});</script>
 `;
@@ -57,4 +59,4 @@ ${headerCss}
   html = html.replace(/<\/head>/i, () => `${fonts}\n<link rel="stylesheet" href="shared/base.css">\n<style>\n${css}</style>\n</head>`);
   fs.writeFileSync(path.join(ROOT, n === 1 ? 'index.html' : `design-${n}.html`), html);
 }
-console.log('index.html, design-2~5.html 조립 완료');
+console.log('index.html, design-2~8.html 조립 완료');

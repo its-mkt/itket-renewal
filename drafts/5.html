@@ -1,7 +1,7 @@
 <!-- 시안 5 벤토 보드 : 메인 본문만. 헤더·푸터는 original.html 것을 쓴다. 고친 뒤 node _tools/make-drafts.js -->
 <title>아이티켓 시안 5 · 모듈형 대시보드</title>
 <style>
-:root{--bg:#0d1b33;--tile:#fff;--ink:#0d1b33;--sky:#eef1f5;--blue:#33507f;--orange:#1b2c4d;--gray:#5a6888}
+:root{--bg:#0a1d4e;--tile:#fff;--ink:#000000;--sky:#eef1f5;--blue:#103fb2;--orange:#0c2877;--gray:#686868}
 :root{background:var(--bg);color:var(--ink)}
 .bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;padding-top:156px;padding-bottom:64px;
 grid-template-areas:
@@ -21,12 +21,12 @@ grid-template-areas:
 "cust cust cust cust cust cust cust cust cust cust cust cust"}
 .t{background:var(--tile);color:var(--ink);border-radius:26px;padding:26px;min-width:0;position:relative;overflow:hidden}
 .t h2{font-size:20px;letter-spacing:-.02em}
-.find{grid-area:find;background:#243a63;color:#fff;padding:36px;display:flex;flex-direction:column;justify-content:center}
+.find{grid-area:find;background:#0e3191;color:#fff;padding:36px;display:flex;flex-direction:column;justify-content:center}
 .find h1{font-size:clamp(30px,3.6vw,52px);letter-spacing:-.04em;line-height:1.2}
 .ask{margin-top:24px;display:flex;gap:6px;background:#fff;border-radius:18px;padding:7px}
 .ask input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font-size:17px;padding:10px 14px}
 .ask button{border:0;border-radius:13px;background:var(--ink);color:#fff;font-weight:700;padding:0 20px;white-space:nowrap}
-.ask:focus-within{outline:3px solid #a9bbdd}
+.ask:focus-within{outline:3px solid #8fbaff}
 .hints{margin-top:14px;display:flex;gap:6px;flex-wrap:wrap}
 .hints button{border:1px solid rgba(255,255,255,.45);background:transparent;color:#fff;border-radius:999px;min-height:40px;padding:7px 15px;font-size:13px;font-weight:600}
 .hints button[aria-pressed=true]{background:#fff;border-color:#fff;color:var(--blue)}
@@ -39,8 +39,8 @@ grid-template-areas:
 .add[aria-pressed=true]{background:var(--ink);color:#fff}
 .why{grid-area:why;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
 .why p{color:var(--gray);font-size:14.5px;line-height:1.75;margin-top:8px;max-width:72ch}
-.why dl{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #e4ebf7;padding-top:18px}
-.why dl div{padding:0 14px;border-left:1px solid #e4ebf7}
+.why dl{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #eaeaea;padding-top:18px}
+.why dl div{padding:0 14px;border-left:1px solid #eaeaea}
 .why dl div:first-child{padding-left:0;border-left:0}
 .why dt{font-size:clamp(26px,2.8vw,40px);font-weight:800;letter-spacing:-.04em;line-height:1.1;white-space:nowrap}
 .why dt small{font-size:.5em;margin-left:2px}
@@ -52,11 +52,13 @@ grid-template-areas:
 .story .kind{display:inline-block;margin-top:6px;padding:4px 0;font-size:12.5px;color:var(--blue);font-weight:700}
 .story b{display:block;margin-top:2px;font-size:15px;line-height:1.45}
 .pc{grid-area:pc}.sw{grid-area:sw}.ups{grid-area:ups}
-.news{grid-area:news;background:#16294a;color:#fff;display:flex;flex-direction:column;justify-content:space-between;gap:14px;font-size:13px}
+.news{grid-area:news;background:#0a2162;color:#fff;display:flex;flex-direction:column;justify-content:space-between;gap:14px;font-size:13px}
 .news strong{font-size:22px;line-height:1.35}
 .part{grid-area:part;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:18px;align-items:center;justify-items:center;background:var(--sky)}
 .part h2{grid-column:1/-1;justify-self:start}
 .part img{height:24px;max-width:100%;object-fit:contain;filter:brightness(0);opacity:.7}
+/* HP 로고는 항상 파랑 (docs/hp-brand-color.md 7) */
+.part img.hp{height:30px;filter:none;opacity:1}
 @media(max-width:700px){.why dl{grid-template-columns:1fr 1fr;row-gap:16px}.why dl div:nth-child(3){padding-left:0;border-left:0}.story ul{grid-template-columns:1fr}.part{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .ev{grid-area:ev}
 .ev ul{margin-top:14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
@@ -66,7 +68,7 @@ grid-template-areas:
 .hero ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .hero a{position:relative;display:flex;flex-direction:column;justify-content:flex-end;height:100%;min-height:210px;padding:18px;border-radius:14px;overflow:hidden;color:#fff;background:var(--ink)}
 .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero a::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(6,14,30,.1),rgba(6,14,30,.88))}
+.hero a::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(14,14,14,0.1),rgba(14,14,14,0.88))}
 .hero b,.hero span{position:relative;z-index:1}
 .hero b{font-size:20px;line-height:1.35;letter-spacing:-.02em}
 .hero span{margin-top:6px;font-size:13px;line-height:1.55}
@@ -82,21 +84,21 @@ grid-template-areas:
 .list .rows{flex:1;display:flex;flex-direction:column}
 .list .rows li{flex:1}
 .rows{margin-top:10px}
-.rows li{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:16px;align-items:center;padding:12px 0;border-top:1px solid #e4ebf7}
+.rows li{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:16px;align-items:center;padding:12px 0;border-top:1px solid #eaeaea}
 .rows img{width:72px;height:60px;object-fit:contain}
 .rows h3{font-size:15px;line-height:1.4}
 .rows p{color:var(--gray);font-size:12.5px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .none{padding:22px 0;color:var(--gray);line-height:1.8}
 .none a{color:var(--orange);font-weight:700;text-decoration:underline}
-.quote{grid-area:quote;background:#16294a;color:#fff}
-.board li{padding:11px 0;border-top:1px solid #2c4470;font-size:13.5px;margin-top:0}
+.quote{grid-area:quote;background:#0a2162;color:#fff}
+.board li{padding:11px 0;border-top:1px solid #103fb2;font-size:13.5px;margin-top:0}
 .board li:first-child{margin-top:12px}
 .board .tt{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.board .meta{display:flex;justify-content:space-between;margin-top:5px;font-size:12px;color:#9fb2d6}
+.board .meta{display:flex;justify-content:space-between;margin-top:5px;font-size:12px;color:#8fbaff}
 .board .go{color:#fff;font-weight:800}
 .cat{min-height:220px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff}
 .cat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.cat::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(6,14,30,.88))}
+.cat::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(14,14,14,0.88))}
 .cat b,.cat span{position:relative;z-index:1}
 .cat b{font-size:20px;font-weight:800}
 .cat span{font-size:13px;margin-top:4px;opacity:.85}
@@ -105,10 +107,14 @@ grid-template-areas:
 .case img{width:100%;flex:1;min-height:150px;object-fit:cover}
 .case span{display:block;padding:14px 18px 18px;font-size:13.5px;font-weight:600;line-height:1.5}
 .c1{grid-area:c1}.c2{grid-area:c2}.c3{grid-area:c3}
-.case img{flex:none;height:auto;aspect-ratio:1}
+/* 사례 사진은 4:3. 위쪽 제목 글자가 보이도록 위를 기준으로 맞추고, 아래는 잘려도 된다 */
+.case img{flex:none;height:auto;aspect-ratio:4/3;object-position:top}
 .call{grid-area:call;background:var(--sky);display:flex;flex-direction:column;justify-content:space-between;gap:14px;font-size:13px;line-height:1.6}
-.call strong{font-size:clamp(22px,2.2vw,30px);letter-spacing:-.02em}
-.smb{grid-area:smb;background:#243a63;color:#fff;display:flex;flex-direction:column;justify-content:space-between;gap:14px;font-size:13px;line-height:1.6}
+.call strong{font-size:clamp(20px,2.2vw,30px);letter-spacing:-.02em;white-space:nowrap}
+.call span,.smb strong{word-break:keep-all}
+.call .nw{white-space:nowrap}
+@media(max-width:360px){.call strong{font-size:18px}}
+.smb{grid-area:smb;background:#0e3191;color:#fff;display:flex;flex-direction:column;justify-content:space-between;gap:14px;font-size:13px;line-height:1.6}
 .smb strong{font-size:22px;line-height:1.35}
 .cust{grid-area:cust;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px 24px;align-items:center;justify-items:center}
 .cust h2{grid-column:1/-1;justify-self:start}
@@ -136,7 +142,7 @@ a:focus-visible img{transform:scale(1.06)}
 .hero a:hover img,a.cat:hover img,a.case:hover img,.ev a:hover img,.story li:hover img,.pick:has(a:hover) .shot img{transform:scale(1.06);filter:none}
 a.case:hover span,.story li:hover b,.pick h2 a:hover,.rows li:hover h3 a{text-decoration:underline;text-underline-offset:3px}
 a.call:hover,a.smb:hover,a.news:hover{transform:translateY(-4px);filter:brightness(1.07)}
-.rows li:hover{background:#f1f5fd}
+.rows li:hover{background:#f5f5f5}
 .add:hover{background:var(--ink);color:#fff}
 .hints button:hover{background:rgba(255,255,255,.18)}
 .hints button[aria-pressed=true]:hover{background:#fff}
@@ -158,7 +164,7 @@ a.call:hover,a.smb:hover,a.news:hover{transform:translateY(-4px);filter:brightne
 .hero ul,.story ul,.ev ul{gap:24px}
 .story ul,.ev ul{margin-top:24px}
 .story h2,.ev h2{font-size:28px;letter-spacing:-.03em}
-.story .kind{color:#a9bbdd;margin-top:12px}
+.story .kind{color:#8fbaff;margin-top:12px}
 .call,.smb,.news{margin-top:32px;min-height:200px}
 .rows{margin-top:18px}
 .rows li{padding:20px 0}
@@ -172,6 +178,23 @@ a.call:hover,a.smb:hover,a.news:hover{transform:translateY(-4px);filter:brightne
 .hero ul,.story ul,.ev ul{gap:14px}.story ul,.ev ul{margin-top:16px}.story h2,.ev h2{font-size:22px}.rows li{padding:14px 0}.part,.cust{gap:22px 14px}}
 .find h1 .mo{display:none}
 @media(max-width:700px){.find h1 .mo{display:inline}}
+/* 누르는 영역 24px 이상 (WCAG 2.5.8): 글자 링크는 위아래 여백을 넓히고 같은 만큼 바깥 여백을 줄여 배치는 그대로 */
+.story li a{display:inline-block;padding-block:2px;margin-block:-2px}
+.story li a:last-child{display:block}
+.rows h3 a{display:inline-block;padding-block:4px;margin-block:-4px}
+
+/* 움직임(시안 5 벤토 보드): 대시보드 타일이 96%에서 제 크기로 커지며 나타난다.
+   같은 줄의 타일은 왼쪽에서 오른쪽으로 80ms씩 늦게(--d: 칸 위치) 나타나 물결처럼 번진다.
+   숫자 타일은 0부터 올라간다. 스크롤 감지는 공용 ITKShop.reveal */
+@keyframes in5{from{opacity:0;transform:translateY(18px) scale(.96)}}
+.t.rvl:not(.rvl-in){opacity:0}
+.t.rvl.rvl-in{animation:in5 .7s cubic-bezier(.16,1,.3,1) calc(var(--d,0)*80ms) backwards}
+/* 휴대폰 누르는 영역 44px (권장 크기): 글자 링크는 위아래 여백만 넓히고 같은 만큼 바깥 여백을 줄여 배치 유지 */
+@media(max-width:767px){
+.th a.more,.caseh a.more,.story li a{padding-block:calc((44px - 1lh)/2);margin-block:calc((44px - 1lh)/-2)}
+.hints button{min-height:44px}
+.story .kind{padding-block:calc((44px - 1lh)/2);margin-block:calc(16px - (44px - 1lh)/2) calc(4px - (44px - 1lh)/2)}
+}
 </style>
 <main-body>
 <div class="wr bento">
@@ -231,10 +254,10 @@ a.call:hover,a.smb:hover,a.news:hover{transform:translateY(-4px);filter:brightne
   <a class="t case c2" id="c2"></a>
   <a class="t case c3" id="c3"></a>
   <a class="t case c4" id="c4"></a>
-  <a class="t call" href="tel:02-785-1511"><span>기술 상담 (평일 09:00~18:00)</span><strong>02-785-1511</strong><span>기술지원 02-785-1512</span></a>
+  <a class="t call" href="tel:02-785-1511"><span>기술 상담 <span class="nw">(평일 09:00~18:00)</span></span><strong>02-785-1511</strong><span>기술지원 <span class="nw">02-785-1512</span></span></a>
   <a class="t smb" href="https://www.itket.com/smb/smb_package.php"><span>중소기업 전용관</span><strong>랜섬웨어 대응·OA<br>패키지</strong><span>패키지 살펴보기</span></a>
   <a class="t news" href="https://page.stibee.com/subscriptions/437351" target="_blank" rel="noopener"><span>뉴스레터</span><strong>IT 인프라 소식을<br>메일로 받아보세요</strong><span>아이티스정보통신(주) 11월호 Vol.34</span></a>
-  <section class="t part" aria-label="파트너"><h2>기술 파트너</h2><img src="assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/partners/hp.png" alt="" loading="lazy"><img src="assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/partners/hpe.png" alt="" loading="lazy"><img src="assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/partners/dell.png" alt="" loading="lazy"><img src="assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/partners/lenovo.png" alt="" loading="lazy"><img src="assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/partners/asus.png" alt="" loading="lazy"><img src="assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/partners/mitac.png" alt="" loading="lazy"><img src="assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/partners/huawei.png" alt="" loading="lazy"><img src="assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/partners/lg.png" alt="" loading="lazy"><img src="assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/partners/ms.png" alt="" loading="lazy"><img src="assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/partners/3d.png" alt="" loading="lazy"><img src="assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/partners/gstarcad.png" alt="" loading="lazy"><img src="assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/partners/etevers.png" alt="" loading="lazy"><img src="assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/partners/interi.png" alt="" loading="lazy"><img src="assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/partners/kmc.png" alt="" loading="lazy"></section>
+  <section class="t part" aria-label="파트너"><h2>기술 파트너</h2><img class="hp" src="assets/brand/hp-logo-blue.png" alt="" loading="lazy"><img src="assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/partners/hpe.png" alt="" loading="lazy"><img src="assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/partners/dell.png" alt="" loading="lazy"><img src="assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/partners/lenovo.png" alt="" loading="lazy"><img src="assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/partners/asus.png" alt="" loading="lazy"><img src="assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/partners/mitac.png" alt="" loading="lazy"><img src="assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/partners/huawei.png" alt="" loading="lazy"><img src="assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/partners/lg.png" alt="" loading="lazy"><img src="assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/partners/ms.png" alt="" loading="lazy"><img src="assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/partners/3d.png" alt="" loading="lazy"><img src="assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/partners/gstarcad.png" alt="" loading="lazy"><img src="assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/partners/etevers.png" alt="" loading="lazy"><img src="assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/partners/interi.png" alt="" loading="lazy"><img src="assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/partners/kmc.png" alt="" loading="lazy"></section>
   <section class="t cust" id="trust" aria-label="고객사"></section>
 </div>
 </main-body>
@@ -272,5 +295,20 @@ a.call:hover,a.smb:hover,a.news:hover{transform:translateY(-4px);filter:brightne
   }
   trust.addEventListener('click', function(e){if(e.target.closest('.all')){all=!all; logos(); trust.querySelector('.all').focus();}});
   logos();
+  // 스크롤 등장: 타일마다 칸 위치(0~3)를 지연 순번으로
+  var bento = document.querySelector('#itk .bento');
+  [].forEach.call(bento.querySelectorAll(':scope > .t'), function(t){ t.style.setProperty('--d', Math.min(3, Math.floor(t.offsetLeft / bento.clientWidth * 4))); });
+  ITKShop.reveal('#itk .bento > .t');
+  // 숫자 올라가기 (동작 줄이기 설정이면 그대로 둔다)
+  if (window.IntersectionObserver && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var nio = new IntersectionObserver(function(list){ list.forEach(function(en){
+      if (!en.isIntersecting) return; nio.unobserve(en.target);
+      var tn = en.target.firstChild, end = parseInt(tn.nodeValue, 10), t0 = 0;
+      if (!(end > 0)) return;
+      requestAnimationFrame(function step(t){ t0 = t0 || t; var k = Math.min(1, (t - t0) / 1200);
+        tn.nodeValue = Math.round(end * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); });
+    }); }, {rootMargin:'0px 0px -10% 0px'});
+    document.querySelectorAll('#itk .why dt').forEach(function(d){ if (d.firstChild && d.firstChild.nodeType === 3) nio.observe(d); });
+  }
 })();
 </script>
