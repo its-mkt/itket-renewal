@@ -1,0 +1,579 @@
+<!-- 시안 6 기술 리포트(에디토리얼) : 차가운 흰 바탕·남색 글자·파란 포인트(IT 기업 색), 글꼴 Spoqa Han Sans Neo + Space Grotesk(영문·숫자) + JetBrains Mono(라벨)·가는 괘선·설계도 모눈, 잡지 표지 같은 첫 화면 + 왼쪽에 고정되는 목차와 01~07 장(章)으로 읽히는 구성. 모서리 둥글림·그림자 없이 괘선으로만 나눈다.
+     1~8번과 겹치지 않게: 카드·벤토·검색창·상품 진열·다크 쇼룸 대신 「목차 + 장」 구조, 사양 도판, 장부형 견적 기록, 판권면 같은 마지막 구역. 메인 본문만, 헤더·푸터는 original.html 것을 쓴다. 고친 뒤 node _tools/make-drafts.js -->
+<title>아이티켓 시안 6 · 기술 리포트</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/spoqa/spoqa-han-sans@latest/css/SpoqaHanSansNeo.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+:root{--label:'Spoqa Han Sans Neo','Pretendard Variable',sans-serif;--paper:#f5f7fb;--paper2:#ececec;--ink:#000000;--body:#464646;--mute:#777777;--rule:#0a1d4e;--hair:#dbdbdb;--accent:#024ad8;--grid:rgba(2,74,216,0.07);--serif:'Space Grotesk','Spoqa Han Sans Neo',sans-serif;--mono:'JetBrains Mono','Spoqa Han Sans Neo',monospace}
+body{background:var(--paper);color:var(--ink);font-family:var(--label);letter-spacing:-.01em}
+button{border:0;background:none;padding:0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.band{height:90px;background:var(--ink)}
+.pg{width:min(1320px,100% - 64px);margin-inline:auto}
+.mono{font-family:var(--mono);letter-spacing:0}
+h1,h2,h3{font-family:var(--serif);text-wrap:balance}
+
+/* 버튼: 네모난 잉크 버튼과 밑줄 링크 두 가지 */
+.kbtn{display:inline-flex;align-items:center;gap:14px;min-height:54px;padding:0 26px;background:var(--ink);color:var(--paper);font-size:16px;font-weight:700;white-space:nowrap;transition:background-color .2s}
+.kbtn::after{content:"→";font-family:var(--mono);font-weight:400}
+.kbtn.acc{background:var(--accent);color:#fff}
+.ul{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:15px;font-weight:700;border-bottom:1px solid currentColor;line-height:1.2;padding-top:2px}
+.ul::after{content:"→";font-family:var(--mono);font-weight:400}
+
+/* 발행 정보 줄 */
+.mast{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0 14px;font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--body);border-bottom:3px double var(--rule)}
+.mast b{font-family:var(--mono);font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--ink)}
+
+/* 표지 */
+.cover{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px;background-position:-1px -1px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:0 64px;padding:56px 0 64px;border-bottom:1px solid var(--rule)}
+.kick{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;letter-spacing:.02em;color:var(--accent)}
+.kick::before{content:"";width:28px;height:2px;background:currentColor}
+.cover h1{margin-top:28px;font-size:clamp(38px,5.2vw,74px);line-height:1.22;font-weight:700;letter-spacing:-.04em}
+.cover h1 em{font-style:normal;color:var(--accent)}
+.deck{margin-top:40px;column-count:2;column-gap:40px;column-rule:1px solid var(--hair);font-size:16.5px;line-height:1.85;color:var(--body)}
+.deck p+p{margin-top:12px}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:40px}
+.acts .tel{font-family:var(--mono);font-size:15px;font-weight:600}
+.acts .tel span{color:var(--mute);font-weight:400;margin-right:8px}
+
+.toc{border-left:1px solid var(--rule);padding-left:32px;display:flex;flex-direction:column}
+.toc h2{font-family:var(--label);font-size:14px;font-weight:700;padding-bottom:14px;border-bottom:1px solid var(--rule)}
+.toc ol a{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:baseline;gap:8px;padding:13px 0;border-bottom:1px solid var(--hair);font-size:16px;font-weight:600;transition:color .2s}
+.toc ol a span:first-child{font-family:var(--mono);font-size:13px;color:var(--mute)}
+.toc ol a span:last-child{font-family:var(--mono);font-size:12px;color:var(--mute)}
+.fact{margin-top:auto;padding-top:32px}
+.fact b{display:block;font-family:var(--serif);font-size:64px;line-height:1;font-weight:700;letter-spacing:-.03em}
+.fact b small{font-size:.4em;margin-left:6px;color:var(--accent)}
+.fact p{margin-top:10px;font-size:14px;line-height:1.6;color:var(--body)}
+
+.fig{padding:28px 0 0}
+.fig .ph{aspect-ratio:21/8;overflow:hidden;background:var(--paper2)}
+.fig img{width:100%;height:100%;object-fit:cover;filter:saturate(.85) contrast(1.04)}
+.cap{display:flex;gap:14px;margin-top:12px;font-size:13.5px;color:var(--mute);line-height:1.6}
+.cap b{font-family:var(--mono);font-weight:600;color:var(--ink);white-space:nowrap}
+
+/* 본문: 왼쪽 고정 목차 + 장 */
+.book{display:grid;grid-template-columns:200px minmax(0,1fr);gap:64px;padding-top:40px}
+.rail{position:sticky;top:var(--top,24px);align-self:start;padding-top:56px}
+.rail p{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
+.rail #rail a{display:flex;gap:12px;padding:9px 0 9px 14px;border-left:2px solid var(--hair);font-size:14.5px;font-weight:600;color:var(--mute);transition:color .2s,border-color .2s}
+.rail #rail a span{font-family:var(--mono);font-size:12px;padding-top:2px}
+.rail #rail a[aria-current=true]{color:var(--ink);border-left-color:var(--accent)}
+.rail .kbtn{margin-top:28px;min-height:46px;padding:0 18px;font-size:14px;width:100%;justify-content:space-between}
+
+.ch{padding:56px 0 96px;scroll-margin-top:var(--top,24px)}
+.ch+.ch{border-top:1px solid var(--rule)}
+.ch-h{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:start;margin-bottom:48px}
+.ch-h .no{font-family:var(--serif);font-size:88px;line-height:.8;font-weight:700;color:var(--accent);letter-spacing:-.04em}
+.ch-h .kick::before{display:none}
+.ch-h h2{margin-top:10px;font-size:clamp(28px,3.2vw,42px);line-height:1.3;font-weight:700;letter-spacing:-.035em}
+.ch-h p{margin-top:14px;font-size:16.5px;line-height:1.75;color:var(--body);max-width:640px}
+.ch-h .ul{margin-top:12px}
+
+/* 01 서비스: 신문 단처럼 세로 괘선으로 나눈 네 단 */
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--rule)}
+.cols a{display:flex;flex-direction:column;padding:24px 22px 8px;border-left:1px solid var(--hair)}
+.cols a:first-child{border-left:0;padding-left:0}
+.cols a:last-child{padding-right:0}
+.cols .n{font-family:var(--mono);font-size:12.5px;color:var(--mute)}
+.cols .ph{margin-top:16px;aspect-ratio:4/3;overflow:hidden;background:var(--paper2)}
+.cols img{width:100%;height:100%;object-fit:cover;filter:saturate(.7);transition:filter .4s,transform .5s}
+.cols h3{margin-top:20px;font-size:21px;line-height:1.4;font-weight:700;letter-spacing:-.03em}
+.cols p{margin-top:10px;font-size:14.5px;line-height:1.75;color:var(--body)}
+.cols .ul{margin-top:auto;padding-top:18px;align-self:flex-start;border:0;font-size:14px}
+
+/* 02 제품 분야: 책 목차처럼 점선으로 이은 색인 */
+.idx{border-top:1px solid var(--rule)}
+.idx a{display:grid;grid-template-columns:56px auto minmax(24px,1fr) auto 28px;align-items:baseline;gap:16px;padding:20px 0;border-bottom:1px solid var(--hair);transition:background-color .2s,padding .25s}
+.idx .n{font-family:var(--mono);font-size:13px;color:var(--mute)}
+.idx b{font-family:var(--serif);font-size:24px;font-weight:700;letter-spacing:-.03em}
+.idx i{border-bottom:2px dotted #bcbcbc;transform:translateY(-6px)}
+.idx span:not(.n){font-size:15px;color:var(--body)}
+.idx a::after{content:"→";font-family:var(--mono);color:var(--mute);justify-self:end;transition:transform .25s,color .2s}
+
+/* 03 장비 도판 */
+.kinds{display:flex;flex-wrap:wrap;gap:4px 28px;border-bottom:1px solid var(--rule)}
+.kinds button{position:relative;min-height:48px;font-size:15.5px;font-weight:700;color:var(--mute);transition:color .2s}
+.kinds button[aria-selected=true]{color:var(--ink)}
+.kinds button[aria-selected=true]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--accent)}
+.plate{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:56px;padding-top:40px}
+.plate .pic{position:relative;display:grid;place-items:center;aspect-ratio:1/.92;background:linear-gradient(var(--grid) 1px,transparent 1px) -1px -1px/28px 28px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) -1px -1px/28px 28px,var(--paper2);overflow:hidden}
+.plate .pic img{width:78%;height:78%;object-fit:contain;mix-blend-mode:multiply;transition:opacity .3s,transform .5s}
+.plate .pic .tag{position:absolute;left:18px;top:16px;font-size:12.5px;color:var(--mute)}
+.plate .pic .tag b{font-family:var(--mono);color:var(--ink);font-weight:600}
+.plate h3{font-size:clamp(22px,2.2vw,28px);line-height:1.4;font-weight:700;letter-spacing:-.03em}
+.plate h3 a{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .3s}
+.plate .grp{font-size:13.5px;font-weight:700;color:var(--accent);margin-bottom:12px}
+.spec{margin-top:24px;border-top:1px solid var(--rule)}
+.spec div{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;padding:11px 0;border-bottom:1px solid var(--hair);font-size:14.5px;line-height:1.6}
+.spec dt{font-family:var(--mono);font-size:12.5px;font-weight:600;color:var(--mute);padding-top:2px}
+.spec dd{margin:0;color:var(--body)}
+.price{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-top:22px}
+.price span{font-size:13px;color:var(--mute)}
+.price strong{font-family:var(--serif);font-size:30px;font-weight:700;letter-spacing:-.02em}
+.plate .acts{margin-top:22px}
+.plate .acts .kbtn{min-height:50px}
+.more{margin-top:40px;border-top:1px solid var(--rule)}
+.more h4{margin:0;padding:14px 0;font-size:13.5px;font-weight:700;color:var(--mute)}
+.more ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+.more button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;width:100%;padding:13px 0;border-top:1px solid var(--hair);text-align:left;font-size:14.5px;font-weight:600;color:var(--body);transition:color .2s}
+.more button span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.more button em{font-style:normal;font-family:var(--mono);font-size:13px;color:var(--mute)}
+.more button[aria-pressed=true]{color:var(--accent)}
+
+/* 04 숫자 */
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.figs div{padding:28px 24px 30px;border-left:1px solid var(--hair)}
+.figs div:first-child{border-left:0;padding-left:0}
+.figs dt{font-family:var(--serif);font-size:clamp(46px,5vw,76px);line-height:1;font-weight:700;letter-spacing:-.04em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.figs dt small{font-size:.36em;margin-left:4px;color:var(--accent);letter-spacing:-.02em}
+.figs dd{margin:14px 0 0;font-size:14.5px;line-height:1.6;color:var(--body)}
+.wall-h{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:56px;padding-bottom:12px;border-bottom:1px solid var(--rule)}
+.wall-h h3{font-size:20px;font-weight:700}
+.wall-h button{font-size:14px;font-weight:600;min-height:40px;border-bottom:1px solid currentColor}
+.wall{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+.wall li{display:grid;place-items:center;height:84px;border-right:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+.wall li:nth-child(6n){border-right:0}
+.wall img{max-width:62%;max-height:30px;object-fit:contain;mix-blend-mode:multiply;filter:grayscale(1);opacity:.75;transition:filter .3s,opacity .3s}
+
+/* 05 구축 사례: 머리기사 하나 + 기사 목록 */
+.lead-story{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;padding-bottom:36px;border-bottom:1px solid var(--rule)}
+.lead-story .ph{aspect-ratio:3/2;overflow:hidden;background:var(--paper2)}
+.lead-story img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.lead-story .tx{display:flex;flex-direction:column;justify-content:flex-end}
+.meta{font-family:var(--mono);font-size:12.5px;color:var(--mute)}
+.meta b{font-family:var(--label);color:var(--accent);font-weight:700;margin-right:10px}
+.lead-story h3{margin-top:14px;font-size:clamp(22px,2.3vw,30px);line-height:1.45;font-weight:700;letter-spacing:-.03em}
+.lead-story .ul{margin-top:24px;align-self:flex-start}
+.stories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+.stories a{display:grid;grid-template-columns:40px minmax(0,1fr) 88px;gap:16px;align-items:center;padding:20px 0;border-bottom:1px solid var(--hair)}
+.stories .n{font-family:var(--serif);font-size:22px;font-weight:700;color:var(--hair)}
+.stories h4{margin:6px 0 0;font-size:16px;line-height:1.5;font-weight:700;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.stories img{width:88px;aspect-ratio:1;object-fit:cover;filter:saturate(.7)}
+
+/* 06 견적 접수 기록: 장부 */
+.ledger-wrap{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:48px;align-items:start}
+.ledger{width:100%;border-collapse:collapse;font-size:15px}
+.ledger th{padding:12px 0;border-bottom:1px solid var(--rule);border-top:1px solid var(--rule);font-size:13px;font-weight:700;color:var(--mute);text-align:left}
+.ledger td{padding:16px 0;border-bottom:1px solid var(--hair);vertical-align:middle}
+.ledger td:first-child,.ledger td:nth-child(2){font-family:var(--mono);font-size:13.5px;color:var(--mute);width:72px}
+.ledger td:nth-child(3){font-weight:600;padding-right:16px}
+.ledger td:last-child{text-align:right;width:110px}
+.stamp{display:inline-block;padding:3px 9px;border:1.5px solid currentColor;font-size:12.5px;font-weight:700;color:var(--mute);transform:rotate(-2deg)}
+.stamp.hot{color:var(--accent)}
+.note{padding:28px;background:var(--ink);color:var(--paper)}
+.note b{display:block;font-family:var(--serif);font-size:22px;line-height:1.45;font-weight:700}
+.note p{margin-top:12px;font-size:14.5px;line-height:1.7;color:#bfbfbf}
+.note .kbtn{margin-top:24px;width:100%;justify-content:space-between}
+
+/* 07 신제품·소식 */
+.ads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.ads a{display:block}
+.ads .ph{display:block;aspect-ratio:626/500;overflow:hidden;background:var(--paper2)}
+.ads img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.ads small{display:block;margin-top:10px;font-size:13px;font-weight:600;color:var(--mute)}
+.sub{margin-top:64px;padding-bottom:12px;border-bottom:1px solid var(--rule);display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.sub h3{font-size:22px;font-weight:700}
+.news a{display:grid;grid-template-columns:120px minmax(0,1fr) 200px;gap:28px;align-items:center;padding:22px 0;border-bottom:1px solid var(--hair)}
+.news .meta{padding-top:2px}
+.news .t{font-family:var(--serif);font-size:20px;line-height:1.45;font-weight:700;letter-spacing:-.02em}
+.news img{width:200px;aspect-ratio:16/9;object-fit:cover}
+.see{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 24px;margin-top:48px;border-top:1px solid var(--rule)}
+.see a{display:flex;flex-direction:column;gap:6px;padding:18px 0;font-size:15px;font-weight:700;line-height:1.45}
+.see a span{font-size:13px;font-weight:600;color:var(--mute)}
+
+/* 파트너 */
+.part{display:flex;flex-wrap:wrap;align-items:center;gap:28px 48px;padding:32px 0 8px;border-top:1px solid var(--rule)}
+.part img{height:22px;width:auto;mix-blend-mode:multiply;filter:grayscale(1) brightness(.5);opacity:.6}
+/* HP 로고는 항상 파랑 (docs/hp-brand-color.md 7) */
+.part img.hp{height:30px;filter:none;mix-blend-mode:normal;opacity:1}
+
+/* 판권면 */
+.colophon{margin-top:24px;background:var(--ink);color:var(--paper)}
+.colophon .pg{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:64px;padding:96px 0}
+.colophon .kick{color:#72a3ff}
+.colophon h2{margin-top:24px;font-size:clamp(30px,3.6vw,48px);line-height:1.3;font-weight:700;letter-spacing:-.035em}
+.colophon .big{display:block;margin-top:36px;font-family:var(--serif);font-size:clamp(40px,5vw,64px);font-weight:700;letter-spacing:-.02em}
+.colophon .acts{margin-top:28px}
+.colophon .kbtn{background:var(--paper);color:var(--ink)}
+.colophon .ul{color:var(--paper)}
+.colophon dl{align-self:end;border-top:3px double #103fb2}
+.colophon dl div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid #0c2877;font-size:15px}
+.colophon dt{font-size:13.5px;color:#518cff;padding-top:2px}
+.colophon dd{margin:0}
+.colophon dd a{border-bottom:1px solid #024ad8}
+
+/* 살짝 둥근 모서리: 손에 닿는 요소만 4~16px. 구역 구분·목록·장부·로고 칸은 선 그대로 */
+.kbtn{border-radius:8px}
+.fig .ph,.cols .ph,.lead-story .ph,.ads .ph{border-radius:12px}
+.stories img,.news img{border-radius:10px}
+.plate .pic{border-radius:16px}
+.note{border-radius:12px}
+.stamp{padding:4px 10px;border:0;border-radius:6px;background:#ededed;color:var(--mute);transform:none}
+.stamp.hot{background:#eeeeee;color:var(--accent)}
+.colophon dl{padding:6px 28px;border:0;border-radius:12px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px #0c2877}
+.colophon dl div:last-child{border-bottom:0}
+@media(hover:hover){
+.kbtn:hover{background:var(--accent)}
+.kbtn.acc:hover,.colophon .kbtn:hover{background:#fff;color:var(--ink)}
+.note .kbtn:hover{background:var(--paper);color:var(--ink)}
+.ul:hover,.toc ol a:hover,.see a:hover,.news a:hover .t{color:var(--accent)}
+.rail #rail a:hover{color:var(--ink)}
+.cols a:hover img{filter:none;transform:scale(1.04)}
+.cols a:hover h3{color:var(--accent)}
+.idx a:hover{background:var(--paper2);padding-inline:12px}
+.idx a:hover::after{transform:translateX(4px);color:var(--accent)}
+.kinds button:hover,.more button:hover{color:var(--ink)}
+.plate h3 a:hover{background-size:100% 1px}
+.wall li:hover img{filter:none;opacity:1}
+.lead-story a:hover img,.ads a:hover img{transform:scale(1.04)}
+.stories a:hover h4{color:var(--accent)}
+}
+/* 스크롤하면 나타남 (스크립트가 .rv 를 붙인 경우에만) */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.in-view{opacity:1;transform:none}
+.swap{opacity:0;transform:translateY(8px)}
+
+@media(max-width:1100px){
+.cover{grid-template-columns:minmax(0,1fr)}
+.toc{border-left:0;padding-left:0;margin-top:48px}
+.toc ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
+.fact{display:none}
+.book{grid-template-columns:minmax(0,1fr);gap:0}
+.rail{display:none}
+.cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cols a:nth-child(3){border-left:0;padding-left:0}
+.cols a:nth-child(2){padding-right:0}
+.wall{grid-template-columns:repeat(4,minmax(0,1fr))}
+.wall li:nth-child(6n){border-right:1px solid var(--hair)}
+.wall li:nth-child(4n){border-right:0}
+}
+@media(max-width:900px){
+.band{display:none}
+.pg{width:calc(100% - 40px)}
+.mast span:nth-child(2){display:none}
+.cover{padding:36px 0 44px}
+.deck{column-count:1}
+.toc ol{grid-template-columns:minmax(0,1fr)}
+.fig .ph{aspect-ratio:16/9}
+.ch{padding:44px 0 64px}
+.ch-h{grid-template-columns:minmax(0,1fr);gap:8px;margin-bottom:32px}
+.ch-h .no{font-size:56px}
+.idx a{grid-template-columns:40px minmax(0,1fr) 20px;row-gap:4px}
+.idx i{display:none}
+.idx span:not(.n){grid-column:2;grid-row:2}
+.idx a::after{grid-column:3;grid-row:1}
+.idx b{font-size:20px}
+.plate{grid-template-columns:minmax(0,1fr);gap:28px}
+.more ul,.stories{grid-template-columns:minmax(0,1fr)}
+.figs{grid-template-columns:repeat(2,minmax(0,1fr))}
+.figs div:nth-child(3){border-left:0;padding-left:0}
+.figs div:nth-child(-n+2){border-bottom:1px solid var(--hair)}
+.lead-story{grid-template-columns:minmax(0,1fr);gap:20px}
+.ledger-wrap{grid-template-columns:minmax(0,1fr);gap:28px}
+.ads{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.news a{grid-template-columns:minmax(0,1fr) 112px;gap:6px 18px}
+.news .meta{grid-column:1}
+.news .t{grid-column:1;font-size:17px}
+.news img{grid-column:2;grid-row:1/3;width:112px}
+.see{grid-template-columns:repeat(2,minmax(0,1fr))}
+.colophon .pg{grid-template-columns:minmax(0,1fr);gap:40px;padding:64px 0}
+}
+@media(max-width:600px){
+.mast span:last-child{display:none}
+.cols{grid-template-columns:minmax(0,1fr)}
+.cols a,.cols a:nth-child(n){border-left:0;padding:24px 0 16px;border-top:1px solid var(--hair)}
+.cols a:first-child{border-top:0}
+.wall{grid-template-columns:repeat(3,minmax(0,1fr))}
+.wall li:nth-child(4n){border-right:1px solid var(--hair)}
+.wall li:nth-child(3n){border-right:0}
+.ledger td:first-child,.ledger th:first-child{display:none}
+.ledger td:last-child{width:84px}
+.ads{gap:20px 12px}.ads small{font-size:12px}
+.cols .ph{aspect-ratio:16/9}
+.stories a{grid-template-columns:32px minmax(0,1fr) 72px}
+.stories img{width:72px}
+.price strong{font-size:24px}
+}
+/* 누르는 영역 24px 이상 (WCAG 2.5.8): 글자 링크는 위아래 여백을 넓히고 같은 만큼 바깥 여백을 줄여 배치는 그대로 */
+.acts a.tel{padding-block:2px;margin-block:-2px}
+dl dd a{display:inline-block;padding-block:2px;margin-block:-2px}
+/* 휴대폰 누르는 영역 44px (권장 크기): 글자 링크는 위아래 여백만 넓히고 같은 만큼 바깥 여백을 줄여 배치 유지 */
+@media(max-width:767px){
+.acts a.tel,dl dd a{padding-block:calc((44px - 1lh)/2);margin-block:calc((44px - 1lh)/-2)}
+.wall-h button{min-height:44px}.kinds button{min-width:44px}
+}
+</style>
+<main-body>
+<div class="band" aria-hidden="true"></div>
+
+<div class="pg">
+  <p class="mast"><b>ITKET Infra Report</b><span>기업 IT 인프라 리포트 · 2026년 12월호</span><span>발행 아이티스정보통신(주)</span></p>
+
+  <section class="cover" aria-labelledby="itk-h1">
+    <div>
+      <p class="kick">커버 스토리 · HP 공식 파트너</p>
+      <h1 id="itk-h1">설계부터 운영까지,<br>기업 IT 인프라를<br><em>한 회사</em>가 책임집니다</h1>
+      <div class="deck">
+        <p>아이티스정보통신은 2000년부터 서버·워크스테이션·GPU 서버와 네트워크 보안 장비를 공급해 왔습니다. 장비를 파는 데서 끝나지 않고, 구성을 설계하고 현장에 구축한 뒤 유지보수까지 직접 맡습니다.</p>
+        <p>업무 목적과 예산을 알려 주시면 평일 기준 2시간 안에 맞춤 견적을 회신합니다. 사양이 정해지지 않았어도 괜찮습니다.</p>
+      </div>
+      <div class="acts">
+        <a class="kbtn" data-estimate href="https://www.itket.com/dbk/dbk_estimate_list.php?page=1&ptype=e">맞춤 견적 요청</a>
+        <a class="tel" href="tel:02-785-1511"><span>상담</span>02-785-1511</a>
+      </div>
+    </div>
+    <nav class="toc" aria-label="이번 호 목차">
+      <h2>이번 호 목차</h2>
+      <ol id="toc"></ol>
+      <div class="fact"><b>2<small>시간</small></b><p>평일 견적 요청 회신 시간<br>(평일 09:00~18:00 접수 기준)</p></div>
+    </nav>
+  </section>
+
+  <figure class="fig">
+    <div class="ph"><img src="assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/slider_511517418/e79e8e575dddcdc560e82232be7b872e_83053.jpg" alt="사무실에서 HP 노트북과 모니터로 함께 일하는 사람들"></div>
+    <figcaption class="cap"><b>그림 1</b>업무용 PC부터 데이터센터 서버까지, 기업이 쓰는 IT 장비를 한 곳에서 구성합니다.</figcaption>
+  </figure>
+
+  <div class="book">
+    <nav class="rail" aria-label="장 바로가기">
+      <p>Contents</p>
+      <div id="rail"></div>
+      <a class="kbtn" data-estimate href="https://www.itket.com/dbk/dbk_estimate_list.php?page=1&ptype=e">견적 요청</a>
+    </nav>
+
+    <div>
+      <section class="ch" id="itk-c1" data-t="서비스">
+        <header class="ch-h"><span class="no">01</span><div><p class="kick">서비스</p><h2>도입부터 운영까지,<br>네 가지 일을 합니다</h2></div></header>
+        <div class="cols">
+          <a href="https://www.itket.com/ws/ws_intro.php"><span class="n">01.1</span><span class="ph"><img src="assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/slider_511517418/c8dc3b68b8a08f03c9115d2402e17eac_76788.jpg" alt="" loading="lazy"></span><h3>서버·워크스테이션<br>맞춤 구성</h3><p>전문 기술팀이 기업 환경에 맞는 고성능 장비 구성을 평일 2시간 안에 제안합니다.</p><span class="ul">자세히</span></a>
+          <a href="https://www.itket.com/maint/maint_intro.php"><span class="n">01.2</span><span class="ph"><img src="assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/slider_511517418/d273aeb9bc161c8f588bb6eb08f126c9_82688.jpg" alt="" loading="lazy"></span><h3>IT 인프라 컨설팅과<br>유지보수</h3><p>기업 규모와 성장 단계에 맞춰 인프라를 설계하고 안정적으로 운영·관리합니다.</p><span class="ul">자세히</span></a>
+          <a href="https://www.itket.com/sol/sol_intro.php"><span class="n">01.3</span><span class="ph"><img src="assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/slider_511517418/45a463188fe65476c4775acc48843075_87372.jpg" alt="" loading="lazy"></span><h3>보안과 안정성을 갖춘<br>IT 솔루션</h3><p>화상회의, 서버 이중화, 방화벽 등 기업 환경에 맞는 솔루션을 구축합니다.</p><span class="ul">자세히</span></a>
+          <a href="https://www.itket.com/demo/demo_intro.php"><span class="n">01.4</span><span class="ph"><img src="assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/slider_511517418/2e5cc88850fba66f42aec48c384b599b_97495.png" alt="" loading="lazy"></span><h3>도입 전에 검증하는<br>HP AI 워크스테이션</h3><p>실제 업무로 테스트해 성능과 호환성을 미리 확인할 수 있습니다.</p><span class="ul">자세히</span></a>
+        </div>
+      </section>
+
+      <section class="ch" id="itk-c2" data-t="제품 분야">
+        <header class="ch-h"><span class="no">02</span><div><p class="kick">제품 분야</p><h2>기업 인프라에 필요한<br>일곱 가지 제품군</h2></div></header>
+        <nav class="idx" id="idx" aria-label="제품 분야"></nav>
+      </section>
+
+      <section class="ch" id="itk-c3" data-t="주요 장비">
+        <header class="ch-h"><span class="no">03</span><div><p class="kick">주요 장비</p><h2>분야별 대표 모델과<br>핵심 사양</h2><p>제품군을 고르면 대표 모델의 사양표가 바뀝니다. 아래 목록에서 다른 구성도 볼 수 있습니다.</p></div></header>
+        <div class="kinds" id="tabs" role="tablist" aria-label="제품군"></div>
+        <div id="plate" role="tabpanel" aria-live="polite"></div>
+      </section>
+
+      <section class="ch" id="itk-c4" data-t="숫자로 본 아이티켓">
+        <header class="ch-h"><span class="no">04</span><div><p class="kick">숫자로 본 아이티켓</p><h2>26년간 750개사 이상이<br>함께한 IT 파트너</h2><p>KAIST, SK하이닉스, 한국전력공사 등 주요 기관·기업이 아이티켓과 함께합니다.</p></div></header>
+        <dl class="figs">
+          <div><dt><span data-n="26">26</span><small>년</small></dt><dd>2000년 설립,<br>업력 26년차 전문기업</dd></div>
+          <div><dt><span data-n="750">750</span><small>개사+</small></dt><dd>누적 고객사 수<br>(2026년 기준)</dd></div>
+          <div><dt><span data-n="200">200</span><small>건+</small></dt><dd>IT 유지보수<br>계약 고객 수</dd></div>
+          <div><dt><span data-n="2">2</span><small>시간</small></dt><dd>평일 견적 요청 시<br>회신 시간</dd></div>
+        </dl>
+        <div class="wall-h"><h3>주요 고객사</h3><button type="button" id="all" aria-expanded="false" aria-controls="wall"></button></div>
+        <ul class="wall" id="wall"></ul>
+      </section>
+
+      <section class="ch" id="itk-c5" data-t="구축 사례">
+        <header class="ch-h"><span class="no">05</span><div><p class="kick">구축 사례</p><h2>최근 현장에 구축한<br>인프라 프로젝트</h2><a class="ul" href="https://www.itket.com/board/list.php?bdId=Constructioncase">구축사례 전체 보기</a></div></header>
+        <div id="cases"></div>
+      </section>
+
+      <section class="ch" id="itk-c6" data-t="견적 접수 기록">
+        <header class="ch-h"><span class="no">06</span><div><p class="kick">견적 접수 기록</p><h2>지금 들어오고 있는<br>견적 요청</h2></div></header>
+        <div class="ledger-wrap">
+          <table class="ledger" aria-label="온라인 견적요청 현황">
+            <thead><tr><th scope="col">번호</th><th scope="col">접수일</th><th scope="col">요청 내용</th><th scope="col" style="text-align:right">상태</th></tr></thead>
+            <tbody id="feed"></tbody>
+          </table>
+          <aside class="note"><b>요구 사양을 남겨 주시면 평일 2시간 안에 회신합니다</b><p>모델이 정해지지 않았다면 용도와 예산만 적어 주셔도 됩니다. 담당 엔지니어가 구성을 제안합니다.</p><a class="kbtn acc" data-estimate href="https://www.itket.com/dbk/dbk_estimate_list.php?page=1&ptype=e">견적 요청하기</a></aside>
+        </div>
+      </section>
+
+      <section class="ch" id="itk-c7" data-t="신제품·소식">
+        <header class="ch-h"><span class="no">07</span><div><p class="kick">신제품·소식</p><h2>이달의 신제품과<br>프로모션</h2></div></header>
+        <div class="ads">
+          <a href="https://www.itket.com/goods/goods_list.php?cateCd=018002013"><span class="ph"><img src="assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/slider_3685603657/99dfb7e899d162200e1d4abf15639c70_41814.jpg" alt="HP ZGX Fury G1n AI Station" loading="lazy"></span><small>신제품 · AI Station</small></a>
+          <a href="https://www.itket.com/goods/goods_list.php?cateCd=019014001001"><span class="ph"><img src="assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/slider_3685603657/4f84f407dc6c7be2e54b760af55bda0e_22651.jpg" alt="HP ProBook 4 G2iS" loading="lazy"></span><small>신제품 · 노트북</small></a>
+          <a href="https://www.itket.com/board/view.php?period=current&bdId=event&sno=56"><span class="ph"><img src="assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/slider_3685603657/e546c7af8b69a324cc9c2c7645ec00f7_84531.jpg" alt="HPE와 Huawei 올플래시패키지 이벤트" loading="lazy"></span><small>이벤트 · 스토리지</small></a>
+          <a href="https://www.itket.com/ws/zbook_promotion.php"><span class="ph"><img src="assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/slider_3685603657/5dcdbba6f8b60c8f547d6bcd6aff558f_38649.jpg" alt="HP ZBook 프로모션" loading="lazy"></span><small>프로모션 · 모바일 워크스테이션</small></a>
+          <a href="https://www.itket.com/hp/hp_mini_intro.php"><span class="ph"><img src="assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/slider_3685603657/11ed02b2de7943afdceee7071a1a69e5_39505.jpg" alt="HP Mini PC 단독파트너" loading="lazy"></span><small>단독 파트너 · Mini PC</small></a>
+          <a href="https://www.itket.com/goods/goods_view.php?goodsNo=11012"><span class="ph"><img src="assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/slider_3685603657/efb704bff0f819bb74e1e948da1d46c7_19024.jpg" alt="HP ZGX Nano G1n AI Station" loading="lazy"></span><small>신제품 · AI Station</small></a>
+        </div>
+
+        <div class="sub"><h3>새로운 소식</h3><a class="ul" href="https://www.itket.com/board/list.php?bdId=news">뉴스레터 전체</a></div>
+        <div class="news">
+          <a href="https://www.itket.com/board/view.php?&bdId=docuread&sno=256"><span class="meta"><b>자료실</b></span><strong class="t">HP OmniDesk Mini를 소개합니다</strong><img src="assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/slider_3025507688/f3d29e837e0ad2e2f2bf7a489e4a94dd_25791.jpg" alt="" loading="lazy"></a>
+          <a href="https://www.itket.com/board/view.php?&bdId=news&sno=40"><span class="meta"><b>뉴스레터</b></span><strong class="t">아이티스정보통신(주) 11월호 Vol.34</strong><img src="assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/slider_3025507688/eada880b1ee10dc90068a72dcaf933f0_44723.jpg" alt="" loading="lazy"></a>
+          <a href="https://blog.naver.com/itketblog/224499716734"><span class="meta"><b>기업소식</b></span><strong class="t">HP Brand Day 세미나 리뷰</strong><img src="assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/slider_3025507688/7ad6f1f90495a5933eeb32b65d945320_48934.jpg" alt="" loading="lazy"></a>
+        </div>
+        <nav class="see" aria-label="함께 보기">
+          <a href="https://page.stibee.com/subscriptions/437351" target="_blank" rel="noopener"><span>구독</span>뉴스레터 구독하기</a>
+          <a href="https://www.itket.com/smb/smb_package.php"><span>중소기업 전용관</span>랜섬웨어·OA 패키지</a>
+          <a href="https://www.itket.com/company/philosophy.php"><span>회사</span>아이티스정보통신 소개</a>
+          <a href="https://www.itket.com/board/view.php?&bdId=notice&sno=6"><span>공지</span>HP Amplify Impact FY26</a>
+        </nav>
+
+        <div class="sub"><h3>공식 파트너</h3></div>
+        <div class="part" id="part"></div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<section class="colophon" aria-labelledby="itk-end">
+  <div class="pg">
+    <div>
+      <p class="kick">상담 문의</p>
+      <h2 id="itk-end">구성이 정해지지 않았다면,<br>전문가와 먼저 이야기하세요</h2>
+      <a class="big" href="tel:02-785-1511">02-785-1511</a>
+      <div class="acts">
+        <a class="kbtn" data-estimate href="https://www.itket.com/dbk/dbk_estimate_list.php?page=1&ptype=e">견적 요청</a>
+        <a class="ul" href="https://www.itket.com/company/philosophy.php">회사 소개</a>
+      </div>
+    </div>
+    <dl>
+      <div><dt>발행</dt><dd>아이티스정보통신(주) · 아이티켓</dd></div>
+      <div><dt>대표 상담</dt><dd><a href="tel:02-785-1511">02-785-1511</a></dd></div>
+      <div><dt>기술 지원</dt><dd><a href="tel:02-785-1512">02-785-1512</a></dd></div>
+      <div><dt>상담 시간</dt><dd>평일 09:00~18:00 (주말·공휴일 휴무)</dd></div>
+      <div><dt>견적 회신</dt><dd>평일 요청 기준 2시간 이내</dd></div>
+    </dl>
+  </div>
+</section>
+</main-body>
+<script>
+(function(){
+  var esc = ITKShop.esc, P = ITK.products, LIVE = ITKShop.LIVE;
+  var $ = function(id){return document.getElementById(id);};
+  var ESTIMATE = LIVE + '/dbk/dbk_estimate_list.php?page=1&ptype=e';
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var BANNER = 'assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/';
+  var cut = function(no){return 'assets/products/cut/' + no + '.png';};
+  var pad = function(n){return (n < 10 ? '0' : '') + n;};
+  // 배경을 지운 사진이 없는 상품은 원본 사진으로
+  var fallback = function(root){root.querySelectorAll('img[data-src]').forEach(function(img){img.onerror = function(){img.onerror = null; img.src = img.dataset.src;};});};
+
+  // 목차 (표지 + 왼쪽 고정)
+  var chs = [].slice.call(document.querySelectorAll('#itk .ch'));
+  $('toc').innerHTML = chs.map(function(c, i){return '<li><a href="#'+c.id+'"><span>'+pad(i+1)+'</span>'+esc(c.dataset.t)+'<span>'+pad((i+1)*6)+'</span></a></li>';}).join('');
+  $('rail').innerHTML = chs.map(function(c, i){return '<a href="#'+c.id+'"><span>'+pad(i+1)+'</span>'+esc(c.dataset.t)+'</a>';}).join('');
+  var rails = [].slice.call($('rail').querySelectorAll('a'));
+
+  // 고정 헤더에 가리지 않게: 헤더가 화면 위에 붙어 있으면 그 높이만큼 내린다
+  function headH(){
+    var h = document.querySelector('.header-wrap') || document.querySelector('#header');
+    if (!h) return 0;
+    var r = h.getBoundingClientRect(), pos = getComputedStyle(h).position;
+    return (pos === 'fixed' || pos === 'sticky') && r.top <= 0 && r.bottom > 0 ? r.bottom : 0;
+  }
+  function setTop(){document.getElementById('itk').style.setProperty('--top', (headH() + 24) + 'px');}
+  document.querySelectorAll('#itk a[href^="#itk-c"]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      var t = document.querySelector(a.getAttribute('href')); if (!t) return;
+      e.preventDefault();
+      window.scrollTo({top: t.getBoundingClientRect().top + scrollY - headH() - 8, behavior: reduce ? 'auto' : 'smooth'});
+    });
+  });
+  function current(){
+    setTop();
+    var line = innerHeight * .35, on = 0;
+    chs.forEach(function(c, i){if (c.getBoundingClientRect().top < line) on = i;});
+    rails.forEach(function(a, i){a.setAttribute('aria-current', i === on);});
+  }
+  addEventListener('scroll', current, {passive:true});
+  addEventListener('resize', current);
+  current();
+
+  // 02 제품 분야
+  $('idx').innerHTML = [
+    ['gpu/gpu_main_intro.php','GPU 서버','AI 학습·딥러닝용 고성능 연산 서버'],
+    ['ws/ws_intro.php','워크스테이션','설계·그래픽·영상 등 전문 업무용'],
+    ['server/server_intro.php','서버·스토리지','업무 서버와 대용량 스토리지'],
+    ['sol/sol_intro.php','솔루션·네트워크','보안·네트워크 시스템 구축'],
+    ['hp/hp_intro.php','데스크탑·노트북·모니터','업무 환경별 PC와 모니터'],
+    ['sw/sw_intro.php','소프트웨어','업무용 소프트웨어 라이선스 공급'],
+    ['ups/ups_intro.php','UPS','정전·전력 이상에 대비한 장비 보호']
+  ].map(function(m, i){return '<a href="'+LIVE+'/'+m[0]+'"><span class="n">02.'+(i+1)+'</span><b>'+m[1]+'</b><i aria-hidden="true"></i><span>'+m[2]+'</span></a>';}).join('');
+
+  // 03 장비 도판: 제품군 탭 → 대표 모델 사양표, 아래 목록으로 다른 구성 선택
+  var GROUPS = [['gpu','GPU 서버','11012'],['ai','AI Station','11297'],['ws','워크스테이션','9558'],['mws','모바일 워크스테이션','10905'],['server','서버','11265'],['pc','데스크탑·노트북','10950']];
+  var tabs = $('tabs'), plate = $('plate'), g = 0, pick = null;
+  tabs.innerHTML = GROUPS.map(function(x, i){return '<button type="button" role="tab" id="itk-t'+i+'" aria-controls="plate" data-i="'+i+'">'+x[1]+'</button>';}).join('');
+  function specRows(p){
+    return p.spec.slice(0, 5).map(function(s){
+      var k = s.split(/\s:\s/); if (k.length < 2) return '<div><dt>—</dt><dd>'+esc(s)+'</dd></div>';
+      return '<div><dt>'+esc(k[0].replace(/\s+/g,'').replace(/^HDD$/,'SSD'))+'</dt><dd>'+esc(k.slice(1).join(' : '))+'</dd></div>';
+    }).join('');
+  }
+  function drawPlate(animate){
+    var grp = GROUPS[g], list = P.filter(function(p){return p.group === grp[0];});
+    var p = ITKShop.product(pick) || ITKShop.product(grp[2]) || list[0]; if (!p) return;
+    var numeric = /\d/.test(p.price);
+    plate.setAttribute('aria-labelledby', 'itk-t' + g);
+    plate.innerHTML = '<div class="plate"><div class="pic"><span class="tag"><b>도판 3.'+(g+1)+'</b> · '+esc(grp[1])+'</span><img src="'+cut(p.no)+'" data-src="'+p.img+'" alt="'+esc(p.name)+'"></div>'+
+      '<div><p class="grp">'+esc(p.groupLabel)+'</p><h3><a href="'+p.url+'">'+esc(p.name)+'</a></h3><dl class="spec">'+specRows(p)+'</dl>'+
+      '<div class="price"><span>'+(numeric ? '판매가 (VAT 포함)' : '가격')+'</span><strong>'+esc(numeric ? p.price : '견적 문의')+'</strong></div>'+
+      '<div class="acts"><button type="button" class="kbtn" data-add="'+p.no+'"></button><a class="ul" href="'+p.url+'">상세 사양 보기</a></div></div></div>'+
+      (list.length > 1 ? '<div class="more"><h4>같은 제품군 다른 구성 '+list.length+'종</h4><ul>'+list.map(function(x){return '<li><button type="button" data-p="'+x.no+'" aria-pressed="'+(x.no===p.no)+'"><span>'+esc(x.name)+'</span><em>'+esc(/\d/.test(x.price)?x.price:'견적')+'</em></button></li>';}).join('')+'</ul></div>' : '');
+    fallback(plate);
+    tabs.querySelectorAll('button').forEach(function(b, i){b.setAttribute('aria-selected', i === g); b.tabIndex = i === g ? 0 : -1;});
+    ITKShop.paint();
+    if (animate && !reduce) { var el = plate.querySelector('.plate'); el.classList.add('swap'); el.style.transition = 'opacity .35s ease,transform .35s ease'; requestAnimationFrame(function(){requestAnimationFrame(function(){el.classList.remove('swap');});}); }
+  }
+  tabs.addEventListener('click', function(e){var b = e.target.closest('button'); if (!b) return; g = +b.dataset.i; pick = null; drawPlate(true);});
+  tabs.addEventListener('keydown', function(e){
+    var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
+    e.preventDefault(); g = (g + d + GROUPS.length) % GROUPS.length; pick = null; drawPlate(true); tabs.querySelectorAll('button')[g].focus();
+  });
+  plate.addEventListener('click', function(e){var b = e.target.closest('[data-p]'); if (!b) return; pick = b.dataset.p; drawPlate(true);});
+  drawPlate(false);
+
+  // 04 고객사
+  var wall = $('wall'), allBtn = $('all'), open = false;
+  var TOP = /kaist|SK_Hynix|Kepco|kia|hyundai|LIGNex|tesla|Coupang|seouluni|koreauni|asan|nts_|Gmarket|hdo_|daewoo|furiosa/i;
+  function paintWall(){
+    var top = ITK.logos.filter(function(s){return TOP.test(s);}).slice(0, 18);
+    var list = open ? ITK.logos : top;
+    wall.innerHTML = list.map(function(s){var n = s.split('/').pop().replace(/_logo2?\.png$/i,'').replace(/[_-]/g,' '); return '<li><img src="'+s+'" alt="'+esc(n)+'" loading="lazy"></li>';}).join('');
+    allBtn.textContent = open ? '접기' : '고객사 ' + ITK.logos.length + '곳 모두 보기';
+    allBtn.setAttribute('aria-expanded', open);
+  }
+  allBtn.addEventListener('click', function(){open = !open; paintWall();});
+  paintWall();
+
+  // 05 구축 사례
+  var cs = ITK.cases.map(function(c){var m = c.title.match(/^\[(.+?)\]\s*(.*)$/); return {cat: m ? m[1] : '구축사례', title: m ? m[2] : c.title, date: c.date, img: c.img, url: c.url};});
+  var lead = cs[0];
+  $('cases').innerHTML = '<a class="lead-story" href="'+lead.url+'"><span class="ph"><img src="'+lead.img+'" alt="" loading="lazy"></span><span class="tx"><span class="meta"><b>'+esc(lead.cat)+'</b>'+esc(lead.date)+'</span><h3>'+esc(lead.title)+'</h3><span class="ul">사례 읽기</span></span></a>'+
+    '<div class="stories">'+cs.slice(1, 7).map(function(c, i){return '<a href="'+c.url+'"><span class="n">'+pad(i+2)+'</span><span><span class="meta"><b>'+esc(c.cat)+'</b>'+esc(c.date)+'</span><h4>'+esc(c.title)+'</h4></span><img src="'+c.img+'" alt="" loading="lazy"></a>';}).join('')+'</div>';
+
+  // 06 견적 접수 기록
+  $('feed').innerHTML = ITK.quotes.slice(0, 6).map(function(r, i){return '<tr><td>'+pad(i+1)+'</td><td>'+esc(r.date)+'</td><td>'+esc(r.title)+'</td><td><span class="stamp'+(r.state==='견적진행'?' hot':'')+'">'+esc(r.state)+'</span></td></tr>';}).join('');
+
+  $('part').innerHTML = ['hp','hpe','dell','lenovo','asus','mitac','huawei','lg','ms','3d','gstarcad','etevers','interi','kmc'].map(function(n){return '<img'+(n==='hp'?' class="hp"':'')+' src="'+(n==='hp'?'assets/brand/hp-logo-blue.png':BANNER+'partners/'+n+'.png')+'" alt="'+n.toUpperCase()+'" loading="lazy">';}).join('');
+  document.querySelectorAll('#itk [data-estimate]').forEach(function(a){a.href = ESTIMATE;});
+
+  // 스크롤 등장 + 숫자 올라가기
+  if (reduce || !window.IntersectionObserver) return;
+  var io = new IntersectionObserver(function(list){
+    list.forEach(function(en){
+      if (!en.isIntersecting) return;
+      var el = en.target; io.unobserve(el); el.classList.add('in-view');
+      el.querySelectorAll('[data-n]').forEach(function(s){
+        var end = +s.dataset.n, t0 = 0;
+        requestAnimationFrame(function step(t){
+          t0 = t0 || t;
+          var k = Math.min(1, (t - t0) / 1400);
+          s.textContent = Math.round(end * (1 - Math.pow(1 - k, 3)));
+          if (k < 1) requestAnimationFrame(step);
+        });
+      });
+    });
+  }, {rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('#itk .ch-h,#itk .cols,#itk .idx,#itk .kinds,#itk .figs,#itk .wall,#itk #cases,#itk .ledger-wrap,#itk .ads,#itk .news,#itk .fig').forEach(function(el){el.classList.add('rv'); io.observe(el);});
+})();
+</script>

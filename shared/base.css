@@ -1,0 +1,22 @@
+/* 시안 본문(#itk) 공통. 헤더·푸터에는 닿지 않는다 */
+/* 운영 CSS 의 overflow 때문에 sticky 가 풀리지 않게 */
+body{overflow:visible}
+#wrap{overflow:clip}
+#container{width:auto;max-width:none;margin:0;padding:0}
+#itk{font-family:'Pretendard Variable',Pretendard,system-ui,sans-serif;font-size:16px;line-height:1.5;word-break:keep-all;text-align:left;position:relative;-webkit-font-smoothing:antialiased}
+#itk *,#itk *::before,#itk *::after{box-sizing:border-box}
+#itk :where(h1,h2,h3,strong){font-weight:800}
+#itk img{max-width:100%;display:block}
+#itk a{color:inherit;text-decoration:none}
+#itk :where(h1,h2,h3,p,ul,ol,figure,dl){margin:0;padding:0}
+#itk :where(ul,ol){list-style:none}
+#itk :where(button,input){font:inherit;color:inherit;cursor:pointer}
+#itk :focus-visible{outline:3px solid #FF5050;outline-offset:2px}
+#itk .wr{width:min(1390px,100% - 76px);margin-inline:auto}
+#itk .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:900px){#itk .wr{width:calc(100% - 32px)}}
+@media(prefers-reduced-motion:reduce){#itk *{animation:none!important;transition:none!important}}
+/* 시안 3: 본문 밖의 견적함 버튼도 알약 모양을 쓰지 않는다 */
+body:has(.itk-3) #itk-fab,body:has(.itk-3) #itk-drawer aside footer :is(a,button){border-radius:8px}
+/* HP 브랜드 색 — 시안 전체가 이 팔레트만 쓴다. 규칙: docs/hp-brand-color.md (예전 #0096D6 금지) */
+#itk{--hp-blue:#024AD8;--hp-blue-4:#72A3FF;--hp-blue-5:#518CFF;--hp-blue-6:#296EF9;--hp-blue-0:#E4EEFA;--hp-blue-9:#0E3191;--hp-storm:#6D9AAB;--hp-storm-4:#7FADBE;--hp-storm-6:#568393;--hp-storm-7:#447180;--hp-bloom:#FF5050;--hp-bloom-4:#FD7370;--hp-bloom-6:#E54041;--hp-bloom-7:#CC2D32}
