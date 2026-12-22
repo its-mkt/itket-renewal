@@ -5,7 +5,7 @@
 	
 <!--SEO 태그 설정 영역-->
      
-    <title>아이티켓 시안 4 · 제품 큐레이션</title>
+    <title>아이티켓 시안 4 · 제품 비교 탐색</title>
     <meta name="description" content="아이티스정보통신(주)이 운영하는 B2B IT 전문몰. HP Z 워크스테이션, HPE·Dell·Lenovo서버, GPU서버를 견적부터 설치·유지보수까지 지원합니다." />
     <meta name="keywords" content="서버, 워크스테이션, GPU/AI, 솔루션, 소프트웨어, 기업용 컴퓨터, AS 지원 및 유지보수 서비스, 네트워크 구축, 전국 서비스 지원" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -239,243 +239,282 @@
 
 <link rel="stylesheet" href="shared/base.css">
 <style>
-#itk{--ink:#000;--gray:#6c6c6c;--line:#e6e6e6;--blue:#024ad8;--navy:#000;--red:#e54041;--soft:#f5f5f7}
+#itk{--ink:#000000;--gray:#707070;--line:#e4e6ea;--blue:#024ad8;--red:#cc2d32;--soft:#f5f6f8;--night:#1f1f1f}
 #itk{background:#fff;color:var(--ink)}
-#itk .band{background:var(--navy);height:92px}
-#itk .first{display:grid;align-items:stretch;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:48px;padding-top:24px}
-#itk .hero{position:relative;border-radius:12px;overflow:hidden;min-height:340px;background:#111}
-#itk .hero a{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 56px;color:#fff;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}
-#itk .hero a.on{opacity:1;visibility:visible}
-#itk #hero a:focus-visible,#itk .news4 a:focus-visible,#itk .side a:focus-visible{outline-offset:-4px}
-#itk .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-#itk .hero a::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,11,11,0.88),rgba(11,11,11,0.55) 55%,rgba(11,11,11,0.15))}
-#itk .hero span,#itk .hero strong{position:relative;z-index:1}
-#itk .hero strong{font-size:34px;line-height:1.3}
-#itk .hero span{font-size:16px;line-height:1.7;margin-top:14px}
-#itk .count{position:absolute;right:16px;bottom:14px;z-index:2;display:flex;align-items:center;gap:6px;background:rgba(0,0,0,.55);color:#fff;border-radius:999px;padding:4px 8px;font-size:13px}
-#itk .count button{position:relative;display:grid;place-items:center;width:32px;height:32px;border:0;border-radius:50%;background:none;color:#fff;transition:background-color .2s}
-#itk .count button:hover{background:rgba(255,255,255,.16)}
-#itk .count .prev::before,#itk .count .next::before{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 0 2px 2px;transform:translateX(1px) rotate(45deg)}
-#itk .count .next::before{transform:translateX(-1px) rotate(-135deg)}
-#itk .hero .count span{min-width:40px;margin:0;font-size:14px;line-height:1;text-align:center;font-variant-numeric:tabular-nums}
-#itk .count .pause{margin-left:6px}
-#itk .count .pause::before{content:"";width:8px;height:10px;border:solid currentColor;border-width:0 2.5px}
-#itk .count .pause[aria-pressed=true]::before{width:0;height:0;margin-left:2px;border-width:5.5px 0 5.5px 9px;border-color:transparent transparent transparent currentColor}
-#itk .story{min-width:0;display:flex;flex-direction:column}
-#itk .story h2{font-size:21px;line-height:1.4;color:var(--navy);display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
-#itk .story h2 a{font-size:13px;font-weight:400;color:var(--gray);white-space:nowrap}
-#itk .story ul{display:grid;grid-template-rows:repeat(3,1fr);flex:1;margin-top:14px;gap:10px}
-#itk .story li{display:flex;gap:14px;align-items:center;border-top:1px solid var(--line);padding-top:10px;min-height:0}
-#itk .story img{width:132px;height:auto;border-radius:6px;flex:none}
-#itk .story li div{min-width:0}
-#itk .story b{display:block;font-size:12px;color:var(--blue)}
-#itk .story p a{font-size:14px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-#itk .dots{display:flex;justify-content:center;flex-wrap:wrap;margin-top:8px;min-height:24px}
-#itk .dots button{width:24px;height:24px;padding:0;border:0;background:none;display:grid;place-items:center}
-#itk .dots button::before{content:'';width:10px;height:10px;border-radius:50%;border:1px solid var(--blue)}
-#itk .dots button[aria-current=true]::before{background:var(--blue)}
-#itk .icons{display:flex;justify-content:space-between;gap:12px;overflow-x:auto;padding-block:36px 8px;scrollbar-width:none}
-#itk .icons a{flex:0 0 120px;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:13px;white-space:nowrap}
-#itk .icons i{width:62px;height:62px;border-radius:50%;background:var(--soft);display:grid;place-items:center;overflow:hidden;font-style:normal;font-weight:800;font-size:14px}
-#itk .icons i.fill{background:var(--blue);color:#fff}
-#itk .icons i.dark{background:#111;color:#fff}
-#itk .icons img{width:100%;height:100%;object-fit:cover}
-#itk .sec{padding-top:80px}
-#itk .head{text-align:center;margin-bottom:26px}
-#itk .head h2{font-size:23px;color:var(--navy);letter-spacing:-.02em}
-#itk .head h2 em{font-style:normal;color:var(--blue)}
-#itk .head .all{display:inline-block;font-size:13px;color:var(--gray);margin-top:6px;text-decoration:underline;text-underline-offset:3px}
-#itk .plabel{text-align:center;font-size:15px;margin:44px 0 0}
-#itk .slide{position:relative;min-width:0}
-#itk .track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 72px)/4);gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:8px 8px 22px;margin:-8px -8px -22px;scroll-padding-inline:8px}
-#itk .track>*{scroll-snap-align:start;min-width:0}
-#itk .arrow{position:absolute;top:38%;z-index:3;width:42px;height:42px;border-radius:50%;background:#fff;border:1px solid var(--line);box-shadow:0 2px 10px rgba(0,0,0,.12);font-size:22px;line-height:1}
-#itk .arrow{transition:background-color .18s,color .18s,border-color .18s}
-#itk .arrow:hover{background:var(--navy);border-color:var(--navy);color:#fff}
-#itk .arrow.prev{left:-21px}
-#itk .arrow.next{right:-21px}
-#itk .slide.single .arrow{display:none}
-#itk .card{position:relative;display:flex;flex-direction:column;font-size:14px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
-#itk .card .pic{display:block;aspect-ratio:1;background:#f4f4f4;overflow:hidden}
-#itk .card .pic img{width:100%;height:100%;object-fit:contain;padding:4%;transition:transform .35s ease}
-#itk .card .txt{display:flex;flex-direction:column;flex:1;padding:16px 18px 18px}
-#itk .badge{align-self:flex-start;background:#f1f1f1;color:var(--blue);border-radius:6px;font-size:12px;font-weight:700;padding:0 8px;line-height:22px;margin-bottom:10px}
-#itk .nm2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;font-size:15px;font-weight:600;line-height:1.55;height:3.1em;transition:color .2s}
-#itk .sub{font-size:12.5px;color:var(--gray);margin-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#itk .row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid #efeff2}
-#itk .won{font-size:19px;font-weight:800;letter-spacing:-.01em;line-height:1.3;font-variant-numeric:tabular-nums}
-#itk .won.ask{color:var(--red)}
-#itk .card a.nm2::after{content:'';position:absolute;inset:0;border-radius:12px}
-#itk .put{position:relative;z-index:1;flex:none;min-height:34px;border:1px solid #d6d6d6;background:#fff;border-radius:999px;font-size:13px;font-weight:600;padding:4px 16px;transition:background-color .18s,border-color .18s,color .18s}
-#itk .put:hover{border-color:var(--blue);color:var(--blue)}
-#itk .put[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
-#itk .card:hover,#itk .card:focus-within{transform:translateY(-5px);border-color:#b2d2ff;box-shadow:0 14px 30px rgba(22,22,22,0.12)}
-#itk .card:hover .pic img,#itk .card:focus-within .pic img,#itk .card:hover .shot img{transform:scale(1.06)}
-#itk .card:hover .nm2,#itk .card:focus-within .nm2{color:var(--blue)}
-#itk a.card:focus-visible{outline-offset:-3px}
-#itk .best{display:grid;grid-template-columns:244px minmax(0,1fr);gap:28px}
-#itk .side{display:flex;flex-direction:column;justify-content:space-between;gap:12px;padding-bottom:32px}
-#itk .side a{display:block;border:1px solid var(--line);border-radius:6px;overflow:hidden}
-#itk .side img{width:100%;height:auto}
-#itk .pills{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-bottom:24px}
-#itk .pills button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 6px;font-size:13px;line-height:1.3;min-height:36px}
-#itk .pills button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
-#itk .best .track{grid-auto-columns:calc((100% - 48px)/3)}
-#itk .ctabs{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-bottom:22px}
-#itk .ctabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 16px;font-size:13px}
-#itk .ctabs button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
-#itk .cases .card img{width:100%;aspect-ratio:1;object-fit:cover;transition:transform .35s ease}
-#itk .cases .card .shot{display:block;overflow:hidden}
-#itk .cases .card .txt{padding:16px 16px 18px}
-#itk .cases .card .sub{margin-top:10px}
-#itk .biz{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 20px}
-#itk .biz a{display:block}
-#itk .biz .shot{display:block;overflow:hidden;border-radius:10px}
-#itk .biz img,#itk .story img,#itk .icons i{transition:transform .35s ease,box-shadow .25s ease}
-#itk .biz a:hover img,#itk .biz a:focus-visible img{transform:scale(1.06)}
-#itk .biz h3,#itk .story p a{transition:color .2s}
-#itk .biz a:hover h3,#itk .story li:hover p a{color:var(--blue)}
-#itk .story li:hover img{transform:scale(1.04)}
-#itk .icons a:hover i,#itk .icons a:focus-visible i{transform:translateY(-4px);box-shadow:0 8px 18px rgba(22,22,22,0.18)}
-#itk .side a,#itk .news4 a{transition:transform .22s ease,box-shadow .22s ease}
-#itk .side a:hover,#itk .news4 a:hover,#itk .side a:focus-visible,#itk .news4 a:focus-visible{transform:translateY(-4px);box-shadow:0 12px 26px rgba(22,22,22,0.14)}
-#itk .biz img{width:100%;aspect-ratio:3/2;object-fit:cover}
-#itk .biz h3{font-size:17px;margin:12px 0 6px}
-#itk .biz p{font-size:13px;line-height:1.7;color:var(--gray)}
-#itk .news4{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-#itk .news4 a{display:block;align-self:start;border:1px solid var(--line);border-radius:6px;overflow:hidden}
-#itk .news4 img{width:100%;height:auto}
-#itk .why{background:var(--soft);padding-block:56px;margin-top:80px}
-#itk .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#fff;border-radius:10px}
-#itk .stats li{padding:30px 16px;text-align:center}
-#itk .stats li+li{border-left:1px solid var(--line)}
-#itk .stats strong{display:block;font-size:34px;color:var(--blue);font-variant-numeric:tabular-nums}
-#itk .stats p{font-size:14px;color:var(--gray);margin-top:4px}
-#itk .about{display:grid;grid-template-columns:360px minmax(0,1fr);gap:40px;align-items:center;background:#fff;border-radius:10px;padding:30px 40px;margin-top:20px}
-#itk .about small{display:block;color:var(--blue);font-weight:700;font-size:12px;margin-bottom:8px}
-#itk .about h1{font-size:21px;line-height:1.45;margin:0}
-#itk .about p{font-size:15px;line-height:1.8;color:#555;max-width:68ch}
-#itk .partners{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;margin-top:20px}
-#itk .partners li{background:#111;border-radius:8px;height:56px;display:grid;place-items:center;padding:12px}
-#itk .partners img{max-height:100%;object-fit:contain}
-#itk .qboard{display:grid;grid-template-columns:340px minmax(0,1fr);border:1px solid var(--line);border-radius:20px;overflow:hidden}
-#itk .qside{--c1:#9a9a9a;--c2:#024ad8;--c3:#6d9aab;display:flex;flex-direction:column;padding:34px 30px;background:var(--soft);border-right:1px solid var(--line)}
-#itk .qside h2{font-size:25px;line-height:1.45;letter-spacing:-.02em;text-wrap:balance}
-#itk .qside p{margin-top:10px;font-size:14px;color:var(--gray)}
-#itk .qsum{margin-top:32px;font-size:14px;font-weight:600;color:var(--gray)}
-#itk .qsum b{margin-left:4px;font-size:15px;color:var(--ink);font-variant-numeric:tabular-nums}
-#itk .qbar{display:flex;gap:3px;height:8px;margin-top:10px}
-#itk .qbar i{border-radius:4px;transition:opacity .2s}
-#itk .qbar .s1{background:var(--c1)}
-#itk .qbar .s2{background:var(--c2)}
-#itk .qbar .s3{background:var(--c3)}
-#itk .qflow{display:grid;gap:8px;margin:16px 0 28px}
-#itk .qflow button{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:0 16px;border:1px solid transparent;border-radius:12px;background:#fff;color:var(--ink);text-align:left;transition:border-color .2s,background-color .2s}
-#itk .qflow i{width:10px;height:10px;border-radius:50%;background:var(--c1)}
-#itk .qflow .s2 i{background:var(--c2)}
-#itk .qflow .s3 i{background:var(--c3)}
-#itk .qflow span{flex:1;font-size:15px;font-weight:600}
-#itk .qflow b{font-size:22px;font-variant-numeric:tabular-nums}
-#itk .qflow button[aria-pressed=true]{border-color:var(--blue);background:#e4eefa;color:var(--blue)}
-#itk .qside:has([aria-pressed=true]) .qbar i:not(.on){opacity:.25}
-#itk .qgo{display:flex;align-items:center;justify-content:center;min-height:52px;margin-top:auto;border-radius:12px;background:var(--blue);color:#fff;font-size:15px;font-weight:700;transition:background-color .2s}
-#itk .qmain{display:flex;flex-direction:column;min-width:0;padding:10px 28px 22px}
-#itk .quotes li+li{border-top:1px solid var(--line)}
-#itk .quotes li[hidden]{display:none}
-#itk .quotes a{display:grid;grid-template-columns:76px minmax(0,1fr) 52px 46px;align-items:center;gap:16px;min-height:52px}
-#itk .quotes .badge{justify-self:start;align-self:center;margin:0}
-#itk .quotes .s1{background:#f1f1f1;color:#454545}
-#itk .quotes .s2{background:#e4eefa;color:#024ad8}
-#itk .quotes .s3{background:#dbeff7;color:#447180}
-#itk .quotes strong{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .2s}
-#itk .quotes a:hover strong{color:var(--blue)}
-#itk .quotes small{font-size:13px;color:var(--gray);font-variant-numeric:tabular-nums}
-#itk .qmain .more{margin:auto auto 0}
-#itk .more{display:block;width:max-content;margin:22px auto 0;border:1px solid var(--navy);border-radius:999px;padding:10px 26px;font-size:14px;font-weight:700;transition:background-color .18s,color .18s}
-#itk .more[hidden]{display:none}
-#itk #itk a.more:hover{background:var(--navy);color:#fff}
-#itk #itk .qflow button[aria-pressed=false]:hover{border-color:var(--line)}
-#itk #itk a.qgo:hover{background:#0e3191}
-#itk .logos{grid-auto-columns:calc((100% - 120px)/6)!important;grid-template-rows:repeat(3,64px);align-content:start}
-#itk .logos span{display:grid;place-items:center;border:1px solid var(--line);border-radius:8px;padding:10px}
-#itk .logos img{max-height:36px;object-fit:contain}
-@media(max-width:1100px){#itk .first{grid-template-columns:minmax(0,1fr);gap:32px}
-#itk .pills{grid-template-columns:repeat(4,1fr)}
-#itk .biz{grid-template-columns:repeat(3,minmax(0,1fr))}
-#itk .about{grid-template-columns:minmax(0,1fr);gap:12px}
-#itk .partners{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(min-width:769px){#itk main{padding-top:90px;background:linear-gradient(var(--night) 90px,transparent 90px)}
 }
-@media(max-width:1100px){#itk .icons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));row-gap:22px;overflow:visible}
-#itk .icons a{white-space:normal;text-align:center;line-height:1.35}
-}
-@media(min-width:601px) and (max-width:1100px){#itk .story ul{grid-template-rows:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-#itk .story li{flex-direction:column;align-items:stretch;gap:8px;padding-top:14px}
-#itk .story img{width:100%}
-}
-@media(max-width:600px){#itk .pills{grid-template-columns:repeat(3,minmax(0,1fr))}
-}
-@media(max-width:900px){#itk .band{display:none}
-#itk .hero{height:260px}
-#itk .hero a{padding:0 24px}
-#itk .hero strong{font-size:24px}
-#itk .hero span{font-size:13px;margin-top:8px}
-#itk .biz{grid-template-columns:repeat(2,minmax(0,1fr))}
-#itk .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
-#itk .stats li:nth-child(3){border-left:0}
-#itk .stats li:nth-child(n+3){border-top:1px solid var(--line)}
-#itk .about{padding:22px 18px}
-#itk .stats strong{font-size:27px;white-space:nowrap}
-#itk .logos{grid-auto-columns:calc((100% - 28px)/3)!important}
-#itk .qboard{grid-template-columns:minmax(0,1fr)}
-#itk .qside{padding:26px 20px}
-#itk .qside{border-right:0;border-bottom:1px solid var(--line)}
-#itk .qsum{margin-top:20px}
-#itk .qflow{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:12px 0 20px}
-#itk .qflow button{flex-direction:column;justify-content:center;gap:2px;padding:10px 4px;text-align:center}
-#itk .qflow i{display:none}
-#itk .qmain{padding:4px 16px 18px}
-#itk .quotes a{grid-template-columns:minmax(0,1fr) auto auto;gap:6px 10px;padding:12px 0}
-#itk .quotes .badge{grid-column:1;grid-row:1}
-#itk .quotes strong{grid-column:1/-1;grid-row:2;white-space:normal}
-#itk .quotes small{grid-row:1}
-#itk .track,#itk .best .track{grid-auto-columns:calc((100% - 14px)/2);gap:14px}
-#itk .card .txt,#itk .cases .card .txt{padding:12px 12px 14px}
-#itk .won{font-size:16px}
-#itk .row{flex-direction:column;align-items:stretch;gap:8px;margin-top:12px;padding-top:10px}
-#itk .put{min-height:32px;padding:3px 12px}
-#itk .arrow{width:34px;height:34px;font-size:18px;top:30%}
-#itk .arrow.prev{left:-12px}
-#itk .arrow.next{right:-12px}
-#itk .best{grid-template-columns:minmax(0,1fr)}
-#itk .news4{grid-template-columns:minmax(0,1fr);gap:14px}
-#itk .side{display:none}
 #itk .sec{padding-top:56px}
+#itk .head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:18px}
+#itk .head h2{font-size:24px;letter-spacing:-.03em}
+#itk .head h2 em{font-style:normal;color:var(--blue)}
+#itk .head a{font-size:14px;color:var(--gray)}
+#itk .first{display:grid;grid-template-columns:210px minmax(0,1fr) 300px;gap:24px;padding-top:24px;align-items:stretch}
+#itk .menu{background:var(--blue);color:#fff;border-radius:6px;padding-bottom:10px}
+#itk .menu h2{font-size:16px;padding:15px 18px;border-bottom:1px solid rgba(255,255,255,.35)}
+#itk .menu a{display:block;padding:10px 18px;font-size:15px;font-weight:700}
+#itk .menu a:hover{background:rgba(0,0,0,.14)}
+#itk .plan{display:grid;grid-template-columns:200px minmax(0,1fr)}
+#itk .plan .tabs{display:flex;flex-direction:column}
+#itk .plan .tabs button{flex:1;text-align:left;padding:0 16px;min-height:42px;background:var(--soft);border:0;border-bottom:1px solid var(--line);font-size:14px}
+#itk .plan .tabs button[aria-pressed=true]{background:#fff;color:var(--blue);font-weight:800;box-shadow:inset 3px 0 0 var(--blue)}
+#itk .goods{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:24px 20px}
+#itk .goods li{display:flex;flex-direction:column;text-align:center;gap:8px}
+#itk .goods img{width:100%;aspect-ratio:1;object-fit:contain;background:#fff;padding:8px}
+#itk .goods .n{font-size:14px;line-height:1.45;min-height:2.9em}
+#itk .goods b{font-size:17px;font-weight:800}
+#itk .goods button{align-self:center;background:#fff;border:1px solid var(--line);border-radius:4px;padding:5px 18px;font-size:13px}
+#itk .goods button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+#itk .gray{background:var(--soft);margin-top:56px;padding:48px 0}
+#itk .duo{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+#itk .panel{background:#fff;padding:20px;height:calc(100% - 50px)}
+#itk .works{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+#itk .works li{display:flex;flex-direction:column;text-align:center;gap:8px}
+#itk .works img{width:100%;aspect-ratio:4/3;object-fit:cover}
+#itk .works span{font-size:13px;line-height:1.5;font-weight:700;min-height:3em}
+#itk .works a.go{border:1px solid var(--blue);color:var(--blue);border-radius:4px;padding:7px;font-size:13px}
+#itk .pop{display:grid;grid-template-columns:76px minmax(0,1fr);gap:28px;align-items:start}
+#itk .rail{position:sticky;top:110px;border:1px solid var(--line)}
+#itk .rail a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:58px;padding:6px;font-size:13px;line-height:1.4;border-bottom:1px solid var(--line)}
+#itk .rail a[aria-current=true]{background:#747474;color:#fff}
+#itk .row{display:grid;grid-template-columns:240px minmax(0,1fr);border-top:1px solid var(--ink);scroll-margin-top:110px}
+#itk .row:last-child{border-bottom:1px solid var(--line)}
+#itk .row .lead{border-right:1px solid var(--line);padding:26px 24px 26px 8px;text-align:center}
+#itk .row h3{font-size:24px;text-align:left}
+#itk .row .lead p{font-size:14px;color:var(--gray);margin:22px 0 16px}
+#itk .row .lead a{display:block}
+#itk .row .lead img{width:190px;height:190px;margin:0 auto;border-radius:50%;object-fit:contain;background:var(--soft);padding:26px;mix-blend-mode:multiply}
+#itk .row .goods{grid-template-columns:repeat(4,minmax(0,1fr));padding:26px 0 26px 28px;align-content:start}
+#itk .clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#itk .first{grid-template-columns:210px minmax(0,1fr) 300px}
+#itk .hero{position:relative;border-radius:6px;overflow:hidden;min-height:420px;background:var(--night)}
+#itk .hero a.slide{position:absolute;inset:0;color:#fff}
+#itk .hero a.slide[hidden]{display:none}
+#itk .hero img{width:100%;height:100%;object-fit:cover}
+#itk .hero .txt{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding:28px 28px 62px;background:linear-gradient(transparent 30%,rgba(14,14,14,0.82))}
+#itk .hero .txt strong{font-size:28px;line-height:1.35;white-space:pre-line}
+#itk .hero .txt span{font-size:14px;line-height:1.7;white-space:pre-line}
+#itk .hero .ctl{position:absolute;left:28px;right:16px;bottom:16px;display:flex;gap:6px;align-items:center}
+#itk .hero .ctl button{width:9px;height:9px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.45)}
+#itk .hero .ctl button[aria-pressed=true]{background:#fff}
+#itk .hero .ctl .play{width:auto;height:26px;border-radius:8px;padding:0 12px;margin-left:auto;font-size:13px;color:#fff;background:rgba(0,0,0,.45)}
+#itk .story{border:1px solid var(--line);border-radius:6px;padding:16px;display:flex;flex-direction:column;gap:12px}
+#itk .story h2{font-size:15px;line-height:1.45}
+#itk .story h2 small{display:block;font-size:13px;color:var(--blue)}
+#itk .story li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;align-items:center;border-top:1px solid var(--line);padding-top:12px}
+#itk .story img{width:104px;aspect-ratio:1000/525;object-fit:cover;border-radius:4px}
+#itk .story li span{display:block;font-size:13px;line-height:1.45}
+#itk .story li a.kind{display:inline-block;font-size:13px;color:var(--blue);font-weight:700;margin-bottom:2px}
+#itk .events{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+#itk .events img{width:100%;aspect-ratio:626/500;object-fit:cover;border-radius:4px;border:1px solid var(--line)}
+#itk .board{border:1px solid var(--blue);border-radius:0 6px 6px 0;padding:16px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:stretch}
+#itk .board .cover{position:relative;min-height:300px;border-radius:4px;overflow:hidden;background:var(--soft)}
+#itk .board .cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#itk .board .info{display:flex;flex-direction:column;gap:10px;min-width:0}
+#itk .board h3{font-size:22px}
+#itk .board .info>p{font-size:14px;line-height:1.75;color:var(--gray)}
+#itk .board .info>a{align-self:flex-start;border:1px solid var(--blue);color:var(--blue);border-radius:4px;padding:7px 16px;font-size:13px}
+#itk .board .info ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:auto;border-top:1px solid var(--line);padding-top:14px}
+#itk .board .info li img{width:100%;aspect-ratio:1;object-fit:contain}
+#itk .board .info li span{font-size:13px;line-height:1.45;margin-top:6px}
+#itk .board .info li b{display:block;font-size:13px;color:var(--red);margin-top:4px}
+#itk .duo{align-items:stretch}
+#itk .duo>section{display:flex;flex-direction:column;min-width:0}
+#itk .panel{flex:1;height:auto}
+#itk .panel .chips{display:flex;flex-wrap:wrap;gap:4px 16px;margin-bottom:14px}
+#itk .chips button{background:none;border:0;border-bottom:2px solid transparent;padding:4px 0;font-size:14px;color:var(--gray)}
+#itk .chips button[aria-pressed=true]{color:var(--blue);border-color:var(--blue);font-weight:700}
+#itk .works{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 14px;align-content:start}
+#itk .works li{display:flex;flex-direction:column;gap:8px;text-align:center}
+#itk .works img{width:100%;aspect-ratio:4/3;object-fit:cover}
+#itk .works span{font-size:13px;line-height:1.5;min-height:3em}
+#itk .quotes li{display:grid;grid-template-columns:minmax(0,1fr) 56px 44px 60px;gap:10px;align-items:center;min-height:41px;border-top:1px solid var(--line);font-size:13px}
+#itk .quotes li:first-child{border-top:0}
+#itk .quotes a{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#itk .quotes span{color:var(--gray);white-space:nowrap}
+#itk .quotes b{color:var(--blue);text-align:right;white-space:nowrap}
+#itk .cta{display:block;text-align:center;background:var(--blue);color:#fff;border-radius:4px;padding:12px;font-weight:700;margin-top:14px}
+#itk .brands{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));padding:1px 0 0 1px}
+#itk .brands li{height:63px;margin:-1px 0 0 -1px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;padding:12px;background:#fff;min-width:0}
+#itk .brands img{max-width:100%;max-height:32px;object-fit:contain}
+#itk .logos{grid-template-columns:repeat(10,minmax(0,1fr))}
+#itk .sec>.chips{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:14px}
+#itk .story ul{flex:1;display:flex;flex-direction:column}
+#itk .story li{flex:1}
+#itk .end{padding-bottom:72px}
+#itk .letter{display:block;width:max-content;margin:32px auto 0;border:1px solid var(--ink);border-radius:var(--rp);padding:12px 28px;font-weight:700}
+#itk .cust{background:#0a1d4e;color:#fff;padding-block:140px}
+#itk .cust .kick{margin-bottom:16px;font-size:18px;font-weight:700;color:#8fbaff}
+#itk .cust .award{margin-top:14px;font-size:13px;font-weight:600;letter-spacing:.02em;color:#296ef9}
+#itk .cust .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:88px}
+#itk .cust .nums dt{font-size:clamp(52px,7.4vw,100px);font-weight:800;letter-spacing:-.04em;line-height:1.1;white-space:nowrap;font-variant-numeric:tabular-nums}
+#itk .cust .nums dt small{font-size:.4em;margin-left:6px;color:#8fbaff}
+#itk .cust .nums dd{margin:14px 0 0;font-size:17px;color:#72a3ff;line-height:1.55;white-space:pre-line}
+#itk .cust .in{width:min(1080px,100% - 48px);margin-inline:auto}
+#itk .cust h2{font-size:clamp(30px,4.2vw,48px);line-height:1.35;letter-spacing:-.035em;text-wrap:balance}
+#itk .cust .lead{margin-top:20px;font-size:clamp(17px,1.6vw,21px);line-height:1.65;color:#b3b3b3;font-weight:500}
+#itk .cust .flow{display:flex;flex-direction:column;gap:12px;margin-top:100px;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+#itk .cust .flow ul{display:flex;gap:12px;width:max-content;transition:transform 1.2s linear}
+#itk .cust .flow li{display:grid;place-items:center;width:168px;height:76px;border-radius:18px;background:#fff}
+#itk .cust .flow img{max-width:116px;height:28px;object-fit:contain}
+#itk .cust .flow.open{mask-image:none}
+#itk .cust .flow.open ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));width:auto;transform:none!important}
+#itk .cust .flow.open li{width:auto}
+#itk .cust .flow.open ul+ul{display:none}
+#itk .cust .more{display:flex;justify-content:center;margin-top:28px}
+#itk .cust .more button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 8px;background:none;color:#8fbaff;font-size:16px;font-weight:600;letter-spacing:-.01em}
+#itk .cust .more svg{width:16px;height:16px;transition:transform .25s}
+#itk .cust .more button[aria-expanded=true] svg{transform:rotate(180deg)}
+@media(hover:hover){#itk .cust .more button:hover{color:#c9e0fc}
 }
-@media(min-width:601px) and (max-width:900px){#itk .track,#itk .best .track{grid-auto-columns:calc((100% - 28px)/3)}
-#itk .news4{grid-template-columns:repeat(2,minmax(0,1fr))}
+#itk .cust .letter2{display:flex;justify-content:center;margin-top:40px}
+#itk .cust .letter2 a{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:14px;color:#fff;font-size:15px;font-weight:700;box-shadow:inset 0 0 0 1px #103fb2}
+@media(hover:hover){#itk .cust .letter2 a:hover{background:#0a2162}
 }
-#itk .story h2 a,#itk .story b a{display:inline-block;padding-block:5px;margin-block:-5px}
-#itk .story p a{padding-block:3px;margin-block:-3px}
-#itk .cases .head a.all{padding-block:3px;margin-block:-3px}
-@keyframes up4{from{opacity:0;transform:translateY(24px)}}
-#itk .rvl:not(.rvl-in),#itk .rvl-kids:not(.rvl-in)>*{opacity:0}
-#itk .rvl.rvl-in{animation:up4 0.6s cubic-bezier(.2,.7,.2,1) backwards}
-#itk .rvl-kids.rvl-in>*{animation:up4 0.6s cubic-bezier(.2,.7,.2,1) calc(var(--i,0)*70ms) backwards}
-#itk .rvl:not(.rvl-in) .track>*{opacity:0}
-#itk .rvl.rvl-in:has(.track){animation:none}
-#itk .rvl.rvl-in .track>*{animation:up4 .6s cubic-bezier(.2,.7,.2,1) backwards}
-#itk .rvl.rvl-in .track>:nth-child(2){animation-delay:70ms}
-#itk .rvl.rvl-in .track>:nth-child(3){animation-delay:140ms}
-#itk .rvl.rvl-in .track>:nth-child(4){animation-delay:210ms}
-#itk .rvl.rvl-in .track>:nth-child(5){animation-delay:280ms}
-#itk .rvl.rvl-in .track>:nth-child(6){animation-delay:350ms}
-@media(max-width:767px){#itk .story h2 a,#itk .story b a,#itk .story p a,#itk .cases .head a.all{padding-block:calc((44px - 1lh)/2);margin-block:calc((44px - 1lh)/-2)}
-#itk .pills button,#itk .put,#itk .ctabs button,#itk a.more{min-height:44px}
-#itk .arrow{width:44px;height:44px}
-#itk .count button::after{content:"";position:absolute;inset:-6px -3px}
-#itk .dots button{position:relative}
-#itk .dots button::after{content:"";position:absolute;inset:-10px 0}
-#itk .story b a{padding-inline:7px;margin-inline:-7px}
+#itk .cust .more :focus-visible,#itk .cust .letter2 :focus-visible{outline:2px solid #b3b3b3;outline-offset:2px;border-radius:8px}
+@media(max-width:900px){#itk .cust{padding-block:88px}
+#itk .cust .flow{margin-top:56px}
+#itk .cust .nums{margin-top:56px;gap:20px}
+}
+@media(max-width:600px){#itk .cust .nums{grid-template-columns:1fr;row-gap:32px}
+#itk .cust .nums dt{font-size:64px}
+}
+@media(max-width:1200px){#itk .first{grid-template-columns:200px minmax(0,1fr)}
+#itk .story{grid-column:1/-1}
+#itk .story ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+#itk .events{grid-template-columns:repeat(3,minmax(0,1fr))}
+#itk .board{grid-template-columns:1fr}
+#itk .goods{grid-template-columns:repeat(3,minmax(0,1fr))}
+#itk .duo{grid-template-columns:1fr}
+#itk .row{grid-template-columns:1fr}
+#itk .row .lead{display:flex;border:0;padding:20px 0 0}
+#itk .row .lead p,#itk .row .lead a{display:none}
+#itk .row .goods{padding-left:0}
+#itk .logos{grid-template-columns:repeat(7,minmax(0,1fr))}
+}
+@media(max-width:760px){#itk .first,#itk .plan,#itk .pop{grid-template-columns:1fr}
+#itk .menu{display:grid;grid-template-columns:1fr 1fr}
+#itk .menu h2{grid-column:1/-1}
+#itk .story ul{grid-template-columns:1fr}
+#itk .hero{min-height:380px}
+#itk .hero .txt strong{font-size:22px}
+#itk .events{grid-template-columns:repeat(2,minmax(0,1fr))}
+#itk .plan .tabs{flex-direction:row;overflow-x:auto}
+#itk .plan .tabs button{flex:none}
+#itk .board{border-radius:0 0 6px 6px;padding:10px}
+#itk .board .cover{min-height:0;aspect-ratio:5/3}
+#itk .works{grid-template-columns:repeat(2,minmax(0,1fr))}
+#itk .quotes li{grid-template-columns:minmax(0,1fr) 60px}
+#itk .quotes span{display:none}
+#itk .why{grid-template-columns:1fr 1fr}
+#itk .why li:nth-child(3){border-left:0}
+#itk .why li:nth-child(n+3){border-top:1px solid var(--line)}
+#itk .goods,#itk .row .goods{grid-template-columns:repeat(2,minmax(0,1fr))}
+#itk .rail{display:none}
+#itk .brands,#itk .logos{grid-template-columns:repeat(3,minmax(0,1fr))}
+#itk .about{padding:24px 16px}
+}
+#itk .goods li b{margin-top:auto}
+#itk .goods dl{margin:0;text-align:left;border-top:1px solid var(--line)}
+#itk .goods .n{overflow-wrap:anywhere}
+#itk .goods dl div{display:grid;grid-template-columns:58px minmax(0,1fr);gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:13px;line-height:1.45}
+#itk .goods dt{color:var(--gray)}
+#itk .goods dd{margin:0;min-height:2.9em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#itk .hero .ctl{gap:0;left:20px}
+#itk .hero .ctl button[data-i]{width:24px;height:24px;background:none;display:grid;place-items:center}
+#itk .hero .ctl button[data-i]::before{content:'';width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.45)}
+#itk .hero .ctl button[data-i][aria-pressed=true]::before{background:#fff}
+@media(max-width:1439px){#itk .goods dl div{grid-template-columns:1fr;gap:0}
+}
+#itk .story .all{font-size:13px;color:var(--gray);text-align:right}
+#itk .works small{font-size:13px;color:var(--gray)}
+@media(min-width:901px){#itk .wr{width:min(1364px,100% - 76px)}
+}
+@media(max-width:1000px){#itk .plan{grid-template-columns:1fr}
+#itk .plan .tabs{flex-direction:row;overflow-x:auto}
+#itk .plan .tabs button{flex:none}
+#itk .plan .tabs button[aria-pressed=true]{box-shadow:inset 0 -3px 0 var(--blue)}
+#itk .board{border-radius:0 0 6px 6px}
+}
+#itk .panel{display:flex;flex-direction:column}
+#itk .panel .cta{margin-top:auto}
+#itk .quotes{margin-bottom:14px}
+#itk .head a,#itk .story .all,#itk .story li a.kind,#itk .row .lead p a{display:inline-block;padding:3px 0;min-height:24px}
+#itk .quotes li>a{line-height:40px}
+#itk .story li div>a:last-child{display:block;padding:2px 0}
+#itk .panel .chips{gap:4px 12px}
+#itk .chips button{white-space:nowrap}
+#itk .quotes{flex:1;display:flex;flex-direction:column}
+#itk .quotes li{flex:1}
+#itk{--r:16px;--rs:10px;--rp:8px;--blue-soft:#f0f0f0}
+#itk .menu,#itk .hero,#itk .story,#itk .panel,#itk .board,#itk .rail,#itk .row{border-radius:var(--r)}
+#itk .events img,#itk .story img,#itk .works img,#itk .board .cover,#itk .board .info li img,#itk .goods img{border-radius:var(--rs)}
+#itk .goods button,#itk .board .info>a,#itk .cta,#itk .hero .ctl .play,#itk .chips button,#itk .plan .tabs button,#itk .rail a,#itk .menu a{border-radius:var(--rp)}
+#itk .goods button{padding:6px 22px}
+#itk .menu{padding:0 8px 10px}
+#itk .menu h2{margin:0 -8px 6px;padding-left:20px}
+#itk .menu a{padding:8px 12px}
+#itk .panel .chips,#itk .sec>.chips{gap:6px}
+#itk .chips button{border:0;padding:6px 10px;line-height:1.4}
+#itk .chips button[aria-pressed=true]{background:var(--blue);color:#fff}
+#itk .plan{gap:12px}
+#itk .plan .tabs{gap:4px;background:var(--soft);padding:8px;border-radius:var(--r)}
+#itk .plan .tabs button{background:none;border:0;box-shadow:none}
+#itk .plan .tabs button[aria-pressed=true]{background:#fff;box-shadow:0 1px 4px rgba(10,33,98,0.14)}
+#itk .board{border-color:var(--line)}
+#itk .rail{padding:6px;border:0;background:var(--soft)}
+#itk .rail a{border:0;min-height:52px;border-radius:var(--rs)}
+#itk .rail a[aria-current=true]{background:var(--blue);color:#fff}
+#itk .goods dl{border:0;background:var(--soft);border-radius:var(--rs);padding:4px 12px}
+#itk .goods dl div{border-bottom:1px solid #e6e8ec}
+#itk .goods dl div:last-child{border-bottom:0}
+#itk .row .lead{border-right-color:var(--line)}
+#itk .quotes li{grid-template-columns:minmax(0,1fr) 56px 44px 72px}
+#itk .quotes b{justify-self:end;font-size:13px;background:var(--blue-soft);color:#024ad8;border-radius:var(--rp);padding:3px 9px}
+#itk .events img,#itk .story,#itk .board,#itk .row,#itk .brands li{border-color:var(--line)}
+#itk .brands{gap:8px;padding:0}
+#itk .brands li{margin:0;height:62px;border-radius:var(--rs)}
+#itk .row{border:1px solid var(--line);margin-bottom:16px;padding:0 20px}
+#itk .row:last-child{margin-bottom:0}
+@media(max-width:1000px){#itk .plan .tabs button[aria-pressed=true]{box-shadow:0 1px 4px rgba(10,33,98,0.14)}
+#itk .board{border-radius:var(--r)}
+}
+@media(max-width:760px){#itk .row{padding:0 12px}
+#itk .quotes li{grid-template-columns:minmax(0,1fr) 72px}
+}
+#itk .panel .chips{gap:2px}
+#itk .panel .chips button{font-size:13px;padding:5px 8px}
+#itk .pop{grid-template-columns:180px minmax(0,1fr);gap:24px}
+#itk .rail{background:#fff;border:1px solid #d4d4d4;box-shadow:0 8px 24px rgba(10,33,98,0.12);padding:8px}
+#itk .rail a{justify-content:flex-start;text-align:left;min-height:46px;padding:0 14px;font-size:15px;font-weight:700;color:var(--ink);white-space:nowrap}
+#itk .rail a:hover{background:var(--soft)}
+#itk .rail a[aria-current=true],#itk .rail a[aria-current=true]:hover{background:var(--blue);color:#fff}
+@media(max-width:1200px){#itk .pop{grid-template-columns:1fr}
+#itk .rail{display:none}
+}
+#itk .plan .tabs button{flex:none;height:48px;min-height:48px}
+@media(min-width:1001px){#itk .board{min-height:426px}
+}
+#itk .panel .chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:18px}
+#itk .panel .chips button{height:40px;padding:0 8px;font-size:14px;background:var(--soft)}
+#itk .panel .chips button[aria-pressed=true]{background:var(--blue)}
+#itk .sec>.chips{gap:8px}
+#itk .sec>.chips button{height:40px;padding:0 18px;background:var(--soft)}
+#itk .sec>.chips button[aria-pressed=true]{background:var(--blue)}
+@media(max-width:560px){#itk .panel .chips{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+#itk #story li > div > a{padding-block:3px;margin-block:-1px}
+@media(max-width:360px){#itk .chips button{white-space:normal;word-break:keep-all;text-align:left}
+}
+@media(max-width:767px){#itk .head a,#itk .story .all,#itk .story li a.kind,#itk #story li > div > a{padding-block:calc((44px - 1lh)/2);margin-block:calc((44px - 1lh)/-2)}
+#itk .menu a{display:flex;align-items:center;min-height:44px}
+#itk .board .info>a{display:flex;align-items:center;min-height:44px}
+#itk .chips button,#itk .goods button{min-height:44px}
+#itk .hero .ctl button[data-i],#itk .hero .ctl .play{position:relative}
+#itk .hero .ctl button[data-i]::after,#itk .hero .ctl .play::after{content:"";position:absolute;inset:-10px 0}
+#itk #story li > div > a{display:flex;align-items:center;min-height:44px;padding-block:0;margin-block:-10px}
+#itk .works a.go{display:flex;align-items:center;justify-content:center;min-height:44px}
+#itk .quotes li>a{line-height:44px}
+#itk .story li a.kind{padding-inline:7px;margin-inline:-7px}
 }
 </style>
 </head>
@@ -1929,319 +1968,248 @@ document.addEventListener("DOMContentLoaded", function() {
     <div id="container">
 <link type="text/css" rel="stylesheet" href="assets/www.itket.com/data/skin/front/designbook_air_RES/_dbook/css/main.css" />
 <div id="itk" class="itk-4">
-<div class="band"></div>
+<main>
+  <div class="wr first">
+    <nav class="menu" aria-label="전체 카테고리">
+      <h2>전체 카테고리</h2>
+      <div id="menu" style="display:contents"></div>
+      <a href="https://www.itket.com/board/list.php?bdId=Constructioncase">구축사례</a>
+      <a href="https://www.itket.com/dbk/dbk_estimate_list.php?page=1&ptype=e">온라인 견적 요청</a>
+    </nav>
+    <section class="hero" id="hero" aria-roledescription="슬라이드" aria-label="주요 안내"></section>
+    <section class="story">
+      <h2><small>STORY</small>최신 소식과 업데이트</h2>
+      <ul id="story"></ul>
+      <a class="all" href="https://www.itket.com/board/list.php?bdId=notice">전체보기</a>
+    </section>
+  </div>
 
-<section class="wr first">
-  <div class="hero" id="hero"></div>
-  <div class="story" id="story"></div>
-</section>
-<nav class="wr icons" id="icons" aria-label="BUSINESS 바로가기"></nav>
+  <section class="wr sec">
+    <div class="head"><h2>신제품 및 프로모션</h2></div>
+    <ul class="events" id="events"></ul>
+  </section>
 
-<section class="wr sec" id="best">
-  <div class="head"><h2>주요 IT 장비</h2></div>
-  <div class="best">
-    <div class="side" id="side"></div>
-    <div style="min-width:0">
-      <div class="pills" id="pills"></div>
-      <div id="bestRow"></div>
-      <a class="more" id="bestMore" hidden></a>
+  <section class="wr sec">
+    <div class="head"><h2>기업 맞춤형 IT 제품과 서비스</h2></div>
+    <div class="plan">
+      <div class="tabs" id="planTabs"></div>
+      <div class="board" id="planBoard"></div>
+    </div>
+  </section>
+
+  <div class="gray">
+    <div class="wr duo">
+      <section>
+        <div class="head"><h2>구축사례</h2><a href="https://www.itket.com/board/list.php?bdId=Constructioncase">전체보기 +</a></div>
+        <div class="panel"><div class="chips" id="caseTabs"></div><ul class="works" id="works"></ul></div>
+      </section>
+      <section>
+        <div class="head"><h2>온라인 견적 요청 현황</h2><a href="https://www.itket.com/dbk/dbk_estimate_list.php?page=1&ptype=e">전체보기 +</a></div>
+        <div class="panel"><ul class="quotes" id="quotes"></ul><a class="cta" href="https://www.itket.com/dbk/dbk_estimate_list.php?page=1&ptype=e">도입할 장비 견적 요청하기</a></div>
+      </section>
     </div>
   </div>
-</section>
 
-<section class="wr sec cases" id="cases">
-  <div class="head"><h2>구축 사례</h2><a class="all" href="https://www.itket.com/board/list.php?bdId=Constructioncase">전체 구축 사례 보기</a></div>
-  <div class="ctabs" id="caseTabs"></div>
-  <div id="caseRow"></div>
-</section>
-
-<div id="shelves"></div>
-
-<section class="wr sec">
-  <div class="head"><h2>기업 맞춤형 IT 제품·서비스</h2></div>
-  <div class="biz" id="biz"></div>
-</section>
-
-<section class="wr sec" style="padding-bottom:80px">
-  <div class="head"><h2>신제품·프로모션</h2></div>
-  <div class="news4" id="news4"></div>
-</section>
-
-<section class="why" style="margin-top:0">
-  <div class="wr">
-    <div class="head"><h2>신뢰와 경험이 만드는 IT 서비스</h2></div>
-    <ul class="stats" id="stats"></ul>
-    <div class="about" id="about"></div>
-    <h2 class="plabel">파트너사</h2>
-    <ul class="partners" id="partners"></ul>
-  </div>
-</section>
-
-<section class="wr sec" id="contact">
-  <div class="qboard">
-    <div class="qside">
-      <h2>필요한 IT 장비,<br>맞춤 견적으로 시작하세요</h2>
-      <p>평일 견적 요청은 2시간 이내에 회신합니다.</p>
-      <div class="qsum">최근 요청<b id="qtotal"></b></div>
-      <div class="qbar" id="qbar" aria-hidden="true"></div>
-      <ol class="qflow" id="qflow" aria-label="최근 요청의 진행 상태. 누르면 해당 상태만 봅니다"></ol>
-      <a class="qgo" href="https://www.itket.com/dbk/dbk_estimate_list.php?page=1&amp;ptype=e">견적 요청</a>
+  <section class="wr sec">
+    <div class="head"><h2>제품군별 사양 비교</h2></div>
+    <div class="pop">
+      <nav class="rail" id="rail" aria-label="상품 분야"></nav>
+      <div id="rows"></div>
     </div>
-    <div class="qmain">
-      <ul class="quotes" id="quotes"></ul>
-      <a class="more" href="https://www.itket.com/dbk/dbk_estimate_list.php?page=1&amp;ptype=e">견적 요청 현황 전체 보기</a>
-    </div>
-  </div>
-</section>
+  </section>
 
-<section class="wr sec" style="padding-bottom:56px">
-  <div class="head"><h2>아이티스정보통신과 함께하는 고객사</h2></div>
-  <div class="ctabs" id="cusTabs"></div>
-  <div id="cusRow"></div>
-  <a class="more" href="https://page.stibee.com/subscriptions/437351" target="_blank" rel="noopener">IT 뉴스레터 구독</a>
-</section>
+  <div class="gray">
+    <section class="wr">
+      <div class="head"><h2>파트너사</h2></div>
+      <ul class="brands" id="partners"></ul>
+    </section>
+  </div>
+
+  <section class="cust">
+    <div class="in">
+      <h1 class="kick" id="aboutTitle"></h1>
+      <h2>26년간 750개사 이상이<br>신뢰한 IT 파트너</h2>
+      <p class="lead" id="aboutText"></p>
+      <p class="award" id="aboutAward"></p>
+      <dl class="nums" id="why"></dl>
+      <div class="flow" id="logos"></div>
+      <div class="more"><button type="button" id="all" aria-expanded="false" aria-controls="logos"><span id="allTxt"></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6"/></svg></button></div>
+      <div class="letter2"><a href="https://page.stibee.com/subscriptions/437351">뉴스레터 구독</a></div>
+    </div>
+  </section>
+</main>
 </div>
 <script src="shared/data.js"></script>
 <script src="shared/shelf.js"></script>
 <script src="shared/shop.js"></script>
 <script>document.addEventListener('DOMContentLoaded', function () {
 (function(){
+  var O = /*ORIG*/{"cases":[{"name":"전체","list":[{"sno":129,"img":"assets/itketweb.hgodo.com/data/img/아이티켓/게시판/구축사례/2026-10-07-엠에스에스펄프/구축사례_아이티켓 썸네일.jpg","title":"[서버] 사내 업무 시스템 및 데이터 보호를 위한 De...","date":"2026.10.29"},{"sno":128,"img":"assets/itketweb.hgodo.com/data/img/아이티켓/게시판/구축사례/2026-09-18-레오스페이스/구축사례_아이티켓 썸네일.jpg","title":"[서버] 안정적인 사내 데이터 공유를 위한 HPE Pr...","date":"2026.10.29"},{"sno":127,"img":"assets/itketweb.hgodo.com/data/img/아이티켓/게시판/구축사례/2026-09-09-snseng/구축사례_아이티켓 썸네일.jpg","title":"[GPU서버] AI·딥러닝 및 대규모 초고속 연산용 A...","date":"2026.10.28"},{"sno":126,"img":"assets/itketweb.hgodo.com/data/img/아이티켓/게시판/구축사례/2026-09-08-링크테크/구축사례_아이티켓 썸네일.jpg","title":"[네트워크/방화벽] 사내 네트워크 보안 강화 및 통합 ...","date":"2026.10.28"},{"sno":125,"img":"assets/itketweb.hgodo.com/data/img/아이티켓/게시판/구축사례/2026-09-07-한국미쓰비전기/구축사례_아이티켓 썸네일.jpg","title":"[서버] 기업 업무 및 제조 운영 인프라 강화를 위한 ...","date":"2026.10.28"},{"sno":124,"img":"assets/itketweb.hgodo.com/data/img/아이티켓/게시판/구축사례/2026-09-07-블루웨이바이오/구축사례_아이티켓 썸네일.jpg","title":"[스토리지] 바이오 연구용 통합 SAN Huawei O...","date":"2026.10.27"}]},{"name":"GPU서버","list":[{"sno":129,"img":"assets/itketweb.hgodo.com/data/img/아이티켓/게시판/구축사례/2026-10-07-엠에스에스펄프/구축사례_아이티켓 썸네일.jpg","title":"[서버] 사내 업무 시스템 및 데이터 보호를 위한 De...","date":"2026.10.29"},{"sno":128,"img":"assets/itketweb.hgodo.com/data/img/아이티켓/게시판/구축사례/2026-09-18-레오스페이스/구축사례_아이티켓 썸네일.jpg","title":"[서버] 안정적인 사내 데이터 공유를 위한 HPE Pr...","date":"2026.10.29"},{"sno":127,"img":"assets/itketweb.hgodo.com/data/img/아이티켓/게시판/구축사례/2026-09-09-snseng/구축사례_아이티켓 썸네일.jpg","title":"[GPU서버] AI·딥러닝 및 대규모 초고속 연산용 A...","date":"2026.10.28"},{"sno":125,"img":"assets/itketweb.hgodo.com/data/img/아이티켓/게시판/구축사례/2026-09-07-한국미쓰비전기/구축사례_아이티켓 썸네일.jpg","title":"[서버] 기업 업무 및 제조 운영 인프라 강화를 위한 ...","date":"2026.10.28"},{"sno":123,"img":"assets/itketweb.hgodo.com/data/img/아이티켓/게시판/구축사례/2026-08-28-켐아이넷/구축사례_아이티켓 썸네일.jpg","title":"[GPU서버] 초고속 AI 연구용 고가용성 ASUS E...","date":"2026.10.27"},{"sno":120,"img":"assets/itketweb.hgodo.com/data/img/아이티켓/게시판/구축사례/2026-08-20-그라운드원/구축사례_아이티켓 썸네일.jpg","title":"[서버] [UPS] 신규 업무 시스템 운영을 위한 De...","date":"2026.10.26"}]},{"name":"워크스테이션","list":[{"sno":118,"img":"assets/itketweb.hgodo.com/data/img/아이티켓/게시판/구축사례/2026-08-13-티로보틱스/구축사례_아이티켓 썸네일.jpg","title":"[워크스테이션] [UPS] 스마트팩토리 환경 구축을 ...","date":"2026.10.23"},{"sno":47,"img":"assets/itketweb.hgodo.com/data/img/아이티켓/게시판/구축사례/2025-12-09-한국에너지기술연구원/20251209한국에너지기술연구원.jpg","title":"[아이티스정보통신/구축사례][워크스테이션] 독립적인 홈...","date":"2026.01.13"},{"sno":42,"img":"assets/itketweb.hgodo.com/data/img/아이티켓/게시판/구축사례/2025-10-20-서울대학교 의과대학/구축사례_서울대학교.jpg","title":"[아이티스정보통신/구축사례][워크스테이션][스토리지][...","date":"2025.12.11"}]},{"name":"HP 데스크탑/노트북","list":[{"sno":38,"img":"assets/itketweb.hgodo.com/data/img/아이티켓/게시판/구축사례/2025-10-24-하나씨엔에스/썸네일.jpg","title":"[아이티스정보통신/구축사례][데스크탑] 무인 교통 단속...","date":"2025.11.20"}]},{"name":"화상회의 솔루션","list":[{"sno":40,"img":"assets/itketweb.hgodo.com/data/img/아이티켓/게시판/구축사례/2025-11-27-싸이터/2025-11-27-싸이터.jpg","title":"[아이티스정보통신/구축사례][화상회의] 중형 회의실 화...","date":"2025.12.05"},{"sno":23,"img":"assets/itketweb.hgodo.com/data/img/아이티켓/게시판/구축사례/2025-08-28-제이앤디써키트/구축사례-썸네일_레이아웃.jpg","title":"[아이티스정보통신/구축사례] [⭐국내 최초 판매⭐] 화...","date":"2025.09.05"}]},{"name":"네트워크/방화벽","list":[{"sno":126,"img":"assets/itketweb.hgodo.com/data/img/아이티켓/게시판/구축사례/2026-09-08-링크테크/구축사례_아이티켓 썸네일.jpg","title":"[네트워크/방화벽] 사내 네트워크 보안 강화 및 통합 ...","date":"2026.10.28"},{"sno":121,"img":"assets/itketweb.hgodo.com/data/img/아이티켓/게시판/구축사례/2026-08-20-엔에스티바이오/구축사례_아이티켓 썸네일.jpg","title":"[네트워크/방화벽] 사내 네트워크 보안 환경 최적화를 ...","date":"2026.10.26"},{"sno":74,"img":"assets/itketweb.hgodo.com/data/img/아이티켓/게시판/구축사례/2026-04-16-에이드로/구축사례_에이드로 아이티켓 썸네일.jpg","title":"[네트워크/방화벽] [데스크탑] Fortinet For...","date":"2026.06.25"},{"sno":71,"img":"assets/itketweb.hgodo.com/data/img/아이티켓/게시판/구축사례/2026-03-27-큐빅테크/구축사례_큐빅테크_아이티켓 썸네일.jpg","title":"[네트워크/방화벽] FortiGate FG-60F 기반...","date":"2026.06.08"},{"sno":50,"img":"assets/itketweb.hgodo.com/data/img/아이티켓/게시판/구축사례/2026-02-05-아이모션/2602_아이모션 아이티켓 썸네일.jpg","title":"[네트워크/방화벽] Fortinet FortiGate ...","date":"2026.02.20"},{"sno":43,"img":"assets/itketweb.hgodo.com/data/img/아이티켓/게시판/구축사례/2025-10-엑티브아이티/구축사례_엑티브아이티.jpg","title":"[아이티스정보통신/구축사례][네트워크] HUAWEI A...","date":"2025.12.18"}]},{"name":"스토리지","list":[{"sno":124,"img":"assets/itketweb.hgodo.com/data/img/아이티켓/게시판/구축사례/2026-09-07-블루웨이바이오/구축사례_아이티켓 썸네일.jpg","title":"[스토리지] 바이오 연구용 통합 SAN Huawei O...","date":"2026.10.27"},{"sno":122,"img":"assets/itketweb.hgodo.com/data/img/아이티켓/게시판/구축사례/2026-08-24-태영건설/구축사례_아이티켓 썸네일.jpg","title":"[스토리지] Synology DS1825+ 기반 데이터...","date":"2026.10.27"},{"sno":108,"img":"assets/itketweb.hgodo.com/data/img/아이티켓/게시판/구축사례/2026-07-01-인퍼블릭/구축사례_아이티켓 썸네일.jpg","title":"[스토리지] 시놀로지 DS225+ NAS 신규 도입을 ...","date":"2026.10.19"},{"sno":102,"img":"assets/itketweb.hgodo.com/data/img/아이티켓/게시판/구축사례/2026-06-24-단국대학교/구축사례_아이티켓 썸네일_단국대학교.jpg","title":"[스토리지] 무중단 데이터 보호를 위한 Synology...","date":"2026.09.30"},{"sno":70,"img":"assets/itketweb.hgodo.com/data/img/아이티켓/게시판/구축사례/2026-03-18-테라시온바이오메디칼/구축사례_아이티켓 썸네일.jpg","title":"[스토리지] [네트워크/방화벽] Synology DS1...","date":"2026.05.26"},{"sno":63,"img":"assets/itketweb.hgodo.com/data/img/아이티켓/게시판/구축사례/2026-02-26-CKIPM/구축사례_아이티켓 썸네일.jpg","title":"[아이티스정보통신/구축사례][스토리지] QNAP TS-...","date":"2026.04.27"}]},{"name":"기타","list":[{"sno":119,"img":"assets/itketweb.hgodo.com/data/img/아이티켓/게시판/구축사례/2026-08-19-아사히카세이/구축사례_아이티켓 썸네일.jpg","title":"[UPS] 무중단 전원 공급 시스템 강화를 위한 SMT...","date":"2026.10.26"},{"sno":117,"img":"assets/itketweb.hgodo.com/data/img/아이티켓/게시판/구축사례/2026-08-13-말레이시아대사관/구축사례_아이티켓 썸네일.jpg","title":"[UPS] 대사관 중요 전산 시스템 보호를 위한 APC...","date":"2026.10.23"},{"sno":115,"img":"assets/itketweb.hgodo.com/data/img/아이티켓/게시판/구축사례/2026-07-29-아사히카세이/구축사례_아이티켓 썸네일.jpg","title":"[UPS] 노후 배터리 교체로 전원 리스크 예방","date":"2026.10.22"},{"sno":107,"img":"assets/itketweb.hgodo.com/data/img/아이티켓/게시판/구축사례/2026-06-25-홍익대학교/구축사례_아이티켓 썸네일.jpg","title":"[UPS] 핵심 인프라 보호를 위한 APC SMT220...","date":"2026.10.19"},{"sno":68,"img":"assets/itketweb.hgodo.com/data/img/아이티켓/게시판/구축사례/2026-03-05-위스텍/위스텍_아이티켓 썸네일.jpg","title":"[아이티스정보통신/구축사례][UPS] APC Smart...","date":"2026.05.14"},{"sno":41,"img":"assets/itketweb.hgodo.com/data/img/아이티켓/게시판/구축사례/2025-11-11-숭실대학교/구축사례_숭실대학교.jpg","title":"[아이티스정보통신/구축사례][UPS] UPS 기반 대학...","date":"2025.12.11"}]}],"hero":[{"url":"https://www.itket.com/ws/ws_intro.php","img":"assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/slider_511517418/e79e8e575dddcdc560e82232be7b872e_83053.jpg","alt":"워크스테이션","title":"서버 · 워크스테이션\n맞춤 견적 서비스","text":"전문 기술팀이 빠르게 최적의 솔루션을 제안하고,\n기업 환경에 맞는 고성능 장비를 2시간 이내 안내해드립니다."},{"url":"https://www.itket.com/company/philosophy.php","img":"assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/slider_511517418/d273aeb9bc161c8f588bb6eb08f126c9_82688.jpg","alt":"회사 소개","title":"고객과 함께 성장하는\nIT 전문 기업","text":"다양한 현장 경험으로 최적의 솔루션을 제안하고,\n기획부터 유지관리까지 기술력과 신뢰로 대응합니다."},{"url":"https://www.itket.com/maint/maint_intro.php","img":"assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/slider_511517418/c8dc3b68b8a08f03c9115d2402e17eac_76788.jpg","alt":"서비스","title":"IT인프라 컨설팅\n유지보수 기술 지원","text":"전문 기술팀이 안정적인 IT 환경을 구축하고,\n기업 규모와 성장에 맞춘 효율적인 인프라를 제안합니다."},{"url":"https://www.itket.com/sol/sol_intro.php","img":"assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/slider_511517418/45a463188fe65476c4775acc48843075_87372.jpg","alt":"솔루션","title":"안정성과 보안을\n모두 갖춘 IT 솔루션","text":"화상회의, 이중화, 방화벽 등\n기업 환경에 최적화된 인프라를 구축합니다."},{"url":"https://www.itket.com/demo/demo_intro.php","img":"assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/slider_511517418/2e5cc88850fba66f42aec48c384b599b_97495.png","alt":"데모장비지원","title":"직접 써보는\nHP AI 워크스테이션","text":"성능부터 호환성까지,\n실사용 테스트 기회를 제공합니다."},{"url":"https://www.itket.com/board/view.php?&bdId=notice&sno=6","img":"assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/slider_511517418/048a89bc7fd5c20882af6b8c5ab8aa5d_62339.jpg","alt":"HP Amplify impact FY25 4-Star","title":"HP Amplify Impact FY26","text":"HP가 인증하는 최고 등급,\n가장 모범적인 ESG파트너"}],"story":[{"url":"https://www.itket.com/board/view.php?&bdId=docuread&sno=256","img":"assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/slider_3025507688/f3d29e837e0ad2e2f2bf7a489e4a94dd_25791.jpg","alt":"HP OmniDesk Mini를 소개합니다","kind":"자료실","list":"https://www.itket.com/board/list.php?bdId=docuread","title":"HP OmniDesk Mini를 소개합니다"},{"url":"https://www.itket.com/board/view.php?&bdId=news&sno=40","img":"assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/slider_3025507688/eada880b1ee10dc90068a72dcaf933f0_44723.jpg","alt":"아이티스정보통신(주) 11월호","kind":"뉴스레터","list":"https://www.itket.com/board/list.php?bdId=news","title":"아이티스정보통신(주) 11월호 Vol.34"},{"url":"https://blog.naver.com/itketblog/224499716734","img":"assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/slider_3025507688/7ad6f1f90495a5933eeb32b65d945320_48934.jpg","alt":"HP Brand Day","kind":"기업소식","list":"https://blog.naver.com/itketblog/224310817373","title":"HP Brand Day 세미나 리뷰"}],"biz":[{"url":"https://www.itket.com/goods/goods_list.php?cateCd=029","img":"assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/slider_4269136848/34ba8b6edb202572288b2092339650b6_31385.png","alt":"GPU/AI 서버","intro":"https://www.itket.com/gpu/gpu_main_intro.php","head":"GPU서버/AI서버","text":"고성능 연산이 필요한 AI학습과 딥러닝 환경에 최적화된 서버를 제공합니다. 최신 GPU를 탑재해 대규모 데이터 처리와 병렬 연산에 탁월한 성능을 보장합니다."},{"url":"https://www.itket.com/goods/goods_list.php?cateCd=018","img":"assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/slider_4269136848/1dbb8bfa393b7d1f29233fa6268eba2a_96820.png","alt":"워크스테이션","intro":"https://www.itket.com/ws/ws_intro.php","head":"워크스테이션","text":"설계, 그래픽, 영상 편집 등 전문 작업에 최적화된 고성능 컴퓨터입니다. 신뢰성과 확장성을 갖춘 워크스테이션으로 복잡한 작업도 빠르고 안정적으로 수행할 수 있습니다."},{"url":"https://www.itket.com/goods/goods_list.php?cateCd=021","img":"assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/slider_4269136848/c2bacaf15bbe389460474ca23202097c_62455.jpg","alt":"서버/스토리지/주변장치","intro":"https://www.itket.com/server/server_intro.php","head":"서버/스토리지/주변장치","text":"기업 인프라 구축에 필요한 다양한 서버와 대용량 스토리지 솔루션을 제공합니다. 안정적인 네트워크 운영을 위한 각종 주변장치도 함께 제공합니다."},{"url":"https://www.itket.com/hp/hp_intro.php","img":"assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/slider_4269136848/88b2be1ee95d3a87468d4f833dabda30_88441.png","alt":"데스크탑/노트북/모니터","intro":"https://www.itket.com/hp/hp_intro.php","head":"데스크탑/노트북/모니터","text":"업무 환경에 맞춘 데스크탑과 휴대성 높은 노트북, 선명한 화질의 모니터까지 다양한 사양을 제공합니다. 개인용부터 기업용까지 폭넓은 선택이 가능합니다."},{"url":"https://www.itket.com/sol/sol_intro.php","img":"assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/slider_4269136848/b78448b67da18864780a16605948bb8b_61690.jpg","alt":"솔루션/보안/네트워크","intro":"https://www.itket.com/sol/sol_intro.php","head":"솔루션/보안/네트워크","text":"기업의 업무 환경에 맞는 IT 솔루션과 보안 시스템을 제안합니다. 네트워크 설계부터 구축, 유지보수까지 통합 서비스를 제공합니다."},{"url":"https://www.itket.com/sw/sw_intro.php","img":"assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/slider_4269136848/2930d8f27b17205c494ec42d2598b6de_49589.jpg","alt":"소프트웨어","intro":"https://www.itket.com/sw/sw_intro.php","head":"소프트웨어","text":"운영체제, 오피스, 보안, 설계 등 업무에 필요한 각종 소프트웨어를 합리적인 라이선스로 제공합니다. 사용 환경에 맞는 최적의 프로그램을 제안합니다."},{"url":"https://www.itket.com/ups/ups_intro.php","img":"assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/slider_4269136848/7ba8ca4e77bcc9cbdaa800a9c68465f3_16565.jpg","alt":"UPS","intro":"https://www.itket.com/ups/ups_intro.php","head":"UPS","text":"정전이나 전력 불안정 상황에서도 서버 및 장비를 안전하게 보호하는 UPS를 제공합니다. 지속적인 전력 공급으로 데이터 손실과 업무 중단을 예방할 수 있습니다."}],"why":[{"img":"assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/_dbook/img/main/company_ele1.png","num":"26년","text":"업력 26년차의\n전문기업"},{"img":"assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/_dbook/img/main/company_ele3.png","num":"200건+","text":"IT 유지보수\n계약 고객 수"},{"img":"assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/_dbook/img/main/company_ele2.png","num":"2시간","text":"평일 견적 요청 시\n회신 시간"},{"img":"assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/_dbook/img/main/company_ele4.png","num":"750개사+","text":"26년 기준\n고객사 수"}],"quotes":[{"no":"7661","title":"제품 가격 문의 드립니다","name":"박**","date":"12/11","state":"접수완료"},{"no":"7660","title":"방화벽(UTM) 견적","name":"신**","date":"12/11","state":"견적진행"},{"no":"7659","title":"서버 견적 문의드립니다!","name":"이**","date":"12/11","state":"접수완료"},{"no":"7657","title":"[접수번호 4190] EPYC 7443/7443P + R9700 32GB x4 견적 보완 및 추가 질문","name":"조**","date":"12/11","state":"견적진행"},{"no":"7656","title":"EPYC 7443P + R9700 32GB x4 서버 견적 요청 (부가세 포함)","name":"조**","date":"12/10","state":"견적진행"},{"no":"7655","title":"상품 견적 문의","name":"이**","date":"12/10","state":"견적진행"},{"no":"7654","title":"구매 가능한 1000TB 스토리지 서버 견적 요청 드립니다","name":"강**","date":"12/10","state":"견적진행"},{"no":"7653","title":"GPU 추가 증설 / 견적 요청","name":"김**","date":"12/10","state":"발송완료"},{"no":"7651","title":"워크스테이션 견적서 요청의 건","name":"연**","date":"12/10","state":"발송완료"},{"no":"7649","title":"견적 문의드립니다","name":"김**","date":"12/10","state":"견적진행"}],"cats":["전체","제조/건설","공공","반도체","교육","의료/헬스케어","IT/Tech","기타"],"groups":[["assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/jtekt_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/gm_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/hdo_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/LIGNex1_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/youho_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/dorco_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/digitron_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/tesla_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/parksystems_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/psk_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/iparking_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/kia_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/autoever_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/daewoo_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/hyundai_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/ACE_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/donginengineering_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/dongin_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/kyungsoo_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/yuil_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/koreapetroleum_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/hanchangpaper_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/rfhic_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/mjsco_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/nepco_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/astk_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/kr_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/Kepco_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/seogwipocity_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/wonjucity_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/chungjucity_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/nts_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/keti_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/kaist_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/kma_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/hrdk_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/kdhec_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/gimpopolice_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/SK_Hynix_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/furiosa_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/koem_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/LOT_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/techwinf_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/icd_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/soulbrain_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/meere_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/temc_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/wonikips_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/csek_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/twelvelabs_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/keepsbiopharma_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/eqcell_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/trobotics_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/yonseluin_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/hanyanguni_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/gachonuni_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/kangwonuni_logo2.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/konkukuni_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/kyongnamuni_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/kongjuuni_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/kituni_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/seouluni_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/soongsiluni_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/chonnamuni_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/chosununi_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/koreauni_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/donggukuni_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/soganguni_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/sunchonNU_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/deoksan_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/asan_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/chungang_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/wonju_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/catholic_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/dongguk_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/wonkwang_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/Samcheok_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/hongik_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/smc_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/medit_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/SGhealth_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/shinki_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/Esoo_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/gayeon_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/GaudioLab_Logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/llsollu_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/xiilab_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/seadronix_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/takis_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/autobrain_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/youlsys_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/interX_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/kb_data_systems_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/lionheart_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/CheongShim_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/goodsFLOW_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/IBKi_Logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/Gmarket_Logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/Coupang_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/livepure_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/egenekorea_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/imarketkorea_logo.png"],["assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/jtekt_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/gm_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/hdo_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/LIGNex1_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/youho_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/dorco_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/digitron_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/tesla_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/parksystems_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/psk_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/iparking_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/kia_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/autoever_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/daewoo_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/hyundai_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/ACE_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/donginengineering_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/dongin_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/kyungsoo_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/yuil_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/koreapetroleum_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/hanchangpaper_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/rfhic_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/mjsco_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/nepco_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/astk_logo.png"],["assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/kr_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/Kepco_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/seogwipocity_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/wonjucity_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/chungjucity_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/nts_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/keti_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/kaist_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/kma_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/hrdk_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/kdhec_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/gimpopolice_logo.png"],["assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/SK_Hynix_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/furiosa_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/koem_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/LOT_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/techwinf_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/icd_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/soulbrain_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/meere_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/temc_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/wonikips_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/csek_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/twelvelabs_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/keepsbiopharma_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/eqcell_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/trobotics_logo.png"],["assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/yonseluin_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/hanyanguni_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/gachonuni_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/kangwonuni_logo2.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/konkukuni_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/kyongnamuni_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/kongjuuni_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/kituni_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/seouluni_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/soongsiluni_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/chonnamuni_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/chosununi_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/koreauni_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/donggukuni_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/soganguni_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/sunchonNU_logo.png"],["assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/deoksan_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/asan_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/chungang_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/wonju_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/catholic_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/dongguk_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/wonkwang_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/Samcheok_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/hongik_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/smc_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/medit_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/SGhealth_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/shinki_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/Esoo_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/gayeon_logo.png"],["assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/GaudioLab_Logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/llsollu_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/xiilab_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/seadronix_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/takis_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/autobrain_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/youlsys_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/interX_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/furiosa_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/kb_data_systems_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/digitron_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/lionheart_logo.png"],["assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/CheongShim_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/goodsFLOW_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/IBKi_Logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/Gmarket_Logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/Coupang_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/livepure_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/egenekorea_logo.png","assets/itketweb.hgodo.com/data/img/아이티켓/customers_logo/imarketkorea_logo.png"]],"popups":[{"url":"https://www.itket.com/goods/goods_list.php?cateCd=018002013","img":"assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/slider_3685603657/99dfb7e899d162200e1d4abf15639c70_41814.jpg","alt":"HP ZGX Fury G1n AI Station"},{"url":"https://www.itket.com/goods/goods_list.php?cateCd=019014001001","img":"assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/slider_3685603657/4f84f407dc6c7be2e54b760af55bda0e_22651.jpg","alt":"HP ProBook 4 G2iS"},{"url":"https://www.itket.com/board/view.php?period=current&bdId=event&sno=56","img":"assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/slider_3685603657/e546c7af8b69a324cc9c2c7645ec00f7_84531.jpg","alt":"HPE와 Huawei가 만났다!✨ 올플래시패키지 이벤트"},{"url":"https://www.itket.com/ws/zbook_promotion.php","img":"assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/slider_3685603657/5dcdbba6f8b60c8f547d6bcd6aff558f_38649.jpg","alt":"HP ZBook Promotion"},{"url":"https://www.itket.com/hp/hp_mini_intro.php","img":"assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/slider_3685603657/11ed02b2de7943afdceee7071a1a69e5_39505.jpg","alt":"HP Mini PC 단독파트너"},{"url":"https://www.itket.com/goods/goods_view.php?goodsNo=11012","img":"assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/slider_3685603657/efb704bff0f819bb74e1e948da1d46c7_19024.jpg","alt":"HP ZGX Nano G1n AI Station"}],"about":{"title":"HP 워크스테이션·서버·GPU 서버 B2B 전문몰, 아이티켓","text":"2000년 설립된 아이티스정보통신(주)가 운영하는 HP 공식 파트너입니다. HP Z 워크스테이션·HP AI Station, HPE·Dell·Lenovo 서버, GPU 서버를 구성 상담부터 설치·유지보수까지 직접 지원하며, KAIST·SK하이닉스·한국전력공사 등 750개사 이상의 고객사와 함께하고 있습니다."},"eyebrow":"ABOUT ITKET · HP Amplify Impact FY26 Sustainability Sales Advocate"}/*END*/;
+  // 문구 다듬기: 원문 데이터(O)는 그대로 두고 여기서만 바꾼다. 이 블록을 지우면 운영 원문으로 돌아간다
+  var COPY = {
+    hero: [
+      ['서버·워크스테이션\n맞춤 견적', '전문 기술팀이 최적의 구성을 빠르게 제안하고,\n기업 환경에 맞는 고성능 장비를 2시간 이내에 안내합니다.'],
+      ['고객과 함께 성장하는\nIT 전문기업', '다양한 구축 경험으로 최적의 솔루션을 제안하고,\n기획부터 유지관리까지 기술력과 신뢰로 지원합니다.'],
+      ['IT 인프라 컨설팅\n유지보수·기술지원', '전문 기술팀이 안정적인 IT 환경을 구축하고,\n기업 규모와 성장 단계에 맞는 인프라를 제안합니다.'],
+      ['보안과 안정성을 갖춘\nIT 솔루션', '화상회의, 이중화, 방화벽까지\n기업 환경에 최적화된 인프라를 구축합니다.'],
+      ['HP AI 워크스테이션\n데모 장비 지원', '도입 전에 직접 사용해 보고\n성능과 호환성을 검증할 수 있습니다.'],
+      ['HP Amplify Impact FY26', 'HP가 인증한 최고 등급의\nESG 모범 파트너입니다.']
+    ],
+    biz: [
+      ['GPU·AI 서버', 'AI 학습과 딥러닝에 최적화된 고성능 연산 서버입니다. 최신 GPU로 대규모 데이터 처리와 병렬 연산 성능을 확보합니다.'],
+      ['워크스테이션', '설계, 그래픽, 영상 편집 등 전문 업무용 고성능 시스템입니다. 높은 신뢰성과 확장성으로 복잡한 작업도 빠르고 안정적으로 처리합니다.'],
+      ['서버·스토리지·주변장치', '기업 인프라 구축에 필요한 서버와 대용량 스토리지를 공급합니다. 안정적인 네트워크 운영을 위한 주변장치도 함께 제공합니다.'],
+      ['데스크탑·노트북·모니터', '업무 환경에 맞춘 데스크탑, 휴대성 높은 노트북, 고화질 모니터를 공급합니다. 개인용부터 기업용까지 폭넓게 선택할 수 있습니다.'],
+      ['솔루션·보안·네트워크', '업무 환경에 맞는 IT 솔루션과 보안 시스템을 제안합니다. 네트워크 설계, 구축, 유지보수를 통합 지원합니다.'],
+      ['소프트웨어', '운영체제, 오피스, 보안, 설계 등 업무용 소프트웨어를 합리적인 라이선스로 공급하고, 사용 환경에 맞는 제품을 제안합니다.'],
+      ['UPS', '정전과 전력 불안정으로부터 서버와 장비를 보호합니다. 안정적인 전력 공급으로 데이터 손실과 업무 중단을 예방합니다.']
+    ],
+    why: ['IT 전문기업\n업력 26년차', 'IT 유지보수\n계약 고객', '평일 견적 요청\n회신 시간', '고객사\n(26년 기준)']
+  };
+  COPY.hero.forEach(function(c,i){O.hero[i].title=c[0];O.hero[i].text=c[1];});
+  COPY.biz.forEach(function(c,i){O.biz[i].head=c[0];O.biz[i].text=c[1];});
+  COPY.why.forEach(function(t,i){O.why[i].text=t;});
   var esc = ITKShop.esc, P = ITK.products;
-  var EST = 'https://www.itket.com/dbk/dbk_estimate_list.php?page=1&amp;ptype=e';
-  var CATS = [['ai','AI Station'],['gpu','GPU 서버'],['ws','워크스테이션'],['mws','모바일 워크스테이션'],['server','서버'],['pc','데스크탑·노트북']];
-  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var QUOTE = 'https://www.itket.com/dbk/';
   var $ = function(id){return document.getElementById(id);};
-  function of(g){return P.filter(function(p){return p.group===g;});}
-  function one(no){return P.filter(function(p){return p.no===no;})[0];}
-  function won(p){return '<span class="won'+(/원$/.test(p.price)?'':' ask')+'">'+esc(p.price)+'</span>';}
-  function card(p){
-    return '<article class="card"><a class="pic" href="'+p.url+'" tabindex="-1" aria-hidden="true"><img src="'+p.img+'" alt=""></a>'+
-      '<div class="txt"><span class="badge">'+esc(p.groupLabel)+'</span><a class="nm2" href="'+p.url+'">'+esc(p.name)+'</a>'+
-      '<p class="sub">'+esc(p.spec[0]||'')+'</p>'+
-      '<div class="row">'+won(p)+'<button type="button" class="put" data-add="'+p.no+'" data-off="담기"></button></div></div></article>';
-  }
-  // 가로 넘김 줄: 화살표 + 쪽 점
-  function slider(el, html){
-    el.innerHTML = '<div class="slide"><div class="track">'+html+'</div><button type="button" class="arrow prev" aria-label="이전">‹</button><button type="button" class="arrow next" aria-label="다음">›</button></div><div class="dots"></div>';
-    var t = el.querySelector('.track'), dots = el.querySelector('.dots'), wrap = el.querySelector('.slide');
-    function view(){return t.clientWidth-16;} // 안쪽 여백 뺀 폭
-    function pages(){return Math.max(1, Math.ceil((t.scrollWidth-20)/(view()+(parseFloat(getComputedStyle(t).columnGap)||24))));}
-    function now(){return t.scrollLeft+t.clientWidth >= t.scrollWidth-4 ? pages()-1 : Math.round(t.scrollLeft/(view()+(parseFloat(getComputedStyle(t).columnGap)||24)));}
-    function go(i){var n=pages(); t.scrollTo({left:((i+n)%n)*(view()+(parseFloat(getComputedStyle(t).columnGap)||24)), behavior:still?'auto':'smooth'});}
-    function draw(){
-      var n = pages(), c = now();
-      wrap.classList.toggle('single', n<2);
-      dots.innerHTML = n<2 ? '' : Array.apply(null,Array(n)).map(function(_,i){return '<button type="button" aria-label="'+(i+1)+'쪽" aria-current="'+(i===c)+'"></button>';}).join('');
-    }
-    el.querySelector('.prev').onclick = function(){go(now()-1);};
-    el.querySelector('.next').onclick = function(){go(now()+1);};
-    dots.onclick = function(e){var i=[].indexOf.call(dots.children, e.target); if(i>=0) go(i);};
-    t.addEventListener('scroll', function(){[].forEach.call(dots.children,function(d,i){d.setAttribute('aria-current', i===now());});}, {passive:true});
-    addEventListener('resize', draw);
-    draw();
-  }
-  // 자동 넘김: 마우스나 초점이 올라가 있으면 멈춘다
-  function auto(box, fn){
-    if (still) return;
-    setInterval(function(){ if(!box.matches(':hover') && !box.contains(document.activeElement) && !document.hidden) fn(); }, 5000);
-  }
-
-
-  // 문구 다듬기: [운영 원문, 바꾼 문구]. 사실·수치는 그대로. 원문이 바뀌면 여기에 없으므로 원문이 그대로 나온다.
-  var COPY = {};
-  [
-    ['서버 · 워크스테이션 맞춤 견적 서비스', '서버·워크스테이션<br>맞춤 견적 컨설팅'],
-    ['전문 기술팀이 빠르게 최적의 솔루션을 제안하고, 기업 환경에 맞는 고성능 장비를 2시간 이내 안내해드립니다.', '전문 기술팀이 업무 환경에 맞는 최적의 구성을 제안하고,<br>고성능 장비를 2시간 이내에 안내합니다.'],
-    ['고객과 함께 성장하는 IT 전문 기업', '고객의 성장과 함께하는<br>IT 인프라 파트너'],
-    ['다양한 현장 경험으로 최적의 솔루션을 제안하고, 기획부터 유지관리까지 기술력과 신뢰로 대응합니다.', '풍부한 현장 경험으로 최적의 솔루션을 설계하고,<br>도입 기획부터 유지관리까지 기술력으로 지원합니다.'],
-    ['IT인프라 컨설팅 유지보수 기술 지원', 'IT 인프라 컨설팅<br>유지보수·기술 지원'],
-    ['전문 기술팀이 안정적인 IT 환경을 구축하고, 기업 규모와 성장에 맞춘 효율적인 인프라를 제안합니다.', '전문 기술팀이 안정적인 IT 환경을 구축하고,<br>기업 규모와 성장 단계에 맞는 인프라를 제안합니다.'],
-    ['안정성과 보안을 모두 갖춘 IT 솔루션', '안정성과 보안을 갖춘<br>기업용 IT 솔루션'],
-    ['화상회의, 이중화, 방화벽 등 기업 환경에 최적화된 인프라를 구축합니다.', '화상회의·이중화·방화벽까지,<br>기업 환경에 최적화된 인프라를 구축합니다.'],
-    ['직접 써보는 HP AI 워크스테이션', 'HP AI 워크스테이션<br>데모 장비 지원'],
-    ['성능부터 호환성까지, 실사용 테스트 기회를 제공합니다.', '도입 전 실사용 테스트로<br>성능과 호환성을 검증하세요.'],
-    ['HP가 인증하는 최고 등급, 가장 모범적인 ESG파트너', 'HP가 인증한 최고 등급의<br>ESG 우수 파트너'],
-    ['새로운 소식과 업데이트를 놓치지 마세요!', 'IT 인사이트와<br>최신 소식'],
-    ['GPU서버/AI서버', 'GPU·AI 서버'],
-    ['고성능 연산이 필요한 AI학습과 딥러닝 환경에 최적화된 서버를 제공합니다. 최신 GPU를 탑재해 대규모 데이터 처리와 병렬 연산에 탁월한 성능을 보장합니다.', 'AI 학습·딥러닝에 최적화된 고성능 서버입니다. 최신 GPU 기반으로 대규모 데이터 처리와 병렬 연산을 수행합니다.'],
-    ['설계, 그래픽, 영상 편집 등 전문 작업에 최적화된 고성능 컴퓨터입니다. 신뢰성과 확장성을 갖춘 워크스테이션으로 복잡한 작업도 빠르고 안정적으로 수행할 수 있습니다.', '설계·그래픽·영상 편집을 위한 전문가용 시스템입니다. 신뢰성과 확장성으로 복잡한 작업도 빠르고 안정적으로 처리합니다.'],
-    ['서버/스토리지/주변장치', '서버·스토리지·주변장치'],
-    ['기업 인프라 구축에 필요한 다양한 서버와 대용량 스토리지 솔루션을 제공합니다. 안정적인 네트워크 운영을 위한 각종 주변장치도 함께 제공합니다.', '기업 인프라용 서버와 대용량 스토리지, 안정적인 네트워크 운영에 필요한 주변장치를 함께 공급합니다.'],
-    ['데스크탑/노트북/모니터', '데스크탑·노트북·모니터'],
-    ['업무 환경에 맞춘 데스크탑과 휴대성 높은 노트북, 선명한 화질의 모니터까지 다양한 사양을 제공합니다. 개인용부터 기업용까지 폭넓은 선택이 가능합니다.', '업무용 데스크탑, 모바일 노트북, 고화질 모니터까지 개인용부터 기업용까지 폭넓은 사양을 제공합니다.'],
-    ['솔루션/보안/네트워크', '솔루션·보안·네트워크'],
-    ['기업의 업무 환경에 맞는 IT 솔루션과 보안 시스템을 제안합니다. 네트워크 설계부터 구축, 유지보수까지 통합 서비스를 제공합니다.', '업무 환경에 맞는 IT 솔루션과 보안 체계를 제안하고, 네트워크 설계·구축·유지보수를 통합 지원합니다.'],
-    ['운영체제, 오피스, 보안, 설계 등 업무에 필요한 각종 소프트웨어를 합리적인 라이선스로 제공합니다. 사용 환경에 맞는 최적의 프로그램을 제안합니다.', '운영체제·오피스·보안·설계 소프트웨어를 합리적인 라이선스로 공급하고, 사용 환경에 맞게 제안합니다.'],
-    ['정전이나 전력 불안정 상황에서도 서버 및 장비를 안전하게 보호하는 UPS를 제공합니다. 지속적인 전력 공급으로 데이터 손실과 업무 중단을 예방할 수 있습니다.', '정전·전력 불안정에도 서버와 장비를 보호합니다. 끊김 없는 전원 공급으로 데이터 손실과 업무 중단을 예방합니다.'],
-    ['업력 26년차의 전문기업', 'IT 전문기업<br>업력'],
-    ['IT 유지보수 계약 고객 수', 'IT 유지보수<br>계약 고객'],
-    ['평일 견적 요청 시 회신 시간', '평일 견적 요청<br>회신 시간'],
-    ['26년 기준 고객사 수', '고객사<br>(26년 기준)'],
-    ['2000년 설립된 아이티스정보통신(주)가 운영하는 HP 공식 파트너입니다. HP Z 워크스테이션·HP AI Station, HPE·Dell·Lenovo 서버, GPU 서버를 구성 상담부터 설치·유지보수까지 직접 지원하며, KAIST·SK하이닉스·한국전력공사 등 750개사 이상의 고객사와 함께하고 있습니다.', '2000년 설립된 아이티스정보통신(주)가 운영하는 HP 공식 파트너입니다. HP Z 워크스테이션·HP AI Station, HPE·Dell·Lenovo 서버, GPU 서버의 구성 상담부터 설치·유지보수까지 직접 지원합니다. KAIST·SK하이닉스·한국전력공사 등 750개사 이상이 함께하고 있습니다.']
-  ].forEach(function(p){COPY[p[0].replace(/\s/g,'')] = p[1];});
-  function fix(e){return COPY[e.textContent.replace(/\s/g,'')];}
-
-  // 원본 메인(original.html)의 문구·배너를 읽어 채운다(위 COPY 에 있는 문장만 다듬은 문구로)
-  function fromOriginal(d){
-    var q = function(sel, root){return [].slice.call((root||d).querySelectorAll(sel));};
-    var src = function(img){return img.getAttribute('src');};
-    var txt = function(e){return fix(e) || esc(e.textContent.replace(/\s+/g,' ').trim());};
-    var br = function(e){return fix(e) || e.innerHTML.trim();};
-
-    // 큰 배너: 원본 6장 + 원본 제목·설명
-    var caps = q('.main-visual .slider-nav .visual-title'), imgs = q('.main-visual .slider-wrap > div a').slice(0, caps.length); // PC·모바일 두 벌 중 앞(PC)
-    var hero = $('hero'), h = 0;
-    hero.innerHTML = imgs.map(function(a,i){
-      var c = caps[i];
-      return '<a href="'+a.getAttribute('href')+'"><img src="'+src(a.querySelector('img'))+'" alt="'+esc(a.querySelector('img').alt)+'"><strong>'+br(c.querySelector('h3'))+'</strong><span>'+br(c.querySelector('p'))+'</span></a>';
-    }).join('')+'<div class="count"><button type="button" class="prev" aria-label="이전 배너"></button><span></span><button type="button" class="next" aria-label="다음 배너"></button><button type="button" class="pause" aria-pressed="false" aria-label="자동 넘김 멈춤"></button></div>';
-    function showHero(i){
-      var l = hero.querySelectorAll('a'); h = (i+l.length)%l.length;
-      [].forEach.call(l, function(a,k){a.classList.toggle('on', k===h);});
-      hero.querySelector('.count span').textContent = (h+1)+' / '+l.length;
-    }
-    var hb = hero.querySelectorAll('.count button');
-    hb[0].onclick = function(){showHero(h-1);}; hb[1].onclick = function(){showHero(h+1);};
-    var pause = hero.querySelector('.pause');
-    pause.onclick = function(){var on = pause.getAttribute('aria-pressed')!=='true'; pause.setAttribute('aria-pressed', on); pause.setAttribute('aria-label', on?'자동 넘김 재생':'자동 넘김 멈춤');};
-    showHero(0); auto(hero, function(){if(pause.getAttribute('aria-pressed')!=='true') showHero(h+1);});
-
-    // STORY
-    var pics = q('.main-box5 img[src*="slider_1864910000"]');
-    var title = d.querySelector('.rolling-left .sub_title'), all = d.querySelector('.rolling-left .title a').getAttribute('href');
-    $('story').innerHTML = '<h2><span>'+br(title)+'</span><a href="'+all+'" >전체보기</a></h2><ul>'+
-      q('.rolling-nav > li').map(function(li){
-        var a = li.querySelector('.txt span a'), p = li.querySelector('.txt p');
-        var img = pics.filter(function(x){return x.alt.replace(/\s/g,'').indexOf(p.textContent.replace(/\s/g,'').slice(0,8))>=0;})[0];
-        var link = img && img.closest('a') ? img.closest('a').getAttribute('href') : a.getAttribute('href');
-        return '<li>'+(img?'<a href="'+link+'" tabindex="-1"><img src="'+src(img)+'" alt=""></a>':'')+'<div><b><a href="'+a.getAttribute('href')+'">'+txt(a)+'</a></b><p><a href="'+link+'">'+txt(p)+'</a></p></div></li>';
-      }).join('')+'</ul>';
-
-    // BUSINESS: 원형 바로가기 + 설명 카드
-    var bi = q('.main-box3 .swiper-slide a'), bt = q('.main-box3 .slider-nav > li > a');
-    $('icons').innerHTML = bi.map(function(a,i){var img=a.querySelector('img'); return '<a href="'+a.getAttribute('href')+'"><i><img src="'+src(img)+'" alt=""></i>'+txt(bt[i].querySelector('h3'))+'</a>';}).join('')+
-      '<a href="#contact"><i class="fill">견적</i>견적요청</a>';
-    $('biz').innerHTML = bi.map(function(a,i){var t=bt[i]; return '<a href="'+t.getAttribute('href')+'"><span class="shot"><img src="'+src(a.querySelector('img'))+'" alt=""></span><h3>'+txt(t.querySelector('h3'))+'</h3><p>'+txt(t.querySelector('p'))+'</p></a>';}).join('');
-
-    // 팝업 배너 두 장(원본 링크 그대로)
-    $('side').innerHTML = ['HP ZGX Nano G1n AI Station','HP ProBook 4 G2iS','HP ZBook Promotion'].map(function(n){
-      var img = q('img[alt="'+n+'"]')[0];
-      return '<a href="'+img.closest('a').getAttribute('href')+'"><img src="'+src(img)+'" alt="'+esc(img.alt)+'"></a>';
-    }).join('');
-
-    // 나머지 팝업 배너
-    $('news4').innerHTML = ['HP ZGX Fury G1n AI Station','HPE와 Huawei','HP Mini PC'].map(function(n){
-      var img = q('img[alt^="'+n+'"]')[0];
-      return '<a href="'+img.closest('a').getAttribute('href')+'"><img src="'+src(img)+'" alt="'+esc(img.alt)+'"></a>';
-    }).join('');
-
-    // WHY ITKET · ABOUT · Partners
-    $('stats').innerHTML = q('.company_ele').map(function(e){return '<li><strong>'+txt(e.querySelector('.title_num'))+'</strong><p>'+br(e.querySelector('.num_content'))+'</p></li>';}).join('');
-    var ab = d.querySelector('.itket-about-card');
-    $('about').innerHTML = '<div><small>'+txt(ab.querySelector('.ia-label'))+'</small><h1>'+br(ab.querySelector('h1'))+'</h1></div><p>'+txt(ab.querySelector('.ia-body p'))+'</p>';
-    var seen = {};
-    $('partners').innerHTML = q('.rolling-list img').filter(function(i){var k=src(i); return seen[k] ? false : (seen[k]=true);}).map(function(i){return '<li><img src="'+src(i)+'" alt="'+esc(i.alt)+'"></li>';}).join('');
-
-    // 견적요청 현황 (이름은 원본처럼 가린 채)
-    $('quotes').innerHTML = q('#contact li').filter(function(li){return li.querySelector('.board_status');}).map(function(li){
-      var st = li.querySelector('.board_status .icon');
-      var state = txt(st), tone = {'접수완료':'s1','견적진행':'s2','발송완료':'s3'}[state] || 's1';
-      return '<li data-s="'+state+'"><a href="'+EST+'"><span class="badge '+tone+'">'+state+'</span><strong>'+txt(li.querySelector('.board_tit'))+'</strong><small>'+txt(li.querySelector('.board_name'))+'</small><small>'+txt(li.querySelector('.board_date'))+'</small></a></li>';
-    }).join('');
-
-    // 진행 단계별 건수. 한 번 더 누르면 전체로 돌아간다
-    var rows = [].slice.call($('quotes').children);
-    var STEPS = [['접수완료','s1'],['견적진행','s2'],['발송완료','s3']];
-    var cnt = STEPS.map(function(t){return rows.filter(function(li){return li.dataset.s===t[0];}).length;});
-    $('qtotal').textContent = rows.length + '건';
-    $('qbar').innerHTML = STEPS.map(function(t,i){return cnt[i] ? '<i class="'+t[1]+'" data-s="'+t[0]+'" style="flex:'+cnt[i]+'"></i>' : '';}).join('');
-    $('qflow').innerHTML = STEPS.map(function(t,i){
-      return '<li class="'+t[1]+'"><button type="button" aria-pressed="false" data-s="'+t[0]+'"><i></i><span>'+t[0]+'</span><b>'+cnt[i]+'</b></button></li>';
-    }).join('');
-    $('qflow').onclick = function(e){
-      var b = e.target.closest('button'); if (!b) return;
-      var pick = b.getAttribute('aria-pressed') === 'true' ? '' : b.dataset.s;
-      this.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed', x.dataset.s === pick);});
-      rows.forEach(function(li){li.hidden = !!pick && li.dataset.s !== pick;});
-      $('qbar').querySelectorAll('i').forEach(function(x){x.classList.toggle('on', x.dataset.s === pick);});
-    };
-
-    // 고객사: 원본 탭과 탭별 로고
-    var tabs = q('.main-partners .tabs li'), blocks = q('.cus_logo_wrap > .customer_logo');
-    $('cusTabs').innerHTML = tabs.map(function(t,i){return '<button type="button" aria-pressed="'+!i+'">'+txt(t)+'</button>';}).join('');
-    function showCus(i){
-      [].forEach.call($('cusTabs').children, function(b,k){b.setAttribute('aria-pressed', k===i);});
-      slider($('cusRow'), q('img', blocks[i]).map(function(x){return '<span><img src="'+src(x)+'" alt="'+esc(x.alt.replace(/_logo/i,''))+'"></span>';}).join(''));
-      $('cusRow').querySelector('.track').classList.add('logos');
-      dispatchEvent(new Event('resize'));
-    }
-    $('cusTabs').onclick = function(e){var i=[].indexOf.call(this.children, e.target); if(i>=0) showCus(i);};
-    showCus(0);
-    motion();
-  }
-  fetch('original.html').then(function(r){return r.text();}).then(function(t){fromOriginal(new DOMParser().parseFromString(t,'text/html'));});
-
-  // 구축사례: 원본 메인과 같은 탭 묶음. 글 목록은 board/case-list-N.html
-  var BOARD = 'https://www.itket.com/board/';
-  var CASE_TABS = [['전체',[]],['GPU서버',[1,2]],['워크스테이션',[3]],['HP 데스크탑/노트북',[4]],['화상회의 솔루션',[5]],['네트워크/방화벽',[6]],['스토리지',[7]],['기타',[8,9,10,11]]];
-  function caseCard(c){return '<a class="card" href="'+c.url+'"><span class="shot"><img src="'+c.img+'" alt=""></span><span class="txt"><span class="nm2">'+esc(c.title)+'</span><span class="sub">'+esc(c.date)+'</span></span></a>';}
-  function parseCases(html){
-    var d = new DOMParser().parseFromString(html.split('__LOCAL__/').join(''),'text/html');
-    return [].slice.call(d.querySelectorAll('.gallery_cont')).map(function(c){
-      var img = c.querySelector('img'), t = c.querySelector('.board_tit strong');
-      var sno = (c.outerHTML.match(/gd_btn_view\([^,]+,\s*\D?(\d+)/) || c.outerHTML.match(/[?&](?:amp;)?sno=(\d+)/) || [])[1];
-      return img && t && {img:img.getAttribute('src'), title:t.textContent.trim(), date:(c.textContent.match(/20\d\d\.\d\d\.\d\d/)||[''])[0], url:BOARD+(sno?'view.php?bdId=Constructioncase&sno='+sno:'list.php?bdId=Constructioncase')};
-    }).filter(Boolean);
-  }
-  function drawCases(l){
-    if (l.length) slider($('caseRow'), l.map(caseCard).join(''));
-    else $('caseRow').innerHTML = '<p class="head">등록된 구축사례가 없습니다.</p>';
-  }
-  $('caseTabs').innerHTML = CASE_TABS.map(function(t,i){return '<button type="button" aria-pressed="'+!i+'">'+t[0]+'</button>';}).join('');
-  $('caseTabs').onclick = function(e){
-    var i = [].indexOf.call(this.children, e.target); if (i<0) return;
-    [].forEach.call(this.children, function(b,k){b.setAttribute('aria-pressed', k===i);});
-    if (!i) return drawCases(ITK.cases);
-    Promise.all(CASE_TABS[i][1].map(function(n){return fetch('board/case-list-'+n+'.html').then(function(r){return r.text();}).then(parseCases);})).then(function(a){
-      drawCases([].concat.apply([],a).sort(function(x,y){return y.date.localeCompare(x.date);}).slice(0,8));
+  var GROUPS = [
+    ['ai','AI Station','gpu/gpu_main_intro.php'],
+    ['gpu','GPU 서버','gpu/gpu_main_intro.php'],
+    ['ws','워크스테이션','ws/ws_intro.php'],
+    ['mws','모바일 워크스테이션','ws/ws_intro.php'],
+    ['server','서버','server/server_intro.php'],
+    ['pc','데스크탑·노트북','hp/hp_intro.php']
+  ];
+  // 사업분야 순서(O.biz)별로 곁들일 상품군
+  var BIZ = [['gpu','ai'],['ws','mws'],['server'],['pc'],[],[],[]];
+  // 같은 분야 안에서 값이 서로 다른 사양만 뽑아 비교한다
+  var ORDER = ['CPU','VGA','GFX','RAM','SSD','HDD','DISPLAY','LCD','TOPS'];
+  function spec(p){var o={};p.spec.forEach(function(l){var i=l.indexOf(' : ');if(i>0)o[l.slice(0,i)]=l.slice(i+3).replace(/[®™]/g,'');});return o;}
+  function diffKeys(list){var all=list.map(spec);return ORDER.filter(function(k){var v=all.map(function(o){return o[k]||'';});return v.some(function(x){return x&&x!==v[0];});}).slice(0,3);}
+  function compare(p,keys){var o=spec(p);return '<dl>'+keys.map(function(k){return '<div><dt>'+(k==='GFX'?'VGA':k)+'</dt><dd title="'+esc(o[k]||'')+'">'+esc(o[k]||'상세 참조')+'</dd></div>';}).join('')+'</dl>';}
+  function by(g){return P.filter(function(p){return p.group===g;});}
+  function pic(src,alt){return '<img src="'+src+'" alt="'+esc(alt||'')+'" loading="lazy">';}
+  function card(p,keys){return '<li><a href="'+p.url+'">'+pic(p.img)+'</a><a class="n clamp" href="'+p.url+'">'+esc(p.name)+'</a>'+compare(p,keys)+'<b>'+esc(p.price)+'</b><button type="button" data-add="'+p.no+'" data-off="견적함에 담기"></button></li>';}
+  function press(box, btn){[].forEach.call(box.querySelectorAll('button'),function(b){b.setAttribute('aria-pressed', b===btn);});}
+  function tabs(box, names, show){
+    names.forEach(function(name,i){
+      var b = document.createElement('button');
+      b.type = 'button'; b.textContent = name;
+      b.addEventListener('click', function(){press(box,b); show(i);});
+      box.appendChild(b);
+      if (!i) { press(box,b); show(0); }
     });
-  };
-  drawCases(ITK.cases);
-
-  // TODAY BEST
-  var ALL = [['','전체']].concat(CATS);
-  $('pills').innerHTML = ALL.map(function(c,i){return '<button type="button" data-g="'+c[0]+'" aria-pressed="'+!i+'">'+c[1]+'</button>';}).join('');
-  function showBest(g){
-    var list = g ? of(g) : CATS.map(function(c){return of(c[0])[0];});
-    slider($('bestRow'), list.map(card).join(''));
-    var more = $('bestMore'), cate = {ai:'018011', gpu:'029', ws:'018002', mws:'018003', server:'021001', pc:'019014'}[g];
-    more.hidden = !cate;
-    if (cate) { more.href = 'https://www.itket.com/goods/goods_list.php?cateCd='+cate; more.textContent = CATS.filter(function(c){return c[0]===g;})[0][1]+' 전체 보기'; }
-    ITKShop.paint();
   }
-  $('pills').onclick = function(e){
-    var b = e.target.closest('button'); if(!b) return;
-    [].forEach.call(this.children, function(x){x.setAttribute('aria-pressed', x===b);});
-    showBest(b.dataset.g);
-  };
-  showBest('');
 
-  // 분류별 진열
-  var SHELF = [['ws','워크스테이션'],['server','서버'],['mws','모바일 워크스테이션'],['pc','데스크탑 · 노트북']];
-  $('shelves').innerHTML = SHELF.map(function(s){return '<section class="wr sec" id="r-'+s[0]+'"><div class="head"><h2>'+s[1]+'</h2></div><div></div></section>';}).join('');
-  SHELF.forEach(function(s){
-    var sec = $('r-'+s[0]), x = ITK_SHELF[s[0]];
-    slider(sec.lastChild, x.items.map(card).join(''));
-    sec.insertAdjacentHTML('beforeend', '<a class="more" href="'+x.more+'">'+s[1]+' 전체 보기</a>');
+  $('menu').innerHTML = O.biz.map(function(x){return '<a href="'+x.url+'">'+esc(x.alt)+'</a>';}).join('');
+
+  var hero = $('hero'), now = 0, timer = 0;
+  hero.innerHTML = O.hero.map(function(x,i){
+    return '<a class="slide" href="'+x.url+'"'+(i?' hidden':'')+'><img src="'+x.img+'" alt="'+esc(x.alt)+'"><span class="txt"><strong>'+esc(x.title)+'</strong><span>'+esc(x.text)+'</span></span></a>';
+  }).join('') + '<div class="ctl">'+O.hero.map(function(x,i){return '<button type="button" data-i="'+i+'" aria-label="'+(i+1)+'번째 슬라이드" aria-pressed="'+!i+'"></button>';}).join('')+'<button type="button" class="play"></button></div>';
+  var slides = hero.querySelectorAll('.slide'), dots = hero.querySelectorAll('[data-i]'), play = hero.querySelector('.play');
+  function go(i){now=i;[].forEach.call(slides,function(s,k){s.hidden=k!==i;});[].forEach.call(dots,function(d,k){d.setAttribute('aria-pressed',k===i);});}
+  function run(on){clearInterval(timer);timer=on?setInterval(function(){go((now+1)%slides.length);},5000):0;play.textContent=on?'일시정지':'재시작';}
+  hero.querySelector('.ctl').addEventListener('click',function(e){
+    if (e.target===play) run(!timer);
+    else if (e.target.hasAttribute('data-i')) { go(+e.target.getAttribute('data-i')); if (timer) run(true); }
+  });
+  run(!window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var held = false;
+  function hold(){if(timer){held=true;clearInterval(timer);}}
+  function release(){if(held){held=false;if(timer)run(true);}}
+  hero.addEventListener('mouseenter',hold);hero.addEventListener('mouseleave',release);
+  hero.addEventListener('focusin',function(e){if(e.target!==play)hold();});hero.addEventListener('focusout',release);
+
+  $('story').innerHTML = O.story.map(function(x){
+    return '<li><a href="'+x.url+'">'+pic(x.img,x.alt)+'</a><div><a class="kind" href="'+x.list+'">'+esc(x.kind)+'</a><a href="'+x.url+'"><span class="clamp">'+esc(x.title)+'</span></a></div></li>';}).join('');
+  $('events').innerHTML = O.popups.map(function(x){return '<li><a href="'+x.url+'">'+pic(x.img,x.alt)+'</a></li>';}).join('');
+
+  tabs($('planTabs'), O.biz.map(function(x){return x.alt;}), function(i){
+    var x = O.biz[i], gs = BIZ[i];
+    var list = gs.length > 1 ? by(gs[0]).slice(0,2).concat(by(gs[1]).slice(0,1)) : gs.length ? by(gs[0]).slice(0,3) : [];
+    $('planBoard').innerHTML = '<a class="cover" href="'+x.url+'">'+pic(x.img,x.alt)+'</a><div class="info"><h3>'+esc(x.head)+'</h3><p>'+esc(x.text)+'</p><a href="'+x.intro+'">자세히 보기</a>'+
+      (list.length ? '<ul>'+list.map(function(p){return '<li><a href="'+p.url+'">'+pic(p.img)+'<span class="clamp">'+esc(p.name)+'</span><b>'+esc(p.price)+'</b></a></li>';}).join('')+'</ul>' : '')+'</div>';
   });
 
-  ITKShop.paint();
-  // 스크롤 등장 (운영 메인에서 읽어 오는 구역은 fromOriginal 끝에서 한 번 더 부른다)
-  function motion(){
-    ITKShop.reveal('#itk .sec > .head, #itk .why .head, #itk #bestRow, #itk #caseRow, #itk #shelves .sec > div:not(.head), #itk .qboard, #itk #cusRow, #itk .about');
-    ITKShop.reveal('#itk .side, #itk .biz, #itk .news4, #itk .stats', true);
+
+  tabs($('caseTabs'), O.cases.map(function(c){return c.name;}), function(i){
+    $('works').innerHTML = O.cases[i].list.map(function(c){
+      var url = 'https://www.itket.com/board/view.php?bdId=Constructioncase&sno='+c.sno;
+      return '<li><a href="'+url+'">'+pic(c.img)+'</a><a href="'+url+'"><span class="clamp">'+esc(c.title)+'</span></a><small>'+c.date+'</small></li>';}).join('');
+  });
+
+  $('quotes').innerHTML = O.quotes.map(function(q){
+    return '<li><a href="'+QUOTE+'dbk_estimate_view.php?sno='+q.no+'">'+esc(q.title)+'</a><span>'+esc(q.name)+'</span><span>'+q.date+'</span><b>'+esc(q.state)+'</b></li>';}).join('');
+
+  $('rail').innerHTML = GROUPS.map(function(g,i){return '<a href="#cat-'+g[0]+'" aria-current="'+!i+'">'+g[1]+'</a>';}).join('');
+  $('rows').innerHTML = GROUPS.map(function(g){
+    var list = by(g[0]), face = list[1] || list[0];
+    return '<section class="row" id="cat-'+g[0]+'"><div class="lead"><h3>'+g[1]+'</h3><p><a href="https://www.itket.com/'+g[2]+'">제품군 소개</a></p><a href="https://www.itket.com/'+g[2]+'">'+pic(face.img)+'</a></div><ul class="goods">'+list.slice(0,4).map(function(p){return card(p,diffKeys(list.slice(0,4)));}).join('')+'</ul></section>';}).join('');
+  if (window.IntersectionObserver) {
+    var spy = new IntersectionObserver(function(en){
+      en.forEach(function(e){
+        if (!e.isIntersecting) return;
+        [].forEach.call($('rail').children,function(a){a.setAttribute('aria-current', a.hash==='#'+e.target.id);});
+      });
+    }, {rootMargin:'-30% 0px -60% 0px'});
+    [].forEach.call($('rows').children,function(s){spy.observe(s);});
   }
-  motion();
+
+  // 회사 소개·숫자는 고객사 남색 구역 안에 (시안 6 구성)
+  $('aboutTitle').textContent = O.about.title;
+  $('aboutText').textContent = O.about.text;
+  $('aboutAward').textContent = O.eyebrow;
+  // 2시간(견적 회신)은 첫 화면 배너 문구에 있으므로 빼고, 신뢰 숫자 3개만 크게
+  $('why').innerHTML = O.why.filter(function(w){return !/시간/.test(w.num);}).map(function(w){var m = w.num.match(/^(\d+)(.*)$/) || [0, w.num, ''];
+    return '<div><dt><span data-n="'+m[1]+'">'+m[1]+'</span><small>'+esc(m[2])+'</small></dt><dd>'+esc(w.text)+'</dd></div>';}).join('');
+  // 숫자 올라가기 (동작 줄이기 설정이면 그대로)
+  if (window.IntersectionObserver && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var nio = new IntersectionObserver(function(list){list.forEach(function(en){
+      if (!en.isIntersecting) return; nio.unobserve(en.target);
+      en.target.querySelectorAll('[data-n]').forEach(function(sp){
+        var end = +sp.dataset.n, t0 = 0;
+        requestAnimationFrame(function step(t){t0 = t0 || t; var k = Math.min(1, (t - t0) / 1200);
+          sp.textContent = Math.round(end * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step);});
+      });
+    });}, {rootMargin:'0px 0px -10% 0px'});
+    nio.observe($('why'));
+  }
+  $('partners').innerHTML = ITK.partners.map(function(s){return '<li>'+pic(s,s.split('/').pop().replace('.png',''))+'</li>';}).join('');
+  // 주요 고객사 (시안 6 방식): 두 줄이 스크롤에 따라 서로 반대로 흐른다. 「모두 보기」는 전체를 격자로
+  (function(){
+    var box = $('logos'), btn = $('all'), open = false, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var TOP = /kaist|SK_Hynix|Kepco|kia|hyundai|LIGNex|tesla|Coupang|seouluni|koreauni|asan|nts_|Gmarket|hdo_|daewoo|furiosa/i;
+    var li = function(s){var n=s.split('/').pop().replace(/_logo2?\.png$/i,'').replace(/_/g,' '); return '<li><img src="'+s+'" alt="'+n+'" loading="lazy"></li>';};
+    function drift(){
+      if (open || still) return;
+      var r = box.getBoundingClientRect(), t = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight + r.height)));
+      box.querySelectorAll('ul').forEach(function(ul, i){
+        var max = Math.max(0, ul.scrollWidth - box.clientWidth);
+        ul.style.transform = 'translateX(' + (-max * (i ? 1 - t : t)) + 'px)';
+      });
+    }
+    function paint(){
+      var top = ITK.logos.filter(function(s){return TOP.test(s);}), half = Math.ceil(top.length/2);
+      box.classList.toggle('open', open);
+      box.innerHTML = open ? '<ul>'+ITK.logos.map(li).join('')+'</ul>' : '<ul>'+top.slice(0,half).map(li).join('')+'</ul><ul>'+top.slice(half).map(li).join('')+'</ul>';
+      $('allTxt').textContent = open ? '접기' : '고객사 ' + ITK.logos.length + '곳 더보기';
+      btn.setAttribute('aria-expanded', open);
+      drift();
+    }
+    btn.addEventListener('click', function(){open = !open; paint();});
+    addEventListener('scroll', drift, {passive:true});
+    paint();
+  })();
+  // 같은 곳으로 가는 글자 링크가 옆에 있는 그림 링크는 읽기·탭 순서에서 뺀다
+  function quiet(){[].forEach.call(document.querySelectorAll('#itk a'),function(a){
+    var img = a.querySelector('img');
+    if (!img || img.alt || a.textContent.trim()) return;
+    a.setAttribute('tabindex','-1'); a.setAttribute('aria-hidden','true');
+  });}
+  quiet();
+  ['planTabs','caseTabs'].forEach(function(id){$(id).addEventListener('click',quiet);});
+  ITKShop.paint();
 })();
 });</script>
 <!-- 플로팅 -->
