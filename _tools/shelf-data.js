@@ -1,4 +1,4 @@
-// 시안 4 상품 줄 전용 수집 → shared/shelf.js (분류마다 최대 12개). 공용 shared/data.js 는 건드리지 않는다.
+// 시안 2 상품 줄 전용 수집 → shared/shelf.js (분류마다 최대 12개). 공용 shared/data.js 는 건드리지 않는다.
 // 사용: node _tools/shelf-data.js   (운영 사이트를 읽기만 함)
 const fs = require('fs');
 const path = require('path');
