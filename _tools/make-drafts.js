@@ -37,7 +37,7 @@ if (start < 0 || floating < 0 || end < 0) throw new Error('original.html 에서 
 const headerCss = (shell.slice(start, floating).match(/<link [^>]*\/main\.css"[^>]*>/) || [])[0];
 if (!headerCss) throw new Error('main.css 링크를 찾지 못함');
 
-for (let n = 1; n <= 8; n++) {
+for (const n of [1, 2, 3, 4, 5, 6, 7, 8, 'final']) {
   const src = read(`drafts/${n}.html`);
   const title = src.match(/<title>([\s\S]*?)<\/title>/)[1];
   const fonts = (src.match(/<link [^>]*>/g) || []).join('\n');
@@ -59,4 +59,4 @@ ${headerCss}
   html = html.replace(/<\/head>/i, () => `${fonts}\n<link rel="stylesheet" href="shared/base.css">\n<style>\n${css}</style>\n</head>`);
   fs.writeFileSync(path.join(ROOT, n === 1 ? 'index.html' : `design-${n}.html`), html);
 }
-console.log('index.html, design-2~8.html 조립 완료');
+console.log('index.html, design-2~8.html, design-final.html 조립 완료');

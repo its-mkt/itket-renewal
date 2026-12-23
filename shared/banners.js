@@ -1,0 +1,163 @@
+/* 최종 시안의 배너 비교용: 풀스크린 사진(#hero)과 아래 LIST 의 배너를 순서대로 늘어놓고, 아래 줄·키보드·밀기로 넘겨 본다. 주소 끝에 #banner-3 을 붙이면 그 배너로 바로 열린다.
+   배너가 정해지면 고른 것만 drafts/final.html 로 옮기고 이 파일과 banners.css 는 지운다 */
+document.addEventListener('DOMContentLoaded', function () {
+  var hv = document.getElementById('hv'); if (!hv) return;
+  var S = ITKShop.LIVE, track = hv.querySelector('.hvt'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var EST = S + '/dbk/dbk_estimate_list.php?page=1&amp;ptype=e', CUT = 'assets/products/cut/', F = 'assets/final/';
+  var B = 'assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/slider_511517418/';
+  function each(a, f) { return a.map(f).join(''); }
+  function item(no) { return ITKShop.product(no) || ITKShop.product(String(no)) || {}; }
+  function goods(no) { return S + '/goods/goods_view.php?goodsNo=' + no; }
+  function acts(a, b) { return '<div class="acts"><a class="bt ' + (a || 'p') + '" href="' + EST + '">견적 요청하기</a>' + (b ? '<a class="bt" href="' + S + b[0] + '">' + b[1] + '</a>' : '') + '</div>'; }
+  // 배너가 보이는 동안 ms 마다 다음으로. 직접 고르면 그 장면부터 다시 ms 를 센다. 링크에 마우스를 올렸거나 키보드 초점이 있을 때만 잠시 멈춘다
+  function rotate(el, n, ms, set) {
+    var at = 0, t = 0, STEP = 250; set(0);
+    if (!still) setInterval(function () {
+      if (!el.classList.contains('on')) { t = 0; return; }
+      if (document.hidden || el.querySelector('a:hover, :focus-visible')) return;
+      if ((t += STEP) >= ms) { t = 0; set(at = (at + 1) % n); }
+    }, STEP);
+    return function (i) { t = 0; set(at = i); };
+  }
+  function pressed(box, i) { [].forEach.call(box.children, function (b, k) { b.setAttribute('aria-pressed', k === i); }); }
+  function index(box, e) { var b = e.target.closest('button'); return b ? [].indexOf.call(box.children, b) : -1; }
+
+  // 이 순서대로 번호가 붙는다. 순서를 바꾸려면 항목 자리만 옮긴다 (cls 의 숫자는 만든 순서일 뿐 번호와 상관없다)
+  var LIST = [
+    { name: '화이트 라인업', cls: 'b3', light: true, make: function (el) {
+      // [상품, 이름, 놓인 높이(배너 높이의 %)]
+      var P = [[10896, 'HPE ProLiant ML30', 35], [11234, 'HP Z8 Fury', 42], [11012, 'HP ZGX Nano', 17], [10905, 'HP ZBook Fury', 32], [11297, 'HP Omnidesk Mini', 22], [11177, 'HPE MicroServer', 23], [11282, 'HP ZGX Fury', 40]];
+      el.innerHTML = '<div class="in"><h2>서버부터 노트북까지,<br><em>한 곳에서</em> 맞춤 견적</h2>' + acts('p', ['/ws/ws_intro.php', '제품 살펴보기']) +
+        '<div class="line">' + each(P, function (p, i) { return '<a href="' + goods(p[0]) + '" style="--i:' + i + '"><img src="' + CUT + p[0] + '.png" alt="" style="height:calc(var(--h)*' + p[2] / 100 + ')"><span>' + p[1] + '</span></a>'; }) + '</div></div>';
+    } },
+    { name: '사선 컷', cls: 'b5', light: true, make: function (el) {
+      el.innerHTML = '<div class="cut"><div><img src="' + F + 'biz-ws.jpg" alt=""></div><div><p><strong>750+</strong>함께하는 고객사</p></div><div><img src="' + F + 'biz-sol.jpg" alt=""></div><div><img src="' + F + 'biz-gpu.jpg" alt=""></div></div>' +
+        '<div class="in"><h2>구성 상담부터<br>설치·유지보수까지<br><em>한 팀으로</em></h2><p class="tx">장비가 아니라 업무 환경을 만듭니다. <br>2000년부터 이어 온 HP 공식 파트너, 아이티켓.</p>' + acts('p', ['/company/ceo.php', '회사 알아보기']) + '</div>';
+    } },
+    { name: '우리 회사 공간', cls: 'b8', light: true, make: function (el) {
+      // [공간, 사진, 제목, 설명, 사진 속 이름표 [이름, 링크, 점의 가로 %, 세로 %]]
+      var L = '/goods/goods_list.php?cateCd=';
+      var P = [
+        ['작업실', 'studio', '설계와 영상,<br>막힘없는 작업실', '무거운 렌더링도 여유 있게 돌아가도록 <br>업무에 맞춰 구성해 드립니다.', [['워크스테이션', L + '018002', 36, 64], ['전문가용 모니터', L + '018010', 64, 52]]],
+        ['사무실', 'office', '매일 쓰는 자리,<br>편안한 사무실', '노트북과 모니터까지 한 번에. <br>자리 수에 맞춰 견적을 드립니다.', [['비즈니스 노트북', L + '019014', 38, 80], ['모니터', L + '019015', 72, 46]]],
+        ['서버실', 'server', '멈추지 않는 업무,<br>든든한 서버실', '서버 도입과 구축, 유지보수까지 <br>전문 기술팀이 함께합니다.', [['서버', L + '021001', 27, 66], ['유지보수·기술 지원', '/maint/maint_intro.php', 73, 68]]]
+      ];
+      el.innerHTML = '<div class="rm">' + each(P, function (p) {
+        return '<div class="sc"><div class="im"><img src="' + F + 'room-' + p[1] + '.jpg" alt="">' + each(p[4], function (t) { return '<a href="' + S + t[1] + '" style="left:' + t[2] + '%;top:' + t[3] + '%"><span>' + t[0] + '</span></a>'; }) + '</div></div>';
+      }) + '</div><div class="in"><div class="cps">' + each(P, function (p) { return '<div class="cp"><h2>' + p[2] + '</h2><p class="tx">' + p[3] + '</p></div>'; }) + '</div>' + acts('p', ['/ws/ws_intro.php', '제품 살펴보기']) +
+        '<div class="pk" role="group" aria-label="공간 고르기">' + each(P, function (p) { return '<button type="button"><img src="' + F + 'room-' + p[1] + '.jpg" alt="">' + p[0] + '</button>'; }) + '</div></div>';
+      var sc = el.querySelectorAll('.sc'), cp = el.querySelectorAll('.cp'), pk = el.querySelector('.pk');
+      var pick = rotate(el, P.length, 6000, function (i) {
+        [sc, cp].forEach(function (g) { [].forEach.call(g, function (x, k) { x.classList.toggle('cur', k === i); }); });
+        pressed(pk, i);
+      });
+      pk.onclick = function (e) { var i = index(pk, e); if (i >= 0) pick(i); };
+    } },
+    { name: '펼침 패널', cls: 'b4', make: function (el) {
+      var P = [
+        ['맞춤 견적', '/ws/ws_intro.php', B + 'e79e8e575dddcdc560e82232be7b872e_83053.jpg', '서버·워크스테이션<br>맞춤 견적 컨설팅', '업무 환경에 맞는 최적의 구성을 제안합니다.', '제품 살펴보기'],
+        ['파트너십', '/company/philosophy.php', B + 'd273aeb9bc161c8f588bb6eb08f126c9_82688.jpg', '고객의 성장과 함께하는<br>IT 인프라 파트너', '도입 기획부터 유지관리까지 지원합니다.', '회사 알아보기'],
+        ['유지보수', '/maint/maint_intro.php', B + 'c8dc3b68b8a08f03c9115d2402e17eac_76788.jpg', 'IT 인프라 컨설팅<br>유지보수·기술 지원', '기업 규모와 성장 단계에 맞는 인프라를 제안합니다.', '유지보수 안내'],
+        ['IT 솔루션', '/sol/sol_intro.php', B + '45a463188fe65476c4775acc48843075_87372.jpg', '안정성과 보안을 갖춘<br>기업용 IT 솔루션', '화상회의·이중화·방화벽까지 구축합니다.', '솔루션 살펴보기'],
+        ['데모 장비', '/demo/demo_intro.php', F + 'hero-demo.jpg', 'HP AI 워크스테이션<br>데모 장비 지원', '도입 전 실사용 테스트로 성능을 검증하세요.', '데모 신청 안내']
+      ];
+      el.innerHTML = each(P, function (p) {
+        return '<div class="pn"><img src="' + p[2] + '" alt=""><button type="button" class="tb">' + p[0] + '</button><div class="bd"><h2>' + p[3] + '</h2><p class="tx">' + p[4] + '</p>' + acts('p', [p[1], p[5]]) + '</div></div>';
+      });
+      var pn = el.children, pick = rotate(el, P.length, 5000, function (i) {
+        [].forEach.call(pn, function (x, k) { x.classList.toggle('cur', k === i); x.querySelector('.tb').tabIndex = k === i ? -1 : 0; });
+      });
+      el.onclick = function (e) { var x = e.target.closest('.pn'); if (x && !x.classList.contains('cur')) pick([].indexOf.call(pn, x)); };
+    } },
+    { name: '용도별 카드', cls: 'b6', light: true, make: function (el) {
+      // [용도, 장비, 상품, 모델명, 카드 색, 글자 색]
+      var P = [
+        ['AI 개발', '책상 위에 두는<br>AI Station', 11012, 'HP ZGX Nano G1n', '#b2d2ff', '#000'], ['3D 설계', '설계에 맞춘<br>워크스테이션', 9558, 'HP Z4 G5 Tower', '#a4d3e5', '#000'], ['영상 편집', '어디서나 편집하는<br>고성능 노트북', 10905, 'HP ZBook Fury G1i', '#024ad8', '#fff'],
+        ['사내 업무', '우리 회사 첫<br>타워형 서버', 10896, 'HPE ProLiant ML30', '#ffb4b2', '#000'], ['사무 환경', '매일 쓰기 좋은<br>비즈니스 노트북', 10968, 'HP 프로북 4 G1a', '#0a1d4e', '#fff']
+      ], n = P.length;
+      el.innerHTML = '<div class="in"><h2>어떤 일에 쓰실 건가요?</h2><div class="pk" role="group" aria-label="용도 고르기">' + each(P, function (p) { return '<button type="button">' + p[0] + '</button>'; }) + '</div></div><div class="st">' +
+        each(P, function (p) {
+          var won = item(p[2]).price;
+          return '<div class="cd" style="background:' + p[4] + ';color:' + p[5] + '"><div><small>' + p[0] + '</small><h3>' + p[1] + '</h3><p>' + p[3] + '<b>' + (/원$/.test(won) ? won : '견적 문의') + '</b></p><a class="ar2" href="' + goods(p[2]) + '">제품 보기</a></div><img src="' + CUT + p[2] + '.png" alt=""></div>';
+        }) + '</div>';
+      var pk = el.querySelector('.pk'), st = el.querySelector('.st'), cd = st.children;
+      var pick = rotate(el, n, 5000, function (i) {
+        [].forEach.call(cd, function (c, k) {
+          var d = (k - i + n) % n; if (d > n / 2) d -= n;
+          c.style.setProperty('--d', d); c.dataset.d = Math.abs(d); c.querySelector('a').tabIndex = d ? -1 : 0;
+        });
+        pressed(pk, i);
+      });
+      pk.onclick = function (e) { var i = index(pk, e); if (i >= 0) pick(i); };
+      // 옆 카드를 누르면 상세로 가지 않고 가운데로 온다
+      st.onclick = function (e) { var c = e.target.closest('.cd'); if (c && c.dataset.d !== '0') { e.preventDefault(); pick([].indexOf.call(cd, c)); } };
+    } },
+    { name: '풀스크린 사진', el: document.getElementById('hero') },
+    { name: '블루 스테이지', cls: 'b2', make: function (el) {
+      var P = [
+        [11012, 'ZGX Nano', 'HP ZGX Nano G1n AI Station', 'AI 슈퍼컴퓨터,<br>나노로 진화하다', '책상 위에 올려 두고 쓰는 AI 개발 장비.<br>구성부터 견적까지 함께 맞춰 드립니다.', 'AI Station'],
+        [11234, 'Z8 Fury', 'HP Z8 Fury G6i 워크스테이션', '무거운 설계와 렌더링,<br>Z8 Fury로', '3D 설계와 영상 작업에 맞춘 상위 워크스테이션.<br>CPU·메모리·그래픽을 업무에 맞게 구성합니다.', '워크스테이션'],
+        [10905, 'ZBook', 'HP ZBook Fury G1i 18', '들고 다니는<br>전문가용 워크스테이션', '사무실 밖에서도 이어지는 전문가 작업.<br>18인치 모바일 워크스테이션입니다.', '모바일 워크스테이션']
+      ];
+      el.innerHTML = '<div class="big" aria-hidden="true"></div><div class="in">' + each(P, function (p) {
+        return '<div class="one"><div class="cp"><span class="kd">' + p[2] + '</span><h2>' + p[3] + '</h2><p class="tx">' + p[4].replace('<br>', ' <br>') + '</p><div class="acts"><a class="bt w ar2" href="' + EST + '">견적 요청하기</a><a class="ln ar2" href="' + goods(p[0]) + '">제품 보기</a></div></div><div class="ph"><img src="' + CUT + p[0] + '.png" alt=""></div></div>';
+      }) + '<div class="pk" role="group" aria-label="제품 고르기">' + each(P, function (p) { return '<button type="button"><img src="' + CUT + p[0] + '.png" alt=""><span><b>' + p[1] + '</b>' + p[5] + '</span></button>'; }) + '</div></div>';
+      var ones = el.querySelectorAll('.one'), pk = el.querySelector('.pk'), big = el.querySelector('.big');
+      var pick = rotate(el, P.length, 6000, function (i) { [].forEach.call(ones, function (o, k) { o.classList.toggle('cur', k === i); }); big.textContent = P[i][1]; pressed(pk, i); });
+      pk.onclick = function (e) { var i = index(pk, e); if (i >= 0) pick(i); };
+    } },
+    { name: '벤토 보드', cls: 'b7', light: true, make: function (el) {
+      el.innerHTML = '<div class="in"><div class="t m" style="--i:0"><img src="' + B + 'e79e8e575dddcdc560e82232be7b872e_83053.jpg" alt=""><h2>필요한 IT 장비,<br>맞춤 견적으로 시작하세요</h2><p class="tx">전문 기술팀이 업무 환경에 맞는 구성을 제안합니다.</p>' + acts('p', ['/ws/ws_intro.php', '제품 살펴보기']) + '</div>' +
+        '<div class="t n" style="--i:1"><strong>함께하는 고객사</strong><b>750<i>개사+</i></b></div>' +
+        '<a class="t g" style="--i:2" href="' + goods(11012) + '"><strong>HP ZGX Nano</strong><small>책상 위 AI Station</small><img src="' + CUT + '11012.png" alt=""></a>' +
+        '<a class="t d" style="--i:3" href="' + S + '/maint/maint_intro.php"><img src="' + F + 'biz-sol.jpg" alt=""><strong>유지보수·기술 지원</strong><small>유지보수 계약 200건+</small></a>' +
+        '<a class="t d" style="--i:4" href="' + S + '/demo/demo_intro.php"><img src="' + F + 'hero-demo.jpg" alt=""><strong>데모 장비 지원</strong><small>도입 전 실사용 테스트</small></a></div>';
+    } }
+  ];
+
+  LIST.forEach(function (b, i) {
+    if (b.el) { track.appendChild(b.el); return; }
+    b.el = document.createElement('section'); b.el.className = 'bn ' + b.cls; b.el.setAttribute('aria-label', '배너 시안 ' + (i + 1) + ' ' + b.name); track.appendChild(b.el);
+  });
+  // 처음 볼 때 만들고, 바로 다음 배너만 미리 만들어 사진을 받아 둔다
+  function ready(i) { var b = LIST[i]; if (b && b.make) { var f = b.make; b.make = null; f(b.el); } }
+
+  var bar = document.createElement('div'); bar.className = 'hvbar';
+  bar.innerHTML = '<div class="in"><div role="group" aria-label="배너 시안 고르기"><button type="button" class="ar" aria-label="이전 배너"></button>' +
+    each(LIST, function (b, i) { return '<button type="button" class="no" aria-label="배너 ' + (i + 1) + ' ' + b.name + '">' + (i + 1) + '</button>'; }) + '<button type="button" class="ar nx" aria-label="다음 배너"></button></div><p aria-live="polite"><span>배너 시안</span><b></b></p></div>';
+  hv.appendChild(bar);
+  var nos = bar.querySelectorAll('.no'), name = bar.querySelector('b'), at = 0;
+
+  // PC: 밝은 배너에서는 배너 위에 겹치는 사이트 헤더를 기존 흰 헤더 상태(fixed)로 둔다. 어두운 배너로 돌아오면 원래대로(맨 위에서 투명)
+  var head = document.getElementById('header');
+  function keep() { if (head && innerWidth > 768 && LIST[at].light && !head.classList.contains('fixed')) head.classList.add('fixed'); }
+  if (head) new MutationObserver(keep).observe(head, { attributes: true, attributeFilter: ['class'] });
+
+  function go(i, quiet) {
+    var was = LIST[at].light; at = (i + LIST.length) % LIST.length; ready(at);
+    LIST.forEach(function (b, k) { b.el.classList.toggle('on', k === at); b.el.inert = k !== at; });
+    track.style.transform = at ? 'translateX(' + -100 * at + '%)' : '';
+    [].forEach.call(nos, function (n, k) { n.setAttribute('aria-current', k === at); });
+    name.textContent = (at + 1) + ' / ' + LIST.length + ' ' + LIST[at].name;
+    keep(); if (head && was && !LIST[at].light && scrollY === 0) head.classList.remove('fixed');
+    if (!quiet) history.replaceState(null, '', at ? '#banner-' + (at + 1) : location.pathname + location.search);
+    setTimeout(function () { ready(at + 1); }, 900);
+  }
+  bar.onclick = function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    go(b.classList.contains('no') ? [].indexOf.call(nos, b) : at + (b.classList.contains('nx') ? 1 : -1));
+  };
+  bar.onkeydown = function (e) { var d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); go(at + d); nos[at].focus(); } };
+  // 휴대폰에서 옆으로 밀기. 풀스크린 사진(#hero)은 안에서 주제를 넘기는 데 쓰므로 뺀다
+  var x0 = null, y0 = 0;
+  track.addEventListener('touchstart', function (e) { x0 = LIST[at].el.id === 'hero' ? null : e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  track.addEventListener('touchend', function (e) {
+    if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) go(at + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+  function size() { hv.style.setProperty('--h', track.offsetHeight + 'px'); }
+  addEventListener('resize', size); size();
+  var h = /^#banner-([1-8])$/.exec(location.hash);
+  if (h && h[1] > 1) { track.style.transition = 'none'; go(h[1] - 1, true); void track.offsetWidth; track.style.transition = ''; } else go(0, true);
+  track.classList.add('ok');
+});

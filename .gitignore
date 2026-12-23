@@ -1,3 +1,4 @@
 _tools/failed.txt
 node_modules/
 .playwright-mcp/
+.vercel

@@ -2,6 +2,7 @@
 (function () {
   var LIVE = 'https://www.itket.com';
   var PAGES = [
+    ['original.html', '원본', '현재 운영 화면'],
     ['index.html', '1', '통합 커머스'],
     ['design-2.html', '2', '제품 큐레이션'],
     ['design-3.html', '3', '기업 브랜드 사이트'],
@@ -9,8 +10,10 @@
     ['design-5.html', '5', '모듈형 대시보드'],
     ['design-6.html', '6', '기술 리포트'],
     ['design-7.html', '7', '검색 중심 탐색'],
-    ['design-8.html', '8', '다크 테크 쇼룸']
+    ['design-8.html', '8', '다크 테크 쇼룸'],
+    ['design-final.html', '최종 시안', '']
   ];
+  function label(p) { return /^\d/.test(p[1]) ? '시안 ' + p[1] : p[1]; }
   var file = location.pathname.split('/').pop() || 'index.html';
   var data = window.ITK || { products: [] };
   var byNo = {};
@@ -53,14 +56,15 @@
   });
 
   function init() {
+    if (window.ITK_SKIN) { paint(); return; } // 고도몰 스킨에서는 시안 선택 버튼을 띄우지 않는다
     document.head.appendChild(style);
     var nav = document.createElement('nav');
     nav.id = 'itk-sw';
     nav.setAttribute('aria-label', '시안 선택');
     var now = PAGES.filter(function (p) { return p[0] === file; })[0] || (file === '' ? PAGES[0] : null);
     nav.innerHTML = '<button type="button" class="itk-sw-btn" aria-expanded="false" aria-controls="itk-sw-list">' +
-      (now ? '시안 ' + now[1] : '시안 선택') + '<i aria-hidden="true"></i></button><ul id="itk-sw-list" hidden>' + PAGES.map(function (p) {
-        return '<li><a href="' + p[0] + '"' + (p === now ? ' aria-current="page"' : '') + '><b>시안 ' + p[1] + '</b>' + p[2] + '</a></li>';
+      (now ? label(now) : '시안 선택') + '<i aria-hidden="true"></i></button><ul id="itk-sw-list" hidden>' + PAGES.map(function (p) {
+        return '<li><a href="' + p[0] + '"' + (p === now ? ' aria-current="page"' : '') + '><b>' + label(p) + '</b>' + p[2] + '</a></li>';
       }).join('') + '</ul>';
     var btn = nav.querySelector('.itk-sw-btn'), menu = nav.querySelector('ul');
     var toggle = function (on) { menu.hidden = !on; btn.setAttribute('aria-expanded', on); };
