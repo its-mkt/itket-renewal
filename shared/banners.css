@@ -1,4 +1,4 @@
-/* 최종 시안의 배너 비교용 (풀스크린 사진은 drafts/final.html 의 .hero, 나머지는 여기와 banners.js. .b2~.b8 은 만든 순서이고 화면 번호가 아니다).
+/* 최종 시안의 배너 비교용 (풀스크린 사진은 drafts/final.html 의 .hero, 나머지는 여기와 banners.js. .b2~.b9 는 만든 순서이고 화면 번호가 아니다).
    배너가 하나로 정해지면 고른 것만 drafts/final.html 로 옮기고 이 파일과 banners.js 는 지운다. 색은 docs/hp-brand-color.md 팔레트만 */
 /* --top: 배너 위에 겹치는 사이트 헤더 높이. 768 이하에서는 헤더가 겹치지 않고 자리를 차지한다 */
 #itk .hv{--top:90px;position:relative;overflow:clip;--e:cubic-bezier(.2,.7,.2,1)}
@@ -15,6 +15,9 @@
 #itk .bn .bt.p{background:#024ad8;border-color:#024ad8;color:#fff}
 #itk .bn .bt.w{background:#fff;border-color:#fff;color:#024ad8}
 #itk .bn .bt:hover{background:#000;border-color:#000;color:#fff}
+#itk :is(.b4,.b7) .bt:hover{background:#fff;border-color:#fff;color:#000}
+#itk .bn .bt.p:hover{background:#0e3191;border-color:#0e3191;color:#fff}
+#itk .bn .bt.w:hover{background:#c9e0fc;border-color:#c9e0fc;color:#0e3191}
 /* 화살표가 붙는 버튼·링크 */
 #itk .bn .ar2::after{content:"";width:8px;height:8px;margin-left:12px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg);transition:transform .2s}
 #itk .bn .ar2:hover::after{transform:translateX(4px) rotate(45deg)}
@@ -114,27 +117,22 @@
 #itk .b5.on .cut>div:nth-child(even){animation:cutU .9s var(--e) .1s backwards}
 #itk .b5.on .cut>div:nth-child(3){animation-delay:.2s}
 
-/* .b6 용도별 카드: 가운데 카드가 크고 양옆 카드가 살짝 보인다. --d = 가운데에서 몇 칸 떨어졌는지 */
-#itk .b6{display:flex;flex-direction:column;background:#fff}
-#itk .b6 .in{flex:none;height:auto;padding-top:calc(var(--top) + 26px);text-align:center}
-#itk .b6 h2{font-size:46px}
-#itk .b6 .pk{display:flex;justify-content:center;gap:28px;margin-top:8px}
-#itk .b6 .pk button{position:relative;min-height:44px;font-size:17px;font-weight:600;color:#666;transition:color .2s}
-#itk .b6 .pk button::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:3px;background:#024ad8;transform:scaleX(0);transition:transform .3s var(--e)}
-#itk .b6 .pk button:hover,#itk .b6 .pk button[aria-pressed=true]{color:#000}
-#itk .b6 .pk button[aria-pressed=true]::after{transform:none}
-#itk .b6 .st{position:relative;flex:1;min-height:0;margin:18px 0 26px}
-#itk .b6 .cd{position:absolute;left:50%;top:0;height:100%;width:min(860px,64vw);overflow:hidden;border-radius:var(--r-panel);cursor:pointer;transform:translateX(calc(-50% + var(--d)*96%)) scale(.86);transition:transform .7s var(--e),opacity .7s}
-#itk .b6 .cd[data-d="0"]{z-index:2;cursor:default;transform:translateX(-50%)}
-#itk .b6 .cd[data-d="2"]{opacity:0}
-#itk .b6 .cd>div{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;height:100%;padding:0 48px}
-#itk .b6 .cd small{font-size:16px;font-weight:700}
-#itk .b6 .cd h3{margin-top:8px;font-size:38px;line-height:1.28;letter-spacing:-.035em}
-#itk .b6 .cd p{margin-top:14px;font-size:16px}
-#itk .b6 .cd p b{margin-left:10px;font-weight:700}
-#itk .b6 .cd a{display:inline-flex;align-items:center;min-height:48px;margin-top:22px;padding:0 24px;border-radius:var(--r-btn);background:#fff;color:#000;font-size:15px;font-weight:700}
-#itk .b6 .cd a:hover{background:#000;color:#fff}
-#itk .b6 .cd>img{position:absolute;right:5%;top:50%;width:43%;height:80%;object-fit:contain;transform:translateY(-50%);filter:drop-shadow(0 22px 20px rgba(0,0,0,.28))}
+/* .b9 사진 + 제품 카드: 사진·문구는 .hero 의 .slide1 모양 그대로, 아래 고르는 줄은 .b2 의 제품 카드.
+   고른 카드만 흰색, 나머지는 사진이 비치는 밝은 반투명 */
+#itk .b9{background:#111;color:#fff}
+#itk .b9 .slide1 .wr{padding-bottom:128px}
+#itk .b9 .bot{position:absolute;z-index:3;left:0;right:0;bottom:28px}
+#itk .b9 .pk{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+/* 창이 좁으면 오른쪽 끝을 사이트 퀵메뉴가 덮으므로 그만큼 비운다 */
+@media(max-width:1599px){#itk .b9 .pk{padding-right:80px}}
+@media(min-width:901px){#itk .b9 .wr{width:min(1390px,100% - 76px)}}
+#itk .b9 .pk button{display:flex;align-items:center;gap:10px;min-width:0;min-height:76px;padding:8px 10px;border-radius:var(--r-card);background:rgba(255,255,255,.2);backdrop-filter:blur(16px) brightness(.75);text-align:left;color:#fff;transition:background-color .25s,color .25s,transform .25s}
+#itk .b9 .pk button:hover{background:rgba(255,255,255,.34)}
+#itk .b9 .pk button[aria-pressed=true]{background:#fff;color:#000;transform:translateY(-6px)}
+#itk .b9 .pk img{flex:none;width:54px;height:54px;padding:3px;object-fit:contain}
+#itk .b9 .pk span{font-size:13px;line-height:1.45;white-space:nowrap}
+#itk .b9 .pk b{display:block;font-size:17px}
+#itk .b9 :focus-visible{outline-color:#fff}
 
 /* .b7 벤토 보드 */
 #itk .b7{background:#f5f6f8}
@@ -161,12 +159,13 @@
 #itk .b7.on .t{animation:bnUp .7s var(--e) calc(var(--i)*70ms) backwards}
 
 /* .b8 우리 회사 공간: 왼쪽 문구, 오른쪽 끝까지 닿는 큰 사진. 사진 속 이름표는 사진 비율(1600x952)에 맞춘 .im 위에 % 로 놓아 잘려도 장비를 따라간다 */
-#itk .b8{--tw:min(520px,37vw);background:#fff}
+#itk .b8{--tw:min(520px,37vw);background:var(--soft)}
+#itk .b8 .bt:not(.p):not(:hover){background:#fff}
 #itk .b8 .rm{position:absolute;top:calc(var(--top) + 24px);bottom:24px;right:0;left:calc((100% - min(1390px,100% - 76px))/2 + var(--tw));overflow:hidden;border-radius:var(--r-panel) 0 0 var(--r-panel);container-type:size;background:#e4eefa}
 #itk .b8 .sc{position:absolute;inset:0;overflow:hidden;opacity:0;visibility:hidden;transition:opacity .8s,visibility .8s}
 #itk .b8 .sc.cur{opacity:1;visibility:visible}
 #itk .b8 .im{position:absolute;left:50%;top:50%;width:max(100cqw,168.1cqh);aspect-ratio:1600/952;transform:translate(-50%,-50%)}
-#itk .b8 .im img{width:100%;height:100%;transform:scale(1.06);transition:transform 6s linear}
+#itk .b8 .im img{width:100%;height:100%;transform:scale(1.06);transition:transform 4.8s linear}
 #itk .b8 .cur .im img{transform:none}
 /* 이름표: 장비 위 점 → 가는 선 → 이름. 점이 left·top 자리에 온다 */
 #itk .b8 .im a{position:absolute;display:flex;flex-direction:column;align-items:center;color:#fff;font-size:15px;font-weight:600;white-space:nowrap;transform:translate(-50%,calc(-100% + 6px))}
@@ -184,20 +183,23 @@
 #itk .b8 h2{font-size:50px}
 #itk .b8 .tx{margin-top:22px;color:#454545}
 #itk .b8 .acts{margin-top:36px}
-#itk .b8 .pk{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:auto;padding-top:20px}
-#itk .b8 .pk button{font-size:15px;font-weight:600;color:#666;transition:color .2s}
-#itk .b8 .pk img{width:100%;height:80px;margin-bottom:10px;border-radius:var(--r-card);object-fit:cover;opacity:.55;transition:opacity .2s}
+/* 고르는 칸: 고른 칸만 가로로 길고(1.9배) 나머지 4칸은 정사각형. 높이 = (전체 폭 - 간격 4개) / (4 + 1.9) */
+#itk .b8 .pk{--g:10px;container-type:inline-size;display:flex;gap:var(--g);margin-top:auto;padding-top:20px}
+#itk .b8 .pk button{flex:1 1 0;min-width:0;font-size:15px;font-weight:600;color:#666;white-space:nowrap;transition:color .2s,flex-grow .45s var(--e)}
+#itk .b8 .pk button[aria-pressed=true]{flex-grow:1.9}
+#itk .b8 .pk img{width:100%;height:calc((100cqw - 4*var(--g))/5.9);margin-bottom:10px;border-radius:var(--r-card);object-fit:cover;opacity:.55;transition:opacity .2s}
 #itk .b8 .pk button:hover,#itk .b8 .pk button[aria-pressed=true]{color:#000}
 #itk .b8 .pk button:hover img{opacity:1}
 #itk .b8 .pk button[aria-pressed=true] img{opacity:1;outline:3px solid #024ad8;outline-offset:-3px}
 
 @media(max-width:1240px){
 #itk .bn h2,#itk .b5 h2{font-size:46px}
-#itk .b6 h2{font-size:38px}
+#itk .b9 .pk button{flex-direction:column;justify-content:center;gap:4px;padding:8px 4px}
+#itk .b9 .pk img{height:42px;padding:3px}
+#itk .b9 .pk span{font-size:0}
+#itk .b9 .pk b{font-size:15px}
 #itk .b8 h2{font-size:36px}
 #itk .b8 .acts .bt{padding:0 20px}
-#itk .b6 .cd h3{font-size:30px}
-#itk .b6 .cd>div{padding:0 32px}
 #itk .b2 .pk button{min-width:0}
 #itk .b4 h2,#itk .b7 .m h2{font-size:38px}
 #itk .b4 .tb{font-size:15px}
@@ -243,7 +245,13 @@
 #itk .b5 .cut img{width:calc(100% + 200px)}
 #itk .b5 .cut p{bottom:40px;font-size:12px}
 #itk .b5 .cut strong{font-size:27px}
-#itk .b6 h2{font-size:28px}
+#itk .b9 .slide1 .wr{padding-bottom:166px}
+#itk .b9 .bot{bottom:20px}
+#itk .b9 .pk{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding-right:76px}
+#itk .b9 .pk button{gap:2px;min-height:58px;padding:5px 2px}
+#itk .b9 .pk button[aria-pressed=true]{transform:none}
+#itk .b9 .pk img{width:44px;height:28px;padding:2px}
+#itk .b9 .pk b{font-size:13px}
 #itk .b8 .rm{top:var(--top);left:0;bottom:auto;height:252px;border-radius:0}
 #itk .b8 .im a{font-size:13px}
 #itk .b8 .im span{min-height:36px;padding:0 12px}
@@ -254,19 +262,9 @@
 #itk .b8 .in>*{width:100%}
 #itk .b8 h2{font-size:30px}
 #itk .b8 .acts{margin-top:20px}
-#itk .b8 .pk{width:min(100% - 76px,420px);gap:8px;margin-top:24px;padding-top:0}
-#itk .b8 .pk img{height:44px;margin-bottom:4px}
+#itk .b8 .pk{width:min(100% - 76px,420px);--g:6px;margin-top:24px;padding-top:0}
+#itk .b8 .pk img{margin-bottom:4px}
 #itk .b8 .pk button{font-size:13px}
-#itk .b6 .pk{gap:14px;margin-top:4px}
-#itk .b6 .pk button{font-size:14px}
-#itk .b6 .st{margin:12px 0 20px}
-#itk .b6 .cd{width:80%;transform:translateX(calc(-50% + var(--d)*98%)) scale(.92)}
-#itk .b6 .cd>div{justify-content:flex-start;padding:24px 22px 0}
-#itk .b6 .cd small{font-size:14px}
-#itk .b6 .cd h3{margin-top:4px;font-size:25px}
-#itk .b6 .cd p{margin-top:8px;font-size:14px}
-#itk .b6 .cd a{min-height:44px;margin-top:14px;padding:0 18px;font-size:14px}
-#itk .b6 .cd>img{left:12%;right:12%;top:auto;bottom:6%;width:76%;height:40%;transform:none}
 #itk .b7 .in{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:1.7fr 1fr 1fr;gap:10px;padding-block:calc(var(--top) + 12px) 14px}
 #itk .b7 .t{padding:14px;border-radius:var(--r-panel)}
 #itk .b7 .t>strong{font-size:16px}
@@ -280,13 +278,11 @@
 }
 @media(min-width:601px) and (max-width:900px){
 #itk .bn h2,#itk .b5 h2{font-size:42px}
-#itk .b6 h2{font-size:34px}
 #itk .b5 .cut{top:calc(var(--top) + 340px)}
 #itk .b8 .rm{height:276px}
 #itk .b8 .acts{margin-top:16px}
 #itk .b8 .im{transform:translate(-50%,-55%)}
-#itk .b8 .pk{position:absolute;right:0;bottom:28px;width:44%}
-#itk .b8 .pk img{height:76px}
+#itk .b8 .pk{position:absolute;right:76px;bottom:14px;width:44%}
 #itk .b8 .in{padding-top:calc(var(--top) + 298px)}
 }
 @media(max-width:768px){#itk .hv{--top:0px}}
