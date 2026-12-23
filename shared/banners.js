@@ -40,6 +40,8 @@ document.addEventListener('DOMContentLoaded', function () {
       var P = [
         ['작업실', 'studio', '설계와 영상,<br>막힘없는 작업실', '무거운 렌더링도 여유 있게 돌아가도록 <br>업무에 맞춰 구성해 드립니다.', [['워크스테이션', L + '018002', 36, 64], ['전문가용 모니터', L + '018010', 64, 52]]],
         ['사무실', 'office', '매일 쓰는 자리,<br>편안한 사무실', '노트북과 모니터까지 한 번에. <br>자리 수에 맞춰 견적을 드립니다.', [['비즈니스 노트북', L + '019014', 38, 80], ['모니터', L + '019015', 72, 46]]],
+        ['회의실', 'meeting', '멀리 있어도<br>또렷한 회의실', '화상회의에 필요한 모니터와 PC를 <br>회의실 크기에 맞춰 제안합니다.', [['화상회의용 모니터', L + '019015', 50, 41]]],
+        ['교육장', 'class', '여러 대도 한 번에,<br>준비된 교육장', 'PC와 모니터를 필요한 대수만큼 <br>같은 사양으로 맞춰 드립니다.', [['데스크탑', L + '019013', 27, 50], ['모니터', L + '019015', 63, 39.5]]],
         ['서버실', 'server', '멈추지 않는 업무,<br>든든한 서버실', '서버 도입과 구축, 유지보수까지 <br>전문 기술팀이 함께합니다.', [['서버', L + '021001', 27, 66], ['유지보수·기술 지원', '/maint/maint_intro.php', 73, 68]]]
       ];
       el.innerHTML = '<div class="rm">' + each(P, function (p) {
@@ -47,7 +49,7 @@ document.addEventListener('DOMContentLoaded', function () {
       }) + '</div><div class="in"><div class="cps">' + each(P, function (p) { return '<div class="cp"><h2>' + p[2] + '</h2><p class="tx">' + p[3] + '</p></div>'; }) + '</div>' + acts('p', ['/ws/ws_intro.php', '제품 살펴보기']) +
         '<div class="pk" role="group" aria-label="공간 고르기">' + each(P, function (p) { return '<button type="button"><img src="' + F + 'room-' + p[1] + '.jpg" alt="">' + p[0] + '</button>'; }) + '</div></div>';
       var sc = el.querySelectorAll('.sc'), cp = el.querySelectorAll('.cp'), pk = el.querySelector('.pk');
-      var pick = rotate(el, P.length, 6000, function (i) {
+      var pick = rotate(el, P.length, 4000, function (i) {
         [sc, cp].forEach(function (g) { [].forEach.call(g, function (x, k) { x.classList.toggle('cur', k === i); }); });
         pressed(pk, i);
       });
@@ -69,28 +71,15 @@ document.addEventListener('DOMContentLoaded', function () {
       });
       el.onclick = function (e) { var x = e.target.closest('.pn'); if (x && !x.classList.contains('cur')) pick([].indexOf.call(pn, x)); };
     } },
-    { name: '용도별 카드', cls: 'b6', light: true, make: function (el) {
-      // [용도, 장비, 상품, 모델명, 카드 색, 글자 색]
-      var P = [
-        ['AI 개발', '책상 위에 두는<br>AI Station', 11012, 'HP ZGX Nano G1n', '#b2d2ff', '#000'], ['3D 설계', '설계에 맞춘<br>워크스테이션', 9558, 'HP Z4 G5 Tower', '#a4d3e5', '#000'], ['영상 편집', '어디서나 편집하는<br>고성능 노트북', 10905, 'HP ZBook Fury G1i', '#024ad8', '#fff'],
-        ['사내 업무', '우리 회사 첫<br>타워형 서버', 10896, 'HPE ProLiant ML30', '#ffb4b2', '#000'], ['사무 환경', '매일 쓰기 좋은<br>비즈니스 노트북', 10968, 'HP 프로북 4 G1a', '#0a1d4e', '#fff']
-      ], n = P.length;
-      el.innerHTML = '<div class="in"><h2>어떤 일에 쓰실 건가요?</h2><div class="pk" role="group" aria-label="용도 고르기">' + each(P, function (p) { return '<button type="button">' + p[0] + '</button>'; }) + '</div></div><div class="st">' +
-        each(P, function (p) {
-          var won = item(p[2]).price;
-          return '<div class="cd" style="background:' + p[4] + ';color:' + p[5] + '"><div><small>' + p[0] + '</small><h3>' + p[1] + '</h3><p>' + p[3] + '<b>' + (/원$/.test(won) ? won : '견적 문의') + '</b></p><a class="ar2" href="' + goods(p[2]) + '">제품 보기</a></div><img src="' + CUT + p[2] + '.png" alt=""></div>';
-        }) + '</div>';
-      var pk = el.querySelector('.pk'), st = el.querySelector('.st'), cd = st.children;
-      var pick = rotate(el, n, 5000, function (i) {
-        [].forEach.call(cd, function (c, k) {
-          var d = (k - i + n) % n; if (d > n / 2) d -= n;
-          c.style.setProperty('--d', d); c.dataset.d = Math.abs(d); c.querySelector('a').tabIndex = d ? -1 : 0;
-        });
-        pressed(pk, i);
-      });
+    { name: '사진 + 제품 카드', cls: 'b9', make: function (el) {
+      // 사진·문구·버튼은 풀스크린 사진(#hero)의 6장을 그대로 옮겨 쓴다. 순서대로 [카드에 넣을 상품, 카드 둘째 줄]
+      var P = [[11234, '서버·PC 구성'], [10968, 'IT 인프라 구축'], [10896, '점검·기술 지원'], [11265, '이중화·방화벽'], [11012, '도입 전 테스트'], [11297, 'ESG 최고 등급']];
+      var tabs = document.getElementById('htabs').children;
+      el.innerHTML = '<div class="sl">' + document.getElementById('slides').innerHTML + '</div><div class="wr bot"><div class="pk" role="group" aria-label="안내 고르기">' + each(P, function (p, i) { return '<button type="button"><img src="' + CUT + p[0] + '.png" alt=""><span><b>' + tabs[i].textContent + '</b>' + p[1] + '</span></button>'; }) + '</div></div>';
+      var sl = el.querySelector('.sl').children, pk = el.querySelector('.pk');
+      function load(i) { var im = sl[i % P.length].querySelector('img[data-src]'); if (im) { im.src = im.dataset.src; im.removeAttribute('data-src'); } }
+      var pick = rotate(el, P.length, 5000, function (i) { load(i); load(i + 1); [].forEach.call(sl, function (s, k) { s.classList.toggle('on', k === i); }); pressed(pk, i); });
       pk.onclick = function (e) { var i = index(pk, e); if (i >= 0) pick(i); };
-      // 옆 카드를 누르면 상세로 가지 않고 가운데로 온다
-      st.onclick = function (e) { var c = e.target.closest('.cd'); if (c && c.dataset.d !== '0') { e.preventDefault(); pick([].indexOf.call(cd, c)); } };
     } },
     { name: '풀스크린 사진', el: document.getElementById('hero') },
     { name: '블루 스테이지', cls: 'b2', make: function (el) {
@@ -157,7 +146,10 @@ document.addEventListener('DOMContentLoaded', function () {
   }, { passive: true });
   function size() { hv.style.setProperty('--h', track.offsetHeight + 'px'); }
   addEventListener('resize', size); size();
-  var h = /^#banner-([1-8])$/.exec(location.hash);
-  if (h && h[1] > 1) { track.style.transition = 'none'; go(h[1] - 1, true); void track.offsetWidth; track.style.transition = ''; } else go(0, true);
-  track.classList.add('ok');
+  // 풀스크린 사진(#hero)의 내용은 이 뒤에 도는 final.html 스크립트가 채우므로, 그것이 끝난 다음 첫 배너를 연다
+  setTimeout(function () {
+    var h = /^#banner-([1-8])$/.exec(location.hash);
+    if (h && h[1] > 1) { track.style.transition = 'none'; go(h[1] - 1, true); void track.offsetWidth; track.style.transition = ''; } else go(0, true);
+    track.classList.add('ok');
+  }, 0);
 });
