@@ -4,7 +4,7 @@
 #itk .hv{--top:90px;position:relative;overflow:clip;--e:cubic-bezier(.2,.7,.2,1)}
 /* 옆으로 밀 때 브라우저 뒤로 가기가 같이 되지 않게 가로 밀기는 배너가 받는다 */
 #itk .hvt{touch-action:pan-y pinch-zoom;display:flex;transition:transform .8s cubic-bezier(.65,0,.2,1)}
-#itk .hvt>*{flex:0 0 100%;min-width:0;height:min(76svh,720px);min-height:580px}
+#itk .hvt>*,#itk .hvt>.hero{flex:0 0 100%;min-width:0;height:min(82svh,780px);min-height:680px}
 #itk .bn{position:relative;overflow:clip;isolation:isolate;color:#000}
 #itk .bn .in{position:relative;width:min(1390px,100% - 76px);height:100%;margin-inline:auto;padding-top:var(--top)}
 #itk .bn h2{font-size:58px;line-height:1.2;letter-spacing:-.04em}
@@ -65,14 +65,16 @@
 
 /* .b3 화이트 라인업 */
 #itk .b3{background:linear-gradient(#fff 34%,#e4eefa 82%,#c9e0fc)}
-#itk .b3 .in{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:calc(var(--top) + 32px)}
+#itk .b3 .in{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:calc(var(--top) + 84px)}
 #itk .b3 h2 em{font-style:normal;color:#024ad8}
-#itk .b3 .acts{margin-top:22px}
+#itk .b3 .acts{margin-top:34px}
 #itk .b3 .line{position:absolute;left:70px;right:70px;bottom:26px;display:flex;justify-content:center;align-items:flex-end;gap:14px}
 #itk .b3 .line a{position:relative;display:block;flex:0 1 auto;min-width:0;transition:transform .35s var(--e)}
 #itk .b3 .line a::before{content:"";position:absolute;z-index:-1;left:4%;right:4%;bottom:-9px;height:22px;border-radius:50%;background:rgba(10,29,78,.34);filter:blur(10px)}
-#itk .b3 .line img{width:auto;max-width:100%;object-fit:contain;object-position:bottom}
-#itk .b3 .line span{position:absolute;left:50%;top:-40px;padding:6px 14px;border-radius:var(--r-tag);background:#000;color:#fff;font-size:13px;font-weight:600;white-space:nowrap;opacity:0;transform:translate(-50%,8px);transition:opacity .2s,transform .2s}
+/* 높이를 정하지 않고 최대 높이만 준다. 높이를 정하면 폭이 줄 때 그림 위에 빈칸이 생겨 이름표가 떠 보인다.
+   496: 배너에서 제목·버튼·이름표가 쓰는 높이, .42: 가장 큰 제품의 비율 */
+#itk .b3 .line img{width:auto;height:auto;max-width:100%;max-height:calc((var(--h) - 496px)*var(--p)/.42)}
+#itk .b3 .line span{position:absolute;left:50%;bottom:calc(100% + 10px);padding:6px 14px;border-radius:var(--r-tag);background:#000;color:#fff;font-size:13px;font-weight:600;white-space:nowrap;opacity:0;transform:translate(-50%,8px);transition:opacity .2s,transform .2s}
 #itk .b3 .line a:hover,#itk .b3 .line a:focus-visible{transform:translateY(-10px)}
 #itk .b3 .line a:hover span,#itk .b3 .line a:focus-visible span{opacity:1;transform:translate(-50%,0)}
 #itk .b3.on .line a{animation:bnUp .8s var(--e) calc(var(--i)*70ms) backwards}
@@ -222,7 +224,10 @@
 #itk .b2 .pk img{width:44px;height:34px}
 #itk .b2 .pk span{font-size:0}
 #itk .b2 .pk b{font-size:13px}
+#itk .b3 .in{padding-top:calc(var(--top) + 44px)}
+#itk .b3 .acts{margin-top:24px}
 #itk .b3 .line{left:0;right:0}
+#itk .b3 .line img{max-height:calc(var(--h)*var(--p))}
 #itk .b4{flex-direction:column;padding-top:var(--top)}
 #itk .b4 .pn+.pn{border-left:0;border-top:1px solid rgba(255,255,255,.28)}
 #itk .b4 .pn.cur{flex-grow:5.6}
@@ -295,5 +300,5 @@
 @media(max-width:600px){
 #itk .b3 .line{display:grid;grid-template-columns:repeat(3,1fr);justify-items:center;gap:18px 14px;bottom:30px}
 #itk .b3 .line a:nth-child(7){display:none}
-#itk .b3 .line img{max-height:135px}
+#itk .b3 .line img{max-height:min(calc(var(--h)*var(--p)),135px)}
 }
