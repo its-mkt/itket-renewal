@@ -1,9 +1,9 @@
 // 시안 색을 HP 브랜드 팔레트로 바꾼다 (배치·크기는 건드리지 않음). 규칙: docs/hp-brand-color.md
 // node _tools/hp-recolor.js          → 바꿀 목록만 출력
-// node _tools/hp-recolor.js --write  → drafts/1~8.html, shared/shop.js 에 적용
+// node _tools/hp-recolor.js --write  → drafts/1~8.html·final.html, shared/shop.js 에 적용
 const fs=require('fs'),path=require('path');
 const ROOT=path.join(__dirname,'..');
-const FILES=[1,2,3,4,5,6,7,8].map(n=>`drafts/${n}.html`).concat(['shared/shop.js']);
+const FILES=[1,2,3,4,5,6,7,8,'final'].map(n=>`drafts/${n}.html`).concat(['shared/shop.js']);
 const PAL={
  blue :['E4EEFA','C9E0FC','B2D2FF','8FBAFF','72A3FF','518CFF','296EF9','024AD8','103FB2','0E3191','0C2877','0A2162','0A1D4E'],
  storm:['DBEFF7','BCE2F0','A4D3E5','8EBDCE','7FADBE','6D9AAB','568393','447180','356373','235262','0E4353','003342','002935'],
