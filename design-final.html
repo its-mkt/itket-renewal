@@ -340,24 +340,18 @@
 #itk .card:hover,#itk .card:focus-within{transform:translateY(-5px);border-color:#b2d2ff;box-shadow:0 14px 30px rgba(22,22,22,.12)}
 #itk .card:hover .pic img{transform:scale(1.06)}
 #itk .card:hover .nm{color:var(--blue)}
-#itk .lead{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1fr);gap:48px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--navy)}
+#itk .lead{display:grid;grid-template-columns:min(360px,40%) minmax(0,1fr);gap:48px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--navy)}
 #itk .lead .ph{display:block;aspect-ratio:4/3;overflow:hidden;border-radius:var(--r-card);background:#e6e6e6}
 #itk .lead img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .5s}
 #itk .lead .tx{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
-#itk .lead ul{margin-top:18px}
-#itk .lead li{position:relative;padding-left:16px;font-size:16px;line-height:1.75;color:var(--sub)}
-#itk .lead li::before{content:"";position:absolute;top:.75em;left:0;width:5px;height:5px;border-radius:50%;background:var(--blue)}
-#itk .lead dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 18px;width:100%;margin-top:20px;padding-top:18px;border-top:1px solid #d9dbe0;font-size:15px;line-height:1.55}
-#itk .lead dt{color:var(--gray)}
-#itk .lead dd{font-weight:600}
 #itk .swap .ph img,#itk .swap .tx{animation:swap .35s var(--ease)}
 @keyframes swap{from{opacity:0;transform:translateY(8px)}}
 #itk .meta{display:block;font-size:14px;color:var(--gray);font-variant-numeric:tabular-nums}
 #itk .meta b{margin-right:10px;color:var(--blue);font-weight:700}
-#itk .lead h3{margin-top:10px;font-size:28px;line-height:1.42;letter-spacing:-.03em;text-wrap:balance}
+#itk .lead p{max-width:640px;margin:14px 0 20px;font-size:17px;line-height:1.7;color:var(--sub);word-break:keep-all;text-wrap:balance}
+#itk .lead h3{max-width:640px;margin-top:10px;font-size:28px;line-height:1.42;letter-spacing:-.03em;text-wrap:balance}
 #itk .lead .go{margin-top:20px}
 @media(min-width:901px){#itk .lead .tx{align-self:stretch}
-#itk .lead dl{margin-bottom:20px}
 #itk .lead .go{margin-top:auto;min-height:0;line-height:1.3}
 }
 #itk .stories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px}
@@ -2324,27 +2318,27 @@ document.addEventListener("DOMContentLoaded", function() {
   // ── 구축사례
   var cs = ITK.cases.map(function(c){var m = c.title.match(/^\[(.+?)\]\s*(.*)$/); return {cat: m ? m[1] : '구축사례', title: m ? m[2] : c.title, date: c.date, img: c.img, url: c.url};});
   function meta(c){return '<span class="meta"><b>'+esc(c.cat)+'</b>'+esc(c.date)+'</span>';}
-  // 글 번호(sno)별 요약. 구축사례 글의 고객사·구축 목적·장비 사양에서 옮긴 것
-  var INFO = {
-    129:{who:'**에스펄프', gear:'Dell PowerEdge R360', spec:'Xeon 6515P · 64GB · 2TB × 2 (RAID1)', aim:['핵심 업무 시스템을 위한 서버 인프라 구축','RAID1 미러링으로 업무 데이터 보호','전원 이중화와 iDRAC 원격 관리로 장애 대응']},
-    128:{who:'**스페이스', gear:'HPE ProLiant DL380 Gen11', spec:'Xeon Silver 4514Y · 32GB · 8TB × 4 (RAID5)', aim:['약 21TB 용량의 파일 공유 서버 구축','기존 공유 데이터를 새 서버로 안전하게 이관','사용자 그룹별 접근 권한 분리']},
-    127:{who:'**seng', gear:'ASUS ESC8000A-E13', spec:'NVIDIA H200 NVL 141GB · EPYC 9115 · 256GB', aim:['대규모 AI 학습·딥러닝 연구용 연산 인프라','장시간 고부하 연산을 견디는 시스템 환경','별도 원격 관리망으로 24시간 제어·장애 대응']},
-    126:{who:'**테크', gear:'Fortinet FortiGate FG-70G', spec:'방화벽 최대 10Gbps · IPS 최대 2.5Gbps', aim:['외부 비인가 접근 차단과 사내망 보안 강화','장애 때 바로 진단할 수 있는 관리 포트 확보','여러 네트워크 대역을 유연하게 연계']},
-    125:{who:'**전기오토메이션', gear:'HPE ProLiant DL360 Gen12', spec:'Xeon 6515P · 64GB · NVMe 480GB × 2, 1.92TB × 2', aim:['기업 업무 시스템용 서버 인프라 구축','업무 데이터 이중화 보호 환경 확보','24시간 무중단 운영을 위한 고가용성 구성']}
+  // 새 사례를 올릴 때 더 적는 것은 이 한 줄 요약뿐이다 (글 번호: 한두 문장). 비워 두면 제목만 나온다. 나머지는 게시글의 분류·제목·날짜·대표 이미지를 그대로 쓴다
+  var SUM = {
+    129:'핵심 업무 시스템용 서버를 새로 구축하고, RAID1 미러링과 전원 이중화로 데이터 손실과 장애에 대비했습니다.',
+    128:'약 21TB 용량의 파일 공유 서버를 구축하고, 기존 데이터를 옮긴 뒤 사용자 그룹별로 접근 권한을 나눴습니다.',
+    127:'NVIDIA H200 NVL을 탑재한 AI 학습·딥러닝 연구용 서버로, 별도 원격 관리망을 두어 24시간 제어할 수 있습니다.',
+    126:'외부의 비인가 접근을 차단하고, 장애 때 바로 진단할 수 있도록 전용 관리 포트까지 확보했습니다.',
+    125:'기업 업무 시스템용 서버를 구축하고, 데이터 이중화와 고가용성 구성으로 24시간 운영 환경을 갖췄습니다.'
   };
-  // 목록의 작은 사진은 글씨 없는 현장 사진(게시글 본문 사진을 줄인 case-게시글번호.jpg), 큰 자리는 게시글 대표 이미지
+  // 목록의 작은 사진은 글씨 없는 현장 사진(게시글 본문 사진을 줄인 case-게시글번호.jpg, 없으면 대표 이미지), 큰 자리는 게시글 대표 이미지
   // 아래 목록을 누르면 위 큰 자리와 서로 자리를 바꾼다. 번호는 사례를 따라간다
-  var five = cs.slice(0, 5).map(function(c, i){c.n = '0'+(i+1); var sno = (c.url.match(/sno=(\d+)/) || [])[1]; c.info = INFO[sno]; c.small = INFO[sno] ? 'assets/final/case-'+sno+'.jpg' : c.img; return c;});
+  var five = cs.slice(0, 5).map(function(c, i){c.n = '0'+(i+1); var sno = (c.url.match(/sno=(\d+)/) || [])[1]; c.sum = SUM[sno] || ''; c.small = 'assets/final/case-'+sno+'.jpg'; return c;});
   $('cases').innerHTML = '<div id="lead" aria-live="polite"></div><div class="stories">'+each(five.slice(1), function(){return '<button type="button"></button>';})+'</div>';
   var slots = [].slice.call($('cases').querySelectorAll('.stories button'));
   function drawLead(){
-    var c = five[0], d = c.info;
+    var c = five[0];
     $('lead').innerHTML = '<div class="lead"><a class="ph" href="'+c.url+'" tabindex="-1" aria-hidden="true"><img src="'+c.img+'" alt=""></a><div class="tx">'+meta(c)+'<h3>'+esc(c.title)+'</h3>'+
-      (d ? '<ul>'+each(d.aim, function(t){return '<li>'+t+'</li>';})+'</ul><dl><dt>고객사</dt><dd>'+d.who+'</dd><dt>도입 장비</dt><dd>'+d.gear+'</dd><dt>핵심 사양</dt><dd>'+d.spec+'</dd></dl>' : '')+'<a class="go" href="'+c.url+'" aria-label="사례 자세히 보기: '+esc(c.title)+'">사례 자세히 보기</a></div></div>';
+      (c.sum ? '<p>'+esc(c.sum)+'</p>' : '')+'<a class="go" href="'+c.url+'" aria-label="사례 자세히 보기: '+esc(c.title)+'">사례 자세히 보기</a></div></div>';
   }
   function drawSlot(i){
     var c = five[i+1];
-    slots[i].innerHTML = '<span class="n">'+c.n+'</span><span>'+meta(c)+'<strong>'+esc(c.title)+'</strong></span><span class="th"><img src="'+c.small+'" alt="" loading="lazy"></span>';
+    slots[i].innerHTML = '<span class="n">'+c.n+'</span><span>'+meta(c)+'<strong>'+esc(c.title)+'</strong></span><span class="th"><img src="'+c.small+'" data-fb="'+esc(c.img)+'" onerror="this.onerror=null;this.src=this.dataset.fb" alt="" loading="lazy"></span>';
   }
   drawLead();
   slots.forEach(function(b, i){
