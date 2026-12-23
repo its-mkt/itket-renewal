@@ -25,10 +25,10 @@ document.addEventListener('DOMContentLoaded', function () {
   // 이 순서대로 번호가 붙는다. 순서를 바꾸려면 항목 자리만 옮긴다 (cls 의 숫자는 만든 순서일 뿐 번호와 상관없다)
   var LIST = [
     { name: '화이트 라인업', cls: 'b3', light: true, make: function (el) {
-      // [상품, 이름, 놓인 높이(배너 높이의 %)]
+      // [상품, 이름, 놓인 높이(배너 높이의 %, 제품끼리의 크기 비율)]
       var P = [[10896, 'HPE ProLiant ML30', 35], [11234, 'HP Z8 Fury', 42], [11012, 'HP ZGX Nano', 17], [10905, 'HP ZBook Fury', 32], [11297, 'HP Omnidesk Mini', 22], [11177, 'HPE MicroServer', 23], [11282, 'HP ZGX Fury', 40]];
       el.innerHTML = '<div class="in"><h2>서버부터 노트북까지,<br><em>한 곳에서</em> 맞춤 견적</h2>' + acts('p', ['/ws/ws_intro.php', '제품 살펴보기']) +
-        '<div class="line">' + each(P, function (p, i) { return '<a href="' + goods(p[0]) + '" style="--i:' + i + '"><img src="' + CUT + p[0] + '.png" alt="" style="height:calc(var(--h)*' + p[2] / 100 + ')"><span>' + p[1] + '</span></a>'; }) + '</div></div>';
+        '<div class="line">' + each(P, function (p, i) { return '<a href="' + goods(p[0]) + '" style="--i:' + i + '"><img src="' + CUT + p[0] + '.png" alt="" style="--p:' + p[2] / 100 + '"><span>' + p[1] + '</span></a>'; }) + '</div></div>';
     } },
     { name: '사선 컷', cls: 'b5', light: true, make: function (el) {
       el.innerHTML = '<div class="cut"><div><img src="' + F + 'biz-ws.jpg" alt=""></div><div><p><strong>750+</strong>함께하는 고객사</p></div><div><img src="' + F + 'biz-sol.jpg" alt=""></div><div><img src="' + F + 'biz-gpu.jpg" alt=""></div></div>' +
