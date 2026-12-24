@@ -256,11 +256,11 @@
 #itk .quick{display:grid;grid-template-columns:repeat(8,84px);justify-content:center;gap:24px 26px;padding-top:34px}
 #itk .quick a{display:grid;justify-items:center;gap:9px;font-size:13px;text-align:center}
 #itk .quick span{width:60px;height:60px;border-radius:18px;background:var(--soft);display:grid;place-items:center}
-#itk .quick a:hover span{background:#f0f0f0}
+@media(hover:hover) and (pointer:fine) and (min-width:901px){#itk .quick a:hover span{background:#f0f0f0}}
 #itk .quick a:first-child{font-weight:800}
 #itk .quick a:first-child span{background:var(--blue)}
 #itk .quick a:first-child svg{stroke:#fff}
-#itk .head > a:hover,#itk .biz nav a:hover{text-decoration:underline;text-underline-offset:3px}
+@media(hover:hover) and (pointer:fine) and (min-width:901px){#itk .head > a:hover,#itk .biz nav a:hover{text-decoration:underline;text-underline-offset:3px}}
 #itk .quick svg{width:28px;height:28px;fill:none;stroke:var(--blue);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #itk .sec{padding-top:80px}
 #itk .rail a:focus-visible,#itk .box a:focus-visible,#itk a.box:focus-visible{outline-offset:-4px}
@@ -269,7 +269,7 @@
 #itk .head > a{padding:8px 0 4px 12px;font-size:14px;color:var(--mute);white-space:nowrap}
 #itk .tri{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 #itk .box{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;}
-#itk .box:hover{border-color:#a0a0a0}
+@media(hover:hover) and (pointer:fine) and (min-width:901px){#itk .box:hover{border-color:#a0a0a0}}
 #itk .promo img{width:100%;aspect-ratio:626/500;object-fit:cover}
 #itk .biz{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
 #itk .biz article{display:flex;flex-direction:column}
@@ -297,7 +297,7 @@
 #itk .card h3{font-size:14px;font-weight:500;line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;height:3.1em}
 #itk .card .price{font-size:19px;font-weight:800}
 #itk .card button{margin-top:auto;border:1px solid var(--line);background:#fff;border-radius:8px;min-height:40px;padding:9px;font-size:13px;font-weight:600}
-#itk .card button:hover{border-color:var(--ink)}
+@media(hover:hover) and (pointer:fine) and (min-width:901px){#itk .card button:hover{border-color:var(--ink)}}
 #itk .card button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
 #itk .why{display:grid;grid-template-columns:repeat(4,1fr);row-gap:32px;border-block:1px solid var(--line);padding:32px 0}
 #itk .why div{padding:0 16px;text-align:center}
@@ -386,11 +386,11 @@
 #itk .rail a:nth-child(4){animation-delay:.24s}
 #itk .rail a:nth-child(n+5){animation-delay:.32s}
 #itk .rail img,#itk .box img,#itk .card .pic img{transition:transform .45s cubic-bezier(.2,.7,.2,1)}
-#itk .rail a:hover img{transform:scale(1.04)}
-#itk .box:hover img{transform:scale(1.03)}
-#itk .card:hover .pic img{transform:scale(1.05)}
+@media(hover:hover) and (pointer:fine) and (min-width:901px){#itk .rail a:hover img{transform:scale(1.04)}}
+@media(hover:hover) and (pointer:fine) and (min-width:901px){#itk .box:hover img{transform:scale(1.03)}}
+@media(hover:hover) and (pointer:fine) and (min-width:901px){#itk .card:hover .pic img{transform:scale(1.05)}}
 #itk .quick span{transition:transform .25s cubic-bezier(.2,.7,.2,1),background-color .2s}
-#itk .quick a:hover span{transform:translateY(-3px)}
+@media(hover:hover) and (pointer:fine) and (min-width:901px){#itk .quick a:hover span{transform:translateY(-3px)}}
 @media(max-width:767px){#itk .head > a,#itk .box > div > a,#itk .box h3 a,#itk .contact .go .tel a{padding-block:calc((44px - 1lh)/2);margin-block:calc((44px - 1lh)/-2)}
 #itk .biz nav a{padding-block:12px}
 #itk .ctl button{width:44px;height:44px}
