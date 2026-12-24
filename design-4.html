@@ -252,7 +252,7 @@
 #itk .menu{background:var(--blue);color:#fff;border-radius:6px;padding-bottom:10px}
 #itk .menu h2{font-size:16px;padding:15px 18px;border-bottom:1px solid rgba(255,255,255,.35)}
 #itk .menu a{display:block;padding:10px 18px;font-size:15px;font-weight:700}
-#itk .menu a:hover{background:rgba(0,0,0,.14)}
+@media(hover:hover) and (pointer:fine) and (min-width:901px){#itk .menu a:hover{background:rgba(0,0,0,.14)}}
 #itk .plan{display:grid;grid-template-columns:200px minmax(0,1fr)}
 #itk .plan .tabs{display:flex;flex-direction:column}
 #itk .plan .tabs button{flex:1;text-align:left;padding:0 16px;min-height:42px;background:var(--soft);border:0;border-bottom:1px solid var(--line);font-size:14px}
@@ -364,11 +364,11 @@
 #itk .cust .more button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 8px;background:none;color:#8fbaff;font-size:16px;font-weight:600;letter-spacing:-.01em}
 #itk .cust .more svg{width:16px;height:16px;transition:transform .25s}
 #itk .cust .more button[aria-expanded=true] svg{transform:rotate(180deg)}
-@media(hover:hover){#itk .cust .more button:hover{color:#c9e0fc}
+@media(hover:hover){@media(hover:hover) and (pointer:fine) and (min-width:901px){#itk .cust .more button:hover{color:#c9e0fc}}
 }
 #itk .cust .letter2{display:flex;justify-content:center;margin-top:40px}
 #itk .cust .letter2 a{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:14px;color:#fff;font-size:15px;font-weight:700;box-shadow:inset 0 0 0 1px #103fb2}
-@media(hover:hover){#itk .cust .letter2 a:hover{background:#0a2162}
+@media(hover:hover){@media(hover:hover) and (pointer:fine) and (min-width:901px){#itk .cust .letter2 a:hover{background:#0a2162}}
 }
 #itk .cust .more :focus-visible,#itk .cust .letter2 :focus-visible{outline:2px solid #b3b3b3;outline-offset:2px;border-radius:8px}
 @media(max-width:900px){#itk .cust{padding-block:88px}
@@ -486,8 +486,9 @@
 #itk .pop{grid-template-columns:180px minmax(0,1fr);gap:24px}
 #itk .rail{background:#fff;border:1px solid #d4d4d4;box-shadow:0 8px 24px rgba(10,33,98,0.12);padding:8px}
 #itk .rail a{justify-content:flex-start;text-align:left;min-height:46px;padding:0 14px;font-size:15px;font-weight:700;color:var(--ink);white-space:nowrap}
-#itk .rail a:hover{background:var(--soft)}
-#itk .rail a[aria-current=true],#itk .rail a[aria-current=true]:hover{background:var(--blue);color:#fff}
+@media(hover:hover) and (pointer:fine) and (min-width:901px){#itk .rail a:hover{background:var(--soft)}}
+#itk .rail a[aria-current=true]{background:var(--blue);color:#fff}
+@media(hover:hover) and (pointer:fine) and (min-width:901px){#itk .rail a[aria-current=true]:hover{background:var(--blue);color:#fff}}
 @media(max-width:1200px){#itk .pop{grid-template-columns:1fr}
 #itk .rail{display:none}
 }

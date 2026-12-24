@@ -337,11 +337,11 @@
 #itk .end h2{font-size:26px;line-height:1.5}
 #itk .end p{margin-top:8px;font-size:14.5px;color:var(--body)}
 #itk .end .acts{display:flex;flex-wrap:wrap;gap:10px}
-@media(hover:hover){#itk .go:hover,#itk .btn.main:hover{background:var(--brand-d)}
-#itk .cats a:hover i{transform:translateY(-5px)}
-#itk .item .ph:hover img{transform:scale(1.07)}
-#itk .add[aria-pressed=false]:hover,#itk .pills a:hover{background:#e9eaee}
-#itk .more:hover{color:var(--ink)}
+@media(hover:hover){@media(hover:hover) and (pointer:fine) and (min-width:901px){#itk .go:hover,#itk .btn.main:hover{background:var(--brand-d)}}
+@media(hover:hover) and (pointer:fine) and (min-width:901px){#itk .cats a:hover i{transform:translateY(-5px)}}
+@media(hover:hover) and (pointer:fine) and (min-width:901px){#itk .item .ph:hover img{transform:scale(1.07)}}
+@media(hover:hover) and (pointer:fine) and (min-width:901px){#itk .add[aria-pressed=false]:hover,#itk .pills a:hover{background:#e9eaee}}
+@media(hover:hover) and (pointer:fine) and (min-width:901px){#itk .more:hover{color:var(--ink)}}
 }
 @media(max-width:1100px){#itk .shots{display:none}
 #itk .cats{grid-template-columns:repeat(5,minmax(0,1fr));row-gap:20px}

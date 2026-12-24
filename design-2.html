@@ -254,7 +254,7 @@
 #itk .hero span{font-size:16px;line-height:1.7;margin-top:14px}
 #itk .count{position:absolute;right:16px;bottom:14px;z-index:2;display:flex;align-items:center;gap:6px;background:rgba(0,0,0,.55);color:#fff;border-radius:999px;padding:4px 8px;font-size:13px}
 #itk .count button{position:relative;display:grid;place-items:center;width:32px;height:32px;border:0;border-radius:50%;background:none;color:#fff;transition:background-color .2s}
-#itk .count button:hover{background:rgba(255,255,255,.16)}
+@media(hover:hover) and (pointer:fine) and (min-width:901px){#itk .count button:hover{background:rgba(255,255,255,.16)}}
 #itk .count .prev::before,#itk .count .next::before{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 0 2px 2px;transform:translateX(1px) rotate(45deg)}
 #itk .count .next::before{transform:translateX(-1px) rotate(-135deg)}
 #itk .hero .count span{min-width:40px;margin:0;font-size:14px;line-height:1;text-align:center;font-variant-numeric:tabular-nums}
@@ -291,7 +291,7 @@
 #itk .track>*{scroll-snap-align:start;min-width:0}
 #itk .arrow{position:absolute;top:38%;z-index:3;width:42px;height:42px;border-radius:50%;background:#fff;border:1px solid var(--line);box-shadow:0 2px 10px rgba(0,0,0,.12);font-size:22px;line-height:1}
 #itk .arrow{transition:background-color .18s,color .18s,border-color .18s}
-#itk .arrow:hover{background:var(--navy);border-color:var(--navy);color:#fff}
+@media(hover:hover) and (pointer:fine) and (min-width:901px){#itk .arrow:hover{background:var(--navy);border-color:var(--navy);color:#fff}}
 #itk .arrow.prev{left:-21px}
 #itk .arrow.next{right:-21px}
 #itk .slide.single .arrow{display:none}
@@ -307,11 +307,14 @@
 #itk .won.ask{color:var(--red)}
 #itk .card a.nm2::after{content:'';position:absolute;inset:0;border-radius:12px}
 #itk .put{position:relative;z-index:1;flex:none;min-height:34px;border:1px solid #d6d6d6;background:#fff;border-radius:999px;font-size:13px;font-weight:600;padding:4px 16px;transition:background-color .18s,border-color .18s,color .18s}
-#itk .put:hover{border-color:var(--blue);color:var(--blue)}
+@media(hover:hover) and (pointer:fine) and (min-width:901px){#itk .put:hover{border-color:var(--blue);color:var(--blue)}}
 #itk .put[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
-#itk .card:hover,#itk .card:focus-within{transform:translateY(-5px);border-color:#b2d2ff;box-shadow:0 14px 30px rgba(22,22,22,0.12)}
-#itk .card:hover .pic img,#itk .card:focus-within .pic img,#itk .card:hover .shot img{transform:scale(1.06)}
-#itk .card:hover .nm2,#itk .card:focus-within .nm2{color:var(--blue)}
+#itk .card:focus-within{transform:translateY(-5px);border-color:#b2d2ff;box-shadow:0 14px 30px rgba(22,22,22,0.12)}
+@media(hover:hover) and (pointer:fine) and (min-width:901px){#itk .card:hover{transform:translateY(-5px);border-color:#b2d2ff;box-shadow:0 14px 30px rgba(22,22,22,0.12)}}
+#itk .card:focus-within .pic img{transform:scale(1.06)}
+@media(hover:hover) and (pointer:fine) and (min-width:901px){#itk .card:hover .pic img,#itk .card:hover .shot img{transform:scale(1.06)}}
+#itk .card:focus-within .nm2{color:var(--blue)}
+@media(hover:hover) and (pointer:fine) and (min-width:901px){#itk .card:hover .nm2{color:var(--blue)}}
 #itk a.card:focus-visible{outline-offset:-3px}
 #itk .best{display:grid;grid-template-columns:244px minmax(0,1fr);gap:28px}
 #itk .side{display:flex;flex-direction:column;justify-content:space-between;gap:12px;padding-bottom:32px}
@@ -332,13 +335,16 @@
 #itk .biz a{display:block}
 #itk .biz .shot{display:block;overflow:hidden;border-radius:10px}
 #itk .biz img,#itk .story img,#itk .icons i{transition:transform .35s ease,box-shadow .25s ease}
-#itk .biz a:hover img,#itk .biz a:focus-visible img{transform:scale(1.06)}
+#itk .biz a:focus-visible img{transform:scale(1.06)}
+@media(hover:hover) and (pointer:fine) and (min-width:901px){#itk .biz a:hover img{transform:scale(1.06)}}
 #itk .biz h3,#itk .story p a{transition:color .2s}
-#itk .biz a:hover h3,#itk .story li:hover p a{color:var(--blue)}
-#itk .story li:hover img{transform:scale(1.04)}
-#itk .icons a:hover i,#itk .icons a:focus-visible i{transform:translateY(-4px);box-shadow:0 8px 18px rgba(22,22,22,0.18)}
+@media(hover:hover) and (pointer:fine) and (min-width:901px){#itk .biz a:hover h3,#itk .story li:hover p a{color:var(--blue)}}
+@media(hover:hover) and (pointer:fine) and (min-width:901px){#itk .story li:hover img{transform:scale(1.04)}}
+#itk .icons a:focus-visible i{transform:translateY(-4px);box-shadow:0 8px 18px rgba(22,22,22,0.18)}
+@media(hover:hover) and (pointer:fine) and (min-width:901px){#itk .icons a:hover i{transform:translateY(-4px);box-shadow:0 8px 18px rgba(22,22,22,0.18)}}
 #itk .side a,#itk .news4 a{transition:transform .22s ease,box-shadow .22s ease}
-#itk .side a:hover,#itk .news4 a:hover,#itk .side a:focus-visible,#itk .news4 a:focus-visible{transform:translateY(-4px);box-shadow:0 12px 26px rgba(22,22,22,0.14)}
+#itk .side a:focus-visible,#itk .news4 a:focus-visible{transform:translateY(-4px);box-shadow:0 12px 26px rgba(22,22,22,0.14)}
+@media(hover:hover) and (pointer:fine) and (min-width:901px){#itk .side a:hover,#itk .news4 a:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(22,22,22,0.14)}}
 #itk .biz img{width:100%;aspect-ratio:3/2;object-fit:cover}
 #itk .biz h3{font-size:17px;margin:12px 0 6px}
 #itk .biz p{font-size:13px;line-height:1.7;color:var(--gray)}
@@ -388,14 +394,14 @@
 #itk .quotes .s2{background:#e4eefa;color:#024ad8}
 #itk .quotes .s3{background:#dbeff7;color:#447180}
 #itk .quotes strong{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .2s}
-#itk .quotes a:hover strong{color:var(--blue)}
+@media(hover:hover) and (pointer:fine) and (min-width:901px){#itk .quotes a:hover strong{color:var(--blue)}}
 #itk .quotes small{font-size:13px;color:var(--gray);font-variant-numeric:tabular-nums}
 #itk .qmain .more{margin:auto auto 0}
 #itk .more{display:block;width:max-content;margin:22px auto 0;border:1px solid var(--navy);border-radius:999px;padding:10px 26px;font-size:14px;font-weight:700;transition:background-color .18s,color .18s}
 #itk .more[hidden]{display:none}
-#itk #itk a.more:hover{background:var(--navy);color:#fff}
-#itk #itk .qflow button[aria-pressed=false]:hover{border-color:var(--line)}
-#itk #itk a.qgo:hover{background:#0e3191}
+@media(hover:hover) and (pointer:fine) and (min-width:901px){#itk #itk a.more:hover{background:var(--navy);color:#fff}}
+@media(hover:hover) and (pointer:fine) and (min-width:901px){#itk #itk .qflow button[aria-pressed=false]:hover{border-color:var(--line)}}
+@media(hover:hover) and (pointer:fine) and (min-width:901px){#itk #itk a.qgo:hover{background:#0e3191}}
 #itk .logos{grid-auto-columns:calc((100% - 120px)/6)!important;grid-template-rows:repeat(3,64px);align-content:start}
 #itk .logos span{display:grid;place-items:center;border:1px solid var(--line);border-radius:8px;padding:10px}
 #itk .logos img{max-height:36px;object-fit:contain}
