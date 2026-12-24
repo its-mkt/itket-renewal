@@ -2,6 +2,8 @@
    배너가 정해지면 고른 것만 drafts/final.html 로 옮기고 이 파일과 banners.css 는 지운다 */
 document.addEventListener('DOMContentLoaded', function () {
   var hv = document.getElementById('hv'); if (!hv) return;
+  // 배너는 9번으로 확정. 배너 고르는 줄은 내 PC(localhost·파일로 열기)에서만 나오고, 테스트 서버·공개 주소에서는 9번만 보인다
+  var PICK = 8, local = !window.ITK_SKIN && /^(localhost|127\.0\.0\.1|)$/.test(location.hostname);
   var S = ITKShop.LIVE, track = hv.querySelector('.hvt'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var EST = S + '/dbk/dbk_estimate_list.php?page=1&amp;ptype=e', CUT = 'assets/products/cut/', F = 'assets/final/';
   var B = 'assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/slider_511517418/';
@@ -109,7 +111,7 @@ document.addEventListener('DOMContentLoaded', function () {
       var L = '/goods/goods_list.php?cateCd=', G = '/goods/goods_view.php?goodsNo=';
       var T = [
         ['tag-ws', [['워크스테이션', L + '018002', 59, 68], ['전문가용 모니터', L + '018010', 81, 44]]],
-        ['tag-office', [['모니터', L + '019015', 54.5, 54], ['비즈니스 노트북', L + '019014', 52.5, 81.5]]],
+        ['tag-office', [['모니터', L + '019015', 71.4, 51.3], ['비즈니스 노트북', L + '019014', 52.5, 81.5]]],
         ['tag-server', [['서버', L + '021001', 45, 66], ['유지보수·기술 지원', '/maint/maint_intro.php', 66, 77]]],
         ['tag-sol', [['방화벽', '/sol/sol_intro.php', 79, 45], ['HPE 랙서버', L + '021001', 56, 69]]],
         ['tag-demo', [['HP ZGX Nano', G + '11012', 52, 74], ['HP Z8 Fury', G + '11234', 64, 44], ['HP ZGX Fury', G + '11282', 84, 50]]],
@@ -149,7 +151,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var bar = document.createElement('div'); bar.className = 'hvbar';
   bar.innerHTML = '<div class="in"><div role="group" aria-label="배너 시안 고르기"><button type="button" class="ar" aria-label="이전 배너"></button>' +
     each(LIST, function (b, i) { return '<button type="button" class="no" aria-label="배너 ' + (i + 1) + ' ' + b.name + '">' + (i + 1) + '</button>'; }) + '<button type="button" class="ar nx" aria-label="다음 배너"></button></div><p aria-live="polite"><span>배너 시안</span><b></b></p></div>';
-  hv.appendChild(bar);
+  if (local) hv.appendChild(bar);
   var nos = bar.querySelectorAll('.no'), name = bar.querySelector('b'), at = 0;
 
   // PC: 밝은 배너에서는 배너 위에 겹치는 사이트 헤더를 기존 흰 헤더 상태(fixed)로 둔다. 어두운 배너로 돌아오면 원래대로(맨 위에서 투명)
@@ -164,8 +166,8 @@ document.addEventListener('DOMContentLoaded', function () {
     [].forEach.call(nos, function (n, k) { n.setAttribute('aria-current', k === at); });
     name.textContent = (at + 1) + ' / ' + LIST.length + ' ' + LIST[at].name;
     keep(); if (head && was && !LIST[at].light && scrollY === 0) head.classList.remove('fixed');
-    if (!quiet) history.replaceState(null, '', at ? '#banner-' + (at + 1) : location.pathname + location.search);
-    setTimeout(function () { ready(at + 1); }, 900);
+    if (!quiet) history.replaceState(null, '', at !== PICK ? '#banner-' + (at + 1) : location.pathname + location.search);
+    if (local) setTimeout(function () { ready(at + 1); }, 900);
   }
   bar.onclick = function (e) {
     var b = e.target.closest('button'); if (!b) return;
@@ -183,8 +185,8 @@ document.addEventListener('DOMContentLoaded', function () {
   addEventListener('resize', size); size();
   // 풀스크린 사진(#hero)의 내용은 이 뒤에 도는 final.html 스크립트가 채우므로, 그것이 끝난 다음 첫 배너를 연다
   setTimeout(function () {
-    var h = /^#banner-([1-9])$/.exec(location.hash);
-    if (h && h[1] > 1) { track.style.transition = 'none'; go(h[1] - 1, true); void track.offsetWidth; track.style.transition = ''; } else go(0, true);
+    var h = local && /^#banner-([1-9])$/.exec(location.hash);
+    track.style.transition = 'none'; go(h ? h[1] - 1 : PICK, true); void track.offsetWidth; track.style.transition = '';
     track.classList.add('ok');
   }, 0);
 });
