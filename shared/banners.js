@@ -10,11 +10,12 @@ document.addEventListener('DOMContentLoaded', function () {
   function goods(no) { return S + '/goods/goods_view.php?goodsNo=' + no; }
   function acts(a, b) { return '<div class="acts"><a class="bt ' + (a || 'p') + '" href="' + EST + '">견적 요청하기</a>' + (b ? '<a class="bt" href="' + S + b[0] + '">' + b[1] + '</a>' : '') + '</div>'; }
   // 배너가 보이는 동안 ms 마다 다음으로. 직접 고르면 그 장면부터 다시 ms 를 센다. 링크에 마우스를 올렸거나 키보드 초점이 있을 때만 잠시 멈춘다
+  var mouse = matchMedia('(hover:hover) and (pointer:fine) and (min-width:901px)'); // 호버는 마우스를 쓰는 PC 화면에서만
   function rotate(el, n, ms, set) {
     var at = 0, t = 0, STEP = 250; set(0);
     if (!still) setInterval(function () {
       if (!el.classList.contains('on')) { t = 0; return; }
-      if (document.hidden || el.querySelector('a:hover, :focus-visible')) return;
+      if (document.hidden || el.querySelector(mouse.matches ? 'a:hover, :focus-visible' : ':focus-visible')) return;
       if ((t += STEP) >= ms) { t = 0; set(at = (at + 1) % n); }
     }, STEP);
     return function (i) { t = 0; set(at = i); };
@@ -81,7 +82,7 @@ document.addEventListener('DOMContentLoaded', function () {
       var pick = rotate(el, P.length, 5000, function (i) { load(i); load(i + 1); [].forEach.call(sl, function (s, k) { s.classList.toggle('on', k === i); }); pressed(pk, i); });
       pk.onclick = function (e) { var i = index(pk, e); if (i >= 0) pick(i); };
     } },
-    { name: '풀스크린 사진', el: document.getElementById('hero') },
+    { name: '풀스크린 사진', hero: true, el: document.getElementById('hero') },
     { name: '블루 스테이지', cls: 'b2', make: function (el) {
       var P = [
         [11012, 'ZGX Nano', 'HP ZGX Nano G1n AI Station', 'AI 슈퍼컴퓨터,<br>나노로 진화하다', '책상 위에 올려 두고 쓰는 AI 개발 장비.<br>구성부터 견적까지 함께 맞춰 드립니다.', 'AI Station'],
@@ -101,12 +102,46 @@ document.addEventListener('DOMContentLoaded', function () {
         '<a class="t g" style="--i:2" href="' + goods(11012) + '"><strong>HP ZGX Nano</strong><small>책상 위 AI Station</small><img src="' + CUT + '11012.png" alt=""></a>' +
         '<a class="t d" style="--i:3" href="' + S + '/maint/maint_intro.php"><img src="' + F + 'biz-sol.jpg" alt=""><strong>유지보수·기술 지원</strong><small>유지보수 계약 200건+</small></a>' +
         '<a class="t d" style="--i:4" href="' + S + '/demo/demo_intro.php"><img src="' + F + 'hero-demo.jpg" alt=""><strong>데모 장비 지원</strong><small>도입 전 실사용 테스트</small></a></div>';
+    } },
+    { name: '사진 + 이름표', cls: 'b10', hero: true, make: function (el) {
+      // 문구·아래 진행 줄은 풀스크린 사진(#hero) 그대로, 사진은 취급 제품이 보이는 것으로 바꾸고 이름표를 더한다 (이름표 모양은 .b8 과 같이 쓴다).
+      // [사진(assets/final, _tools/banner-photos.js 로 만듦), 이름표 [이름, 링크, 점의 가로 %, 세로 %]]. HP 인증은 우리 회사 인증 마크가 든 사진이라 그대로 둔다
+      var L = '/goods/goods_list.php?cateCd=', G = '/goods/goods_view.php?goodsNo=';
+      var T = [
+        ['tag-ws', [['워크스테이션', L + '018002', 59, 68], ['전문가용 모니터', L + '018010', 81, 44]]],
+        ['tag-office', [['모니터', L + '019015', 54.5, 54], ['비즈니스 노트북', L + '019014', 52.5, 81.5]]],
+        ['tag-server', [['서버', L + '021001', 45, 66], ['유지보수·기술 지원', '/maint/maint_intro.php', 66, 77]]],
+        ['tag-sol', [['방화벽', '/sol/sol_intro.php', 79, 45], ['HPE 랙서버', L + '021001', 56, 69]]],
+        ['tag-demo', [['HP ZGX Nano', G + '11012', 52, 74], ['HP Z8 Fury', G + '11234', 64, 44], ['HP ZGX Fury', G + '11282', 84, 50]]],
+        ['', []]
+      ];
+      el.innerHTML = '<div class="sl">' + document.getElementById('slides').innerHTML + '</div><div class="hnav"><div class="wr"><div class="htabs" role="group" aria-label="안내 고르기">' + document.getElementById('htabs').innerHTML + '</div></div></div>';
+      var sl = el.querySelector('.sl').children, tabs = el.querySelector('.htabs'), n = T.length, at = 0;
+      [].forEach.call(sl, function (s, i) {
+        var im = document.createElement('div'); im.className = 'im'; var ph = im.appendChild(s.querySelector('img'));
+        if (T[i][0]) { ph.removeAttribute('src'); ph.dataset.src = F + T[i][0] + '.jpg'; }
+        im.insertAdjacentHTML('beforeend', each(T[i][1], function (t) { return '<a href="' + S + t[1] + '" style="left:' + t[2] + '%;top:' + t[3] + '%"><span>' + t[0] + '</span></a>'; }));
+        s.appendChild(im); // 키보드로는 문구의 버튼 다음에 이름표로 간다
+      });
+      function load(i) { var im = sl[i % n].querySelector('img[data-src]'); if (im) { im.src = im.dataset.src; im.removeAttribute('data-src'); } }
+      function show(i) { at = (i + n) % n; load(at); [].forEach.call(sl, function (s, k) { s.classList.toggle('on', k === at); }); [].forEach.call(tabs.children, function (b, k) { b.setAttribute('aria-current', k === at); }); }
+      tabs.onclick = function (e) { var i = index(tabs, e); if (i >= 0) show(i); };
+      // 진행 줄이 다 차면 다음 장으로, 차기 시작할 때 다음 사진을 받는다
+      tabs.addEventListener('animationend', function () { show(at + 1); });
+      tabs.addEventListener('animationstart', function () { load(at + 1); });
+      var sx = 0, sy = 0;
+      el.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+      el.addEventListener('touchend', function (e) {
+        var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+        if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.5) show(at + (dx < 0 ? 1 : -1));
+      }, { passive: true });
+      show(0);
     } }
   ];
 
   LIST.forEach(function (b, i) {
     if (b.el) { track.appendChild(b.el); return; }
-    b.el = document.createElement('section'); b.el.className = 'bn ' + b.cls; b.el.setAttribute('aria-label', '배너 시안 ' + (i + 1) + ' ' + b.name); track.appendChild(b.el);
+    b.el = document.createElement('section'); b.el.className = (b.hero ? 'hero ' : 'bn ') + b.cls; b.el.setAttribute('aria-label', '배너 시안 ' + (i + 1) + ' ' + b.name); track.appendChild(b.el);
   });
   // 처음 볼 때 만들고, 바로 다음 배너만 미리 만들어 사진을 받아 둔다
   function ready(i) { var b = LIST[i]; if (b && b.make) { var f = b.make; b.make = null; f(b.el); } }
@@ -137,9 +172,9 @@ document.addEventListener('DOMContentLoaded', function () {
     go(b.classList.contains('no') ? [].indexOf.call(nos, b) : at + (b.classList.contains('nx') ? 1 : -1));
   };
   bar.onkeydown = function (e) { var d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); go(at + d); nos[at].focus(); } };
-  // 휴대폰에서 옆으로 밀기. 풀스크린 사진(#hero)은 안에서 주제를 넘기는 데 쓰므로 뺀다
+  // 휴대폰에서 옆으로 밀기. 풀스크린 사진(hero: true)은 안에서 주제를 넘기는 데 쓰므로 뺀다
   var x0 = null, y0 = 0;
-  track.addEventListener('touchstart', function (e) { x0 = LIST[at].el.id === 'hero' ? null : e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  track.addEventListener('touchstart', function (e) { x0 = LIST[at].hero ? null : e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
   track.addEventListener('touchend', function (e) {
     if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
     if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) go(at + (dx < 0 ? 1 : -1));
@@ -148,7 +183,7 @@ document.addEventListener('DOMContentLoaded', function () {
   addEventListener('resize', size); size();
   // 풀스크린 사진(#hero)의 내용은 이 뒤에 도는 final.html 스크립트가 채우므로, 그것이 끝난 다음 첫 배너를 연다
   setTimeout(function () {
-    var h = /^#banner-([1-8])$/.exec(location.hash);
+    var h = /^#banner-([1-9])$/.exec(location.hash);
     if (h && h[1] > 1) { track.style.transition = 'none'; go(h[1] - 1, true); void track.offsetWidth; track.style.transition = ''; } else go(0, true);
     track.classList.add('ok');
   }, 0);

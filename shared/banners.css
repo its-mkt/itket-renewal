@@ -1,4 +1,4 @@
-/* 최종 시안의 배너 비교용 (풀스크린 사진은 drafts/final.html 의 .hero, 나머지는 여기와 banners.js. .b2~.b9 는 만든 순서이고 화면 번호가 아니다).
+/* 최종 시안의 배너 비교용 (풀스크린 사진은 drafts/final.html 의 .hero, 나머지는 여기와 banners.js. .b2~.b10 은 만든 순서이고 화면 번호가 아니다).
    배너가 하나로 정해지면 고른 것만 drafts/final.html 로 옮기고 이 파일과 banners.js 는 지운다. 색은 docs/hp-brand-color.md 팔레트만 */
 /* --top: 배너 위에 겹치는 사이트 헤더 높이. 768 이하에서는 헤더가 겹치지 않고 자리를 차지한다 */
 #itk .hv{--top:90px;position:relative;overflow:clip;--e:cubic-bezier(.2,.7,.2,1)}
@@ -6,7 +6,7 @@
 #itk .hvt{touch-action:pan-y pinch-zoom;display:flex;transition:transform .8s cubic-bezier(.65,0,.2,1)}
 #itk .hvt>*,#itk .hvt>.hero{flex:0 0 100%;min-width:0;height:min(82svh,780px);min-height:680px}
 #itk .bn{position:relative;overflow:clip;isolation:isolate;color:#000}
-#itk .bn .in{position:relative;width:min(1390px,100% - 76px);height:100%;margin-inline:auto;padding-top:var(--top)}
+#itk .bn .in{position:relative;width:min(1280px,100% - 76px);height:100%;margin-inline:auto;padding-top:var(--top)}
 #itk .bn h2{font-size:58px;line-height:1.2;letter-spacing:-.04em}
 #itk .bn h2 :is(em,b,i){font-weight:inherit}
 #itk .bn .tx{font-size:18px;line-height:1.7;margin-top:18px}
@@ -14,13 +14,13 @@
 #itk .bn .bt{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border-radius:var(--r-btn);border:1px solid currentColor;font-size:16px;font-weight:700;transition:background-color .2s,color .2s,border-color .2s}
 #itk .bn .bt.p{background:#024ad8;border-color:#024ad8;color:#fff}
 #itk .bn .bt.w{background:#fff;border-color:#fff;color:#024ad8}
-#itk .bn .bt:hover{background:#000;border-color:#000;color:#fff}
-#itk :is(.b4,.b7) .bt:hover{background:#fff;border-color:#fff;color:#000}
-#itk .bn .bt.p:hover{background:#0e3191;border-color:#0e3191;color:#fff}
-#itk .bn .bt.w:hover{background:#c9e0fc;border-color:#c9e0fc;color:#0e3191}
+@media(hover:hover) and (pointer:fine) and (min-width:901px){#itk .bn .bt:hover{background:#000;border-color:#000;color:#fff}}
+@media(hover:hover) and (pointer:fine) and (min-width:901px){#itk :is(.b4,.b7) .bt:hover{background:#fff;border-color:#fff;color:#000}}
+@media(hover:hover) and (pointer:fine) and (min-width:901px){#itk .bn .bt.p:hover{background:#0e3191;border-color:#0e3191;color:#fff}}
+@media(hover:hover) and (pointer:fine) and (min-width:901px){#itk .bn .bt.w:hover{background:#c9e0fc;border-color:#c9e0fc;color:#0e3191}}
 /* 화살표가 붙는 버튼·링크 */
 #itk .bn .ar2::after{content:"";width:8px;height:8px;margin-left:12px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg);transition:transform .2s}
-#itk .bn .ar2:hover::after{transform:translateX(4px) rotate(45deg)}
+@media(hover:hover) and (pointer:fine) and (min-width:901px){#itk .bn .ar2:hover::after{transform:translateX(4px) rotate(45deg)}}
 /* 순서대로 늘어놓기 전에 풀스크린 사진이 잠깐 비치지 않게 */
 #itk .hvt:not(.ok){visibility:hidden}
 /* 보이지 않는 배너는 움직임을 멈춘다 */
@@ -30,12 +30,12 @@
 
 /* 배너 고르는 줄: 가운데 정렬 (오른쪽 끝은 사이트 퀵메뉴가 덮는다) */
 #itk .hvbar{border-bottom:1px solid #e3e3e3;background:#fff}
-#itk .hvbar .in{display:flex;align-items:center;gap:20px;width:min(1390px,100% - 76px);min-height:60px;margin-inline:auto;justify-content:center}
+#itk .hvbar .in{display:flex;align-items:center;gap:20px;width:min(1280px,100% - 76px);min-height:60px;margin-inline:auto;justify-content:center}
 #itk .hvbar p{font-size:15px;color:#666}
 #itk .hvbar p b{margin-left:10px;color:#000}
 #itk .hvbar div div{display:flex;gap:4px}
 #itk .hvbar button{display:grid;place-items:center;min-width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;font-size:15px;font-weight:600;color:#666;transition:background-color .2s,color .2s}
-#itk .hvbar button:hover{background:#f0f0f0;color:#000}
+@media(hover:hover) and (pointer:fine) and (min-width:901px){#itk .hvbar button:hover{background:#f0f0f0;color:#000}}
 #itk .hvbar button[aria-current=true]{background:#000;color:#fff}
 #itk .hvbar .ar::before{content:"";width:9px;height:9px;border:solid currentColor;border-width:0 0 2px 2px;transform:translateX(2px) rotate(45deg)}
 #itk .hvbar .ar.nx::before{transform:translateX(-2px) rotate(-135deg)}
@@ -55,11 +55,11 @@
 #itk .b2.on .one.cur .cp>:nth-child(2){animation-delay:.06s}#itk .b2.on .one.cur .cp>:nth-child(3){animation-delay:.12s}#itk .b2.on .one.cur .cp>:nth-child(4){animation-delay:.18s}
 #itk .b2 .acts{align-items:center;gap:28px}
 #itk .b2 .ln{display:inline-flex;align-items:center;min-height:52px;font-size:16px;font-weight:700}
-#itk .b2 .ln:hover{text-decoration:underline;text-underline-offset:6px}
+@media(hover:hover) and (pointer:fine) and (min-width:901px){#itk .b2 .ln:hover{text-decoration:underline;text-underline-offset:6px}}
 /* 제품 고르기: 제품 사진이 든 카드. 고른 카드만 흰 판으로 떠오른다 */
 #itk .b2 .pk{position:absolute;left:0;bottom:28px;display:flex;gap:10px}
 #itk .b2 .pk button{display:flex;align-items:center;gap:14px;min-width:200px;min-height:76px;padding:8px 20px 8px 12px;border-radius:var(--r-card);background:#0e3191;text-align:left;color:#fff;transition:background-color .25s,color .25s,transform .25s}
-#itk .b2 .pk button:hover{background:#0a1d4e}
+@media(hover:hover) and (pointer:fine) and (min-width:901px){#itk .b2 .pk button:hover{background:#0a1d4e}}
 #itk .b2 .pk button[aria-pressed=true]{background:#fff;color:#000;transform:translateY(-6px)}
 #itk .b2 .pk img{width:56px;height:52px;object-fit:contain}
 #itk .b2 .pk span{font-size:13px;line-height:1.45}
@@ -78,8 +78,10 @@
    496: 배너에서 제목·버튼·이름표가 쓰는 높이, .42: 가장 큰 제품의 비율 */
 #itk .b3 .line img{width:auto;height:auto;max-width:100%;max-height:calc((var(--h) - 496px)*var(--p)/.42)}
 #itk .b3 .line span{position:absolute;left:50%;bottom:calc(100% + 10px);padding:6px 14px;border-radius:var(--r-tag);background:#000;color:#fff;font-size:13px;font-weight:600;white-space:nowrap;opacity:0;transform:translate(-50%,8px);transition:opacity .2s,transform .2s}
-#itk .b3 .line a:hover,#itk .b3 .line a:focus-visible{transform:translateY(-10px)}
-#itk .b3 .line a:hover span,#itk .b3 .line a:focus-visible span{opacity:1;transform:translate(-50%,0)}
+#itk .b3 .line a:focus-visible{transform:translateY(-10px)}
+@media(hover:hover) and (pointer:fine) and (min-width:901px){#itk .b3 .line a:hover{transform:translateY(-10px)}}
+#itk .b3 .line a:focus-visible span{opacity:1;transform:translate(-50%,0)}
+@media(hover:hover) and (pointer:fine) and (min-width:901px){#itk .b3 .line a:hover span{opacity:1;transform:translate(-50%,0)}}
 #itk .b3.on .line a{animation:bnUp .8s var(--e) calc(var(--i)*70ms) backwards}
 
 /* .b4 펼침 패널 */
@@ -88,7 +90,7 @@
 #itk .b4 .pn+.pn{border-left:1px solid rgba(255,255,255,.28)}
 #itk .b4 .pn.cur{flex-grow:6.5;cursor:default}
 #itk .b4 .pn>img{position:absolute;top:0;left:50%;width:72vw;max-width:none;height:100%;object-fit:cover;transform:translateX(-50%);filter:brightness(.55) saturate(.5);transition:filter .5s}
-#itk .b4 .pn:hover>img{filter:brightness(.8)}
+@media(hover:hover) and (pointer:fine) and (min-width:901px){#itk .b4 .pn:hover>img{filter:brightness(.8)}}
 #itk .b4 .pn.cur>img{filter:none}
 #itk .b4 .pn::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.86),rgba(0,0,0,.25) 55%,rgba(0,0,0,.45));pointer-events:none}
 #itk .b4 .tb{position:absolute;z-index:2;inset:0;display:flex;align-items:center;justify-content:center;width:100%;padding:0 8px;border:0;background:none;font-size:18px;font-weight:700;color:#fff;transition:opacity .25s}
@@ -125,9 +127,9 @@
 #itk .b9 .pk{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
 /* 창이 좁으면 오른쪽 끝을 사이트 퀵메뉴가 덮으므로 그만큼 비운다 */
 @media(max-width:1599px){#itk .b9 .pk{padding-right:80px}}
-@media(min-width:901px){#itk .b9 .wr{width:min(1390px,100% - 76px)}}
+@media(min-width:901px){#itk .b9 .wr{width:min(1280px,100% - 76px)}}
 #itk .b9 .pk button{display:flex;align-items:center;gap:10px;min-width:0;min-height:76px;padding:8px 10px;border-radius:var(--r-card);background:rgba(255,255,255,.2);backdrop-filter:blur(16px) brightness(.75);text-align:left;color:#fff;transition:background-color .25s,color .25s,transform .25s}
-#itk .b9 .pk button:hover{background:rgba(255,255,255,.34)}
+@media(hover:hover) and (pointer:fine) and (min-width:901px){#itk .b9 .pk button:hover{background:rgba(255,255,255,.34)}}
 #itk .b9 .pk button[aria-pressed=true]{background:#fff;color:#000;transform:translateY(-6px)}
 #itk .b9 .pk img{flex:none;width:54px;height:54px;padding:3px;object-fit:contain}
 #itk .b9 .pk span{font-size:13px;line-height:1.45;white-space:nowrap}
@@ -139,7 +141,7 @@
 #itk .b7 .in{display:grid;grid-template-columns:2.1fr 1fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr));gap:14px;padding-block:calc(var(--top) + 18px) 20px}
 #itk .b7 .t{position:relative;display:flex;flex-direction:column;overflow:hidden;min-width:0;padding:24px;border-radius:var(--r-panel);background:#fff;isolation:isolate}
 #itk .b7 a.t{transition:transform .3s var(--e)}
-#itk .b7 a.t:hover{transform:translateY(-4px)}
+@media(hover:hover) and (pointer:fine) and (min-width:901px){#itk .b7 a.t:hover{transform:translateY(-4px)}}
 #itk .b7 .t>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
 #itk .b7 .t>strong{font-size:21px;line-height:1.35;letter-spacing:-.02em}
 #itk .b7 .t>small{margin-top:4px;font-size:14px;color:#454545}
@@ -160,21 +162,22 @@
 
 /* .b8 우리 회사 공간: 왼쪽 문구, 오른쪽 끝까지 닿는 큰 사진. 사진 속 이름표는 사진 비율(1600x952)에 맞춘 .im 위에 % 로 놓아 잘려도 장비를 따라간다 */
 #itk .b8{--tw:min(520px,37vw);background:var(--soft)}
-#itk .b8 .bt:not(.p):not(:hover){background:#fff}
-#itk .b8 .rm{position:absolute;top:calc(var(--top) + 24px);bottom:24px;right:0;left:calc((100% - min(1390px,100% - 76px))/2 + var(--tw));overflow:hidden;border-radius:var(--r-panel) 0 0 var(--r-panel);container-type:size;background:#e4eefa}
+#itk .b8 .bt:not(.p){background:#fff}
+@media(hover:hover) and (pointer:fine) and (min-width:901px){#itk .b8 .bt:not(.p):hover{background:#000}}
+#itk .b8 .rm{position:absolute;top:calc(var(--top) + 24px);bottom:24px;right:0;left:calc((100% - min(1280px,100% - 76px))/2 + var(--tw));overflow:hidden;border-radius:var(--r-panel) 0 0 var(--r-panel);container-type:size;background:#e4eefa}
 #itk .b8 .sc{position:absolute;inset:0;overflow:hidden;opacity:0;visibility:hidden;transition:opacity .8s,visibility .8s}
 #itk .b8 .sc.cur{opacity:1;visibility:visible}
 #itk .b8 .im{position:absolute;left:50%;top:50%;width:max(100cqw,168.1cqh);aspect-ratio:1600/952;transform:translate(-50%,-50%)}
 #itk .b8 .im img{width:100%;height:100%;transform:scale(1.06);transition:transform 4.8s linear}
 #itk .b8 .cur .im img{transform:none}
 /* 이름표: 장비 위 점 → 가는 선 → 이름. 점이 left·top 자리에 온다 */
-#itk .b8 .im a{position:absolute;display:flex;flex-direction:column;align-items:center;color:#fff;font-size:15px;font-weight:600;white-space:nowrap;transform:translate(-50%,calc(-100% + 6px))}
-#itk .b8 .im span{display:flex;align-items:center;min-height:42px;padding:0 16px;border-radius:var(--r-tag);background:#024ad8;box-shadow:0 6px 18px rgba(0,0,0,.3);transition:background-color .2s,color .2s}
-#itk .b8 .im span::after{content:"";width:7px;height:7px;margin-left:10px;border:solid currentColor;border-width:1.5px 1.5px 0 0;transform:rotate(45deg);transition:transform .2s}
-#itk .b8 .im a::before{content:"";order:1;width:2px;height:30px;background:#fff;box-shadow:0 0 4px rgba(0,0,0,.5)}
-#itk .b8 .im a::after{content:"";order:2;width:14px;height:14px;border:3px solid #fff;border-radius:50%;background:#024ad8;box-shadow:0 0 0 6px rgba(255,255,255,.4),0 0 12px 6px rgba(0,0,0,.4)}
-#itk .b8 .im a:hover span{background:#fff;color:#024ad8}
-#itk .b8 .im a:hover span::after{transform:translateX(3px) rotate(45deg)}
+#itk :is(.b8,.b10) .im a{position:absolute;display:flex;flex-direction:column;align-items:center;color:#fff;font-size:15px;font-weight:600;white-space:nowrap;transform:translate(-50%,calc(-100% + 6px))}
+#itk :is(.b8,.b10) .im span{display:flex;align-items:center;min-height:42px;padding:0 16px;border-radius:var(--r-tag);background:#024ad8;box-shadow:0 6px 18px rgba(0,0,0,.3);transition:background-color .2s,color .2s}
+#itk :is(.b8,.b10) .im span::after{content:"";width:7px;height:7px;margin-left:10px;border:solid currentColor;border-width:1.5px 1.5px 0 0;transform:rotate(45deg);transition:transform .2s}
+#itk :is(.b8,.b10) .im a::before{content:"";order:1;width:2px;height:30px;background:#fff;box-shadow:0 0 4px rgba(0,0,0,.5)}
+#itk :is(.b8,.b10) .im a::after{content:"";order:2;width:14px;height:14px;border:3px solid #fff;border-radius:50%;background:#024ad8;box-shadow:0 0 0 6px rgba(255,255,255,.4),0 0 12px 6px rgba(0,0,0,.4)}
+@media(hover:hover) and (pointer:fine) and (min-width:901px){#itk :is(.b8,.b10) .im a:hover span{background:#fff;color:#024ad8}}
+@media(hover:hover) and (pointer:fine) and (min-width:901px){#itk :is(.b8,.b10) .im a:hover span::after{transform:translateX(3px) rotate(45deg)}}
 #itk .b8 .in{display:flex;flex-direction:column;padding-block:calc(var(--top) + 24px) 24px;pointer-events:none}
 #itk .b8 .in>*{width:calc(var(--tw) - 56px);pointer-events:auto}
 #itk .b8 .cps{display:grid;margin-top:auto}
@@ -188,11 +191,50 @@
 #itk .b8 .pk button{flex:1 1 0;min-width:0;font-size:15px;font-weight:600;color:#666;white-space:nowrap;transition:color .2s,flex-grow .45s var(--e)}
 #itk .b8 .pk button[aria-pressed=true]{flex-grow:1.9}
 #itk .b8 .pk img{width:100%;height:calc((100cqw - 4*var(--g))/5.9);margin-bottom:10px;border-radius:var(--r-card);object-fit:cover;opacity:.55;transition:opacity .2s}
-#itk .b8 .pk button:hover,#itk .b8 .pk button[aria-pressed=true]{color:#000}
-#itk .b8 .pk button:hover img{opacity:1}
+#itk .b8 .pk button[aria-pressed=true]{color:#000}
+@media(hover:hover) and (pointer:fine) and (min-width:901px){#itk .b8 .pk button:hover{color:#000}}
+@media(hover:hover) and (pointer:fine) and (min-width:901px){#itk .b8 .pk button:hover img{opacity:1}}
 #itk .b8 .pk button[aria-pressed=true] img{opacity:1;outline:3px solid #024ad8;outline-offset:-3px}
 
+/* .b10 풀스크린 사진 + 이름표: .hero 모양 그대로에 .b8 의 이름표. 사진을 원본 비율(2000x950)의 .im 에 넣어 잘려도 이름표가 장비를 따라간다.
+   --x: 사진이 화면보다 넓을 때 어디를 보일지 (0 왼쪽 끝, 1 오른쪽 끝) */
+#itk .b10 .slide1{--x:.5;overflow:hidden;container-type:size}
+#itk .b10 .im{--w:max(100cqw,210.53cqh);position:absolute;left:calc((100cqw - var(--w))*var(--x));top:50%;width:var(--w);aspect-ratio:2000/950;transform:translateY(-50%)}
+/* 글을 읽기 쉽게 덮는 어두운 막은 사진과 이름표 사이에 온다 */
+#itk .b10 .slide1::before{content:none}
+#itk .b10 .im::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(0,0,0,.78),rgba(0,0,0,.5) 45%,rgba(0,0,0,.08) 80%),linear-gradient(0deg,rgba(0,0,0,.6),transparent 34%)}
+#itk .b10 .im a{z-index:2}
+#itk .b10 .slide1 .wr{pointer-events:none}
+#itk .b10 .slide1 .wr>*{pointer-events:auto}
+#itk .b10 .slide1 .wr{z-index:2}
+/* 이름표: 뒤 사진이 비치는 흰 반투명 유리에 흰 글자. 뒤가 밝으면 글자가 안 읽히므로 이름 칸이 사진의 어두운 곳에 오게 점 자리를 잡는다 (banners.js 의 T).
+   파란 '견적 요청하기' 버튼과 다투지 않게 칸의 파란색은 마우스를 올렸을 때만 */
+#itk .b10 .im span{min-height:44px;padding:0 17px 0 20px;border:1px solid rgba(255,255,255,.7);border-radius:99px;background:rgba(255,255,255,.25);backdrop-filter:blur(10px) saturate(1.4);box-shadow:0 8px 24px rgba(0,0,0,.3);font-size:16px;font-weight:600;color:#fff;transition:background-color .25s,border-color .25s}
+#itk .b10 .im span::after{width:7px;height:7px;margin-left:10px;border-width:2px 2px 0 0}
+#itk .b10 .im a::before{width:2px;height:34px;background:#fff;box-shadow:0 0 6px rgba(0,0,0,.5)}
+#itk .b10 .im a::after{width:18px;height:18px;border:4px solid #fff;background:#024ad8;animation:tagDot 2.4s ease-out infinite}
+@keyframes tagDot{0%{box-shadow:0 0 0 0 rgba(255,255,255,.75),0 0 14px 4px rgba(0,0,0,.45)}70%,100%{box-shadow:0 0 0 18px rgba(255,255,255,0),0 0 14px 4px rgba(0,0,0,.45)}}
+/* 사진이 바뀐 뒤 이름표가 차례로 나타난다. 투명도는 a 에 걸지 않고 칸·선·점에 따로 건다
+   (a 에 걸면 그동안 칸의 backdrop-filter 가 사진을 못 봐서 하얗게 떴다가 끝나는 순간 어두워진다) */
+#itk .b10 .on .im a{--d:.45s;animation:tagUp .55s var(--e) var(--d) backwards}
+#itk .b10 .on .im a span{animation:tagIn .55s var(--e) var(--d) backwards}
+#itk .b10 .on .im a::before{animation:tagIn .55s var(--e) var(--d) backwards}
+#itk .b10 .on .im a::after{animation:tagIn .55s var(--e) var(--d) backwards,tagDot 2.4s ease-out var(--d) infinite}
+#itk .b10 .on .im a:nth-of-type(2){--d:.6s}
+#itk .b10 .on .im a:nth-of-type(3){--d:.75s}
+@keyframes tagUp{from{translate:0 10px}}
+@keyframes tagIn{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){#itk .b10 .im :is(a,span),#itk .b10 .im a::before,#itk .b10 .im a::after{animation:none!important}}
+@media(hover:hover) and (pointer:fine) and (min-width:901px){#itk .b10 .im a:hover span{background:#024ad8;border-color:#024ad8;color:#fff}}
+@media(hover:hover) and (pointer:fine) and (min-width:901px){#itk .b10 .on .im a:hover::after{animation-play-state:paused}}
+/* 이름표에 마우스나 키보드 초점이 있으면 넘김을 멈춘다 */
+@media(hover:hover) and (pointer:fine) and (min-width:901px){#itk .b10:has(.im a:hover) .htabs i{animation-play-state:paused!important}}
+
 @media(max-width:1240px){
+#itk .b10 .slide1{--x:.7}
+#itk .b10 .slide1:nth-child(2){--x:.55}
+#itk .b10 .slide1:nth-child(3){--x:.4}
+#itk .b10 .slide1:nth-child(4){--x:.5}
 #itk .bn h2,#itk .b5 h2{font-size:46px}
 #itk .b9 .pk button{flex-direction:column;justify-content:center;gap:4px;padding:8px 4px}
 #itk .b9 .pk img{height:42px;padding:3px}
@@ -204,6 +246,15 @@
 #itk .b4 h2,#itk .b7 .m h2{font-size:38px}
 #itk .b4 .tb{font-size:15px}
 #itk .b7 .n b{font-size:50px}
+}
+/* 문구와 이름표가 나란히 서기에 가장 좁은 폭: 제목을 줄이고, 버튼에 닿는 HP ZGX Nano 이름표는 뺀다 */
+@media(min-width:901px) and (max-width:1023px){
+#itk .b10 .slide1 h2{font-size:42px}
+#itk .b10 .slide1:nth-child(1){--x:.65}
+#itk .b10 .slide1:nth-child(2){--x:.5}
+#itk .b10 .slide1:nth-child(4){--x:.6}
+#itk .b10 .slide1:nth-child(5){--x:.72}
+#itk .b10 .slide1:nth-child(5) .im a:first-of-type{display:none}
 }
 @media(max-width:900px){
 #itk .hvt>*,#itk .hvt>.hero{height:600px;min-height:0}
@@ -252,10 +303,20 @@
 #itk .b9 .pk button[aria-pressed=true]{transform:none}
 #itk .b9 .pk img{width:44px;height:28px;padding:2px}
 #itk .b9 .pk b{font-size:13px}
+/* 문구가 아래로 내려오므로 사진은 위쪽에 두고 아래를 검게 흐린다 */
+#itk .b10 .slide1:nth-child(n){--x:.85}
+#itk .b10 .slide1:is(:nth-child(2),:nth-child(3),:nth-child(6)){--x:.62}
+#itk .b10 .slide1:nth-child(4){--x:.75}
+#itk .b10 .im{--w:max(100cqw,126cqh);top:-30px;transform:none;overflow:clip}
+#itk .b10 .im::before{background:linear-gradient(0deg,#111,rgba(17,17,17,.55) 45%,rgba(17,17,17,.1))}
 #itk .b8 .rm{top:var(--top);left:0;bottom:auto;height:252px;border-radius:0}
-#itk .b8 .im a{font-size:13px}
-#itk .b8 .im span{min-height:36px;padding:0 12px}
-#itk .b8 .im a::before{height:18px}
+#itk :is(.b8,.b10) .im a{font-size:13px}
+#itk :is(.b8,.b10) .im span{min-height:36px;padding:0 12px}
+#itk :is(.b8,.b10) .im a::before{height:18px}
+#itk .b10 .im span{min-height:38px;padding:0 11px 0 13px;font-size:14px}
+#itk .b10 .im span::after{width:6px;height:6px;margin-left:7px}
+#itk .b10 .im a::before{height:20px}
+#itk .b10 .im a::after{width:16px;height:16px}
 #itk .b8 .cps{margin-top:0}
 #itk .b8 .tx{margin-top:12px}
 #itk .b8 .in{padding-block:calc(var(--top) + 276px) 0}
@@ -286,7 +347,7 @@
 #itk .b8 .in{padding-top:calc(var(--top) + 298px)}
 }
 @media(max-width:768px){#itk .hv{--top:0px}}
-/* 좁은 화면: 번호 8개가 다 들어가지 않으므로 이전·다음과 "3 / 8" 만 */
+/* 좁은 화면: 번호 9개가 다 들어가지 않으므로 이전·다음과 "3 / 9" 만 */
 @media(max-width:720px){
 #itk .hvbar .no{display:none}
 #itk .hvbar .in{gap:8px}
@@ -297,4 +358,20 @@
 #itk .b3 .line{display:grid;grid-template-columns:repeat(3,1fr);justify-items:center;gap:18px 14px;bottom:30px}
 #itk .b3 .line a:nth-child(7){display:none}
 #itk .b3 .line img{max-height:min(calc(var(--h)*var(--p)),135px)}
+}
+/* 휴대폰을 가로로 눕혔을 때: 화면 높이가 400px 안팎이라 글과 버튼을 위로 올려 첫 화면에 보이게 */
+@media(max-width:960px) and (max-height:500px) and (orientation:landscape){
+#itk .hvt .slide1 .wr{justify-content:flex-start;padding-top:calc(var(--top) + 24px)}
+#itk .b4 .bd{top:24px;bottom:auto}
+#itk .b10 .slide1:nth-child(n){--x:.9}
+#itk .b10 .slide1:is(:nth-child(2),:nth-child(3),:nth-child(6)){--x:.5}
+#itk .b10 .slide1:nth-child(2){--x:.25}
+#itk .b10 .slide1:nth-child(4){--x:.7}
+#itk .b10 .im{--w:max(100cqw,210.53cqh);top:0}
+#itk .b10 .im::before{background:linear-gradient(90deg,rgba(0,0,0,.78),rgba(0,0,0,.5) 45%,rgba(0,0,0,.08) 80%)}
+#itk .b8 .rm{top:var(--top);left:50%;bottom:auto;height:400px;border-radius:var(--r-panel) 0 0 var(--r-panel)}
+#itk .b8 .in{padding-top:calc(var(--top) + 24px)}
+#itk .b8 .cps,#itk .b8 .acts{width:calc(50% - 24px)}
+#itk .b8 .im{transform:translate(-50%,-50%)}
+#itk .b8 .pk{position:absolute;right:76px;bottom:14px;width:44%;margin-top:0}
 }
