@@ -35,26 +35,37 @@ window.ITKMotion = function () {
   (function () {
     var board = $('.qboard'); if (!board) return;
     enter(board, board, { y: up });
-    // 누적·한 달·상태별 건수가 0 부터 함께 오른다 (모두 2.5초). 앞의 절반은 빠르게, 마지막 6건은 점점 느리게 한 건씩. 도중에 실시간 연동이 값을 바꾸면 새 값을 목표로 이어서 오른다
+    // 누적·한 달·상태별 건수가 0 부터 함께 오른다 (누적·한 달 2.5초, 상태별 1초). 도중에 실시간 연동이 값을 바꾸면 새 값을 목표로 이어서 오른다
     var end = [], last = [], tick = { v: 0 };
     function nums() { return [$('#qall'), $('#qtotal')].concat($$('#qflow b')); }
-    function at(n) { // tick.v 초에 보일 숫자
+    function big(n) { // 누적: 천의 자리는 1.75초, 백은 2초, 십은 2.25초, 일은 2.5초까지 완성
+      var t = tick.v, th = Math.floor(n / 1000) * 1000, stop = [th, Math.floor(n / 100) * 100, Math.floor(n / 10) * 10, n];
+      if (t < 1.75) { // 끝 속도를 다음 구간(백의 자리)과 맞춰 멈칫하지 않게 한다
+        var a = t / 1.75, k = Math.min(1, (stop[1] - th) * 7 / th);
+        return Math.round(th * (k * a + (1 - k) * (1 - Math.pow(1 - a, 3))));
+      }
+      var i = Math.min(2, Math.floor((t - 1.75) / .25)), p = Math.min(1, (t - 1.75 - i * .25) / .25);
+      return Math.round(stop[i] + (stop[i + 1] - stop[i]) * p);
+    }
+    function at(n) { // tick.v 초에 보일 숫자. 마지막 6건은 점점 느리게 한 건씩
+      if (n >= 1000) return big(n);
       var tail = Math.min(6, Math.floor(n / 2)), a = Math.min(tick.v / 1.4, 1), q = Math.min(Math.max((tick.v - 1.25) / 1.25, 0), 1);
       return Math.round((n - tail) * (1 - Math.pow(1 - a, 4))) + tail - Math.ceil(tail * Math.pow(1 - q, 1.5));
     }
     function count() {
       nums().forEach(function (el, i) {
         if (el.textContent !== last[i]) end[i] = parseInt(el.textContent.replace(/\D/g, ''), 10) || 0;
-        var t = at(end[i]).toLocaleString('ko-KR') + (i < 2 ? '건' : ''); if (t !== el.textContent) el.textContent = t; last[i] = t;
+        var t = (i < 2 ? at(end[i]) : Math.round(end[i] * (1 - Math.pow(1 - Math.min(tick.v, 1), 2)))).toLocaleString('ko-KR') + (i < 2 ? '건' : ''); if (t !== el.textContent) el.textContent = t; last[i] = t;
       });
     }
     count();
-    // 시작하기 전에 실시간 값이 먼저 와도 0 으로 둔다
+    // 시작 전이나 오르는 도중에 실시간 값이 와도 완성된 숫자가 번쩍 보이지 않게 한다
     var early = new MutationObserver(count); early.observe($('.qside'), { childList: true, subtree: true, characterData: true });
-    ScrollTrigger.create({ trigger: board, start: 'top 68%', once: true, onEnter: function () { early.disconnect(); gsap.to(tick, { v: 2.5, duration: 2.5, ease: 'none', onUpdate: count }); } });
-    enter(board, $$('#qbar i'), { opacity: 1, scaleX: 0, transformOrigin: 'left center', duration: .7, ease: 'power2.inOut', stagger: .3, delay: .2 }, 'top 78%');
-    enter(board, $$('#qflow li'), { x: -18, duration: .6, stagger: .22, delay: .35 }, 'top 78%');
-    enter(board, $$('#qflow i'), { scale: 0, duration: .5, ease: 'back.out(3)', stagger: .22, delay: .6 }, 'top 78%');
+    ScrollTrigger.create({ trigger: board, start: 'top 68%', once: true, onEnter: function () { gsap.to(tick, { v: 2.5, duration: 2.5, ease: 'none', onUpdate: count, onComplete: function () { early.disconnect(); } }); } });
+    // 막대는 색마다 따로 늘리면 이어지는 곳에서 멈칫하므로 통째로 왼쪽부터 드러낸다 (실시간 값이 와서 안쪽을 다시 그려도 끊기지 않는다)
+    gsap.fromTo($('#qbar'), { clipPath: 'inset(0% 100% 0% 0% round 4px)' }, { clipPath: 'inset(0% 0% 0% 0% round 4px)', duration: 1.75, ease: 'power2.out', clearProps: 'clipPath', scrollTrigger: { trigger: board, start: 'top 68%', once: true } });
+    enter(board, $$('#qflow li'), { x: -18, duration: .5, stagger: .1 }, 'top 68%');
+    enter(board, $$('#qflow i'), { scale: 0, duration: .5, ease: 'back.out(3)', stagger: .1, delay: .15 }, 'top 68%');
     enter(board, $$('#quotes a'), { x: 24, duration: .6, stagger: function (i) { return Math.min(i, 8) * .06; }, delay: .25 }, 'top 78%');
   })();
 
