@@ -1,7 +1,7 @@
 // 최종 시안(drafts/final.html)을 고도몰 스킨 파일로 만든다. 기존 메인(main/index.html)은 건드리지 않는 별도 페이지.
 //   사용: node _tools/build-skin.js <스킨 폴더>   예: node _tools/build-skin.js ../itket.com/skin/front
 //   결과: main/renewal.html + _dbook/renewal/  → 주소 /main/html.php?htmid=main/renewal.html
-// 상품·견적·사례는 시안에 담긴 수집 시점 값 그대로다 (고도몰 데이터 연결은 별도 작업).
+// 상품·사례는 시안에 담긴 수집 시점 값 그대로다 (고도몰 데이터 연결은 별도 작업). 견적 현황은 스킨에서 운영 견적 목록을 읽어 1분마다 바뀐다.
 const fs = require('fs');
 const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
@@ -21,12 +21,17 @@ const css = page.match(/<link rel="stylesheet" href="shared\/base\.css">\n<style
 const body = page.match(/<div id="itk" class="itk-final">([\s\S]*?)<\/div>\n<script src="shared\/data\.js">/)[1];
 const script = page.match(/<script>(document\.addEventListener\('DOMContentLoaded', function \(\) \{[\s\S]*?\}\);)<\/script>/)[1];
 
+const LIB = 'assets/www.itket.com/data/skin/front/designbook_air_RES/_dbook/js/lib/';
 const files = {
   'renewal.css': read('shared/base.css') + css + read('shared/banners.css'),
   'data.js': js(read('shared/data.js'), '"'),
   'shop.js': read('shared/shop.js'),
   'banners.js': js(read('shared/banners.js'), "'"),
   'final.js': js(script, "'"),
+  'motion.js': read('shared/motion.js'),
+  // 운영 스킨의 GSAP 파일. 테스트 스킨에 없을 수 있어 함께 넣는다
+  'gsap.min.js': read(LIB + 'gsap.min.js'),
+  'ScrollTrigger.min.js': read(LIB + 'ScrollTrigger.min.js'),
 };
 fs.rmSync(DIR, { recursive: true, force: true });
 fs.mkdirSync(DIR, { recursive: true });
@@ -45,10 +50,10 @@ copy('assets/products', (n) => all.includes(`products/${n}`));
 copy('assets/products/cut', (n) => new RegExp(`\\b${n.replace(/\.png$/, '')}\\b`).test(files['banners.js']));
 
 const v = new Date().toISOString().replace(/\D/g, '').slice(2, 12);
-const html = live(body).replace(/(src|href)="assets\//g, `$1="${SKIN}assets/`).replace(/<script src="shared\/banners\.js"><\/script>/, `<script src="${SKIN}banners.js?v=${v}"></script>`);
+const html = live(body).replace(/<script defer src="[^"]*?([\w.]+\.js)"><\/script>/g, `<script defer src="${SKIN}$1?v=${v}"></script>`).replace(/(src|href)="assets\//g, `$1="${SKIN}assets/`).replace(/<script src="shared\/banners\.js"><\/script>/, `<script src="${SKIN}banners.js?v=${v}"></script>`);
 if (/"shared\/|"assets\//.test(html)) throw new Error('바꾸지 못한 경로가 남음');
 fs.writeFileSync(path.join(out, 'main/renewal.html'), `{*** 메인 리뉴얼 시안 (확인용) | main/html.php?htmid=main/renewal.html ***}
-{* its-mkt/itket-renewal 의 _tools/build-skin.js 가 만든 파일. 직접 고치지 않는다. 상품·견적·사례는 수집 시점의 고정 값 *}
+{* its-mkt/itket-renewal 의 _tools/build-skin.js 가 만든 파일. 직접 고치지 않는다. 상품·사례는 수집 시점의 고정 값, 견적 현황은 운영 목록을 읽는다 *}
 { # header }
 <meta name="robots" content="noindex, nofollow">
 <link type="text/css" rel="stylesheet" href="../_dbook/css/main.css" />
