@@ -13,7 +13,7 @@ https://www.itket.com/ 메인 페이지의 정적 클론 (2026-12-11 수집). �
 - 최종 시안의 스크롤 움직임: `shared/motion.js` (GSAP·ScrollTrigger 3.11.3, 운영 스킨 파일 그대로). GSAP 를 못 불러오면 기존 등장 효과, "동작 줄이기"면 움직임 없음. 화면 고정(pin)은 쓰지 않고, 스크롤을 따라 움직이는 효과는 901px 이상에서만
 - 시안 공용: `shared/`(전환 버튼·견적요청·데이터), 데이터 갱신 `node _tools/designs-data.js` (시안 2 상품 줄은 `node _tools/shelf-data.js`)
 - 로컬 확인: `start-local.cmd` 더블클릭 (서버를 켜고 브라우저를 엶) 또는
-- 직접 실행: `npx http-server . -p 7000 -c-1` → http://localhost:7000/
+- 직접 실행: `node _tools/serve.js` → http://localhost:7000/ (견적 현황만 운영 목록을 읽어 실시간으로 바뀐다. `npx http-server` 로 켜면 저장된 숫자가 나온다)
 
 ## 구조
 - `index.html`, `design-2~8.html` — 리뉴얼 시안
