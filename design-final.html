@@ -372,28 +372,35 @@
 #itk .card.case .pic img{object-fit:cover;object-position:top;padding:0}
 #itk .card.case .nm{-webkit-line-clamp:4;height:auto}
 #itk .card.case .sm{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;margin-top:4px;font-size:14px;line-height:1.5;color:var(--sub);word-break:keep-all}
-#itk .lead{display:flex;flex-direction:column;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:var(--r-card)}
+#itk .lead{display:flex;flex-direction:column;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:var(--r-card);color:inherit;transition:border-color .22s ease,box-shadow .22s ease}
 #itk .lead .ph{display:block;aspect-ratio:4/3;overflow:hidden;background:#e6e6e6}
 #itk .lead img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .5s}
 #itk .lead .tx{display:flex;flex-direction:column;align-items:flex-start;min-width:0;padding:24px}
-#itk .swap .ph img,#itk .swap .tx{animation:swap .35s var(--ease)}
+#itk .lead .ph .in{position:relative;z-index:1;animation:show .25s ease-out,settle .6s var(--ease)}
+#itk .swap .tx>*{animation:show .25s ease-out backwards,rise .35s var(--ease) backwards}
+#itk .swap .tx>:nth-child(1){animation-delay:.04s}
+#itk .swap .tx>:nth-child(2){animation-delay:.08s}
+#itk .swap .tx>:nth-child(3){animation-delay:.12s}
+@keyframes show{from{opacity:0}}
+@keyframes settle{from{transform:scale(1.08)}}
+@keyframes rise{from{transform:translateY(12px)}}
 @keyframes swap{from{opacity:0;transform:translateY(8px)}}
 #itk .meta{display:flex;align-items:center;gap:8px;height:24px;font-size:14px;line-height:24px;color:var(--gray);font-variant-numeric:tabular-nums}
 #itk .meta b{padding:0 8px;border-radius:var(--r-tag);background:#e4eefa;color:var(--blue);font-size:12px;font-weight:700}
-#itk .lead p{max-width:640px;margin:16px 0 20px;font-size:16px;line-height:1.7;color:var(--sub);word-break:keep-all;text-wrap:balance}
-#itk .lead h3{max-width:640px;margin-top:12px;font-size:20px;line-height:1.42;letter-spacing:-.03em;text-wrap:balance}
-#itk .lead .go{justify-content:space-between;width:100%;margin-top:20px;padding:16px 4px 0 0;border-top:1px solid var(--line)}
+#itk .lead p{max-width:640px;margin:16px 0 0;font-size:16px;line-height:1.7;color:var(--sub);word-break:keep-all;text-wrap:balance}
+#itk .lead h3{max-width:640px;margin-top:12px;font-size:20px;line-height:1.42;letter-spacing:-.03em;text-wrap:balance;transition:color .22s ease}
+#itk .lead .top{display:flex;align-items:center;justify-content:space-between;width:100%}
 @media(min-width:1024px){#itk #cases{grid-template-columns:min(420px,46%) minmax(0,1fr);gap:24px}
 #itk .lead{height:100%}
-#itk .lead .tx{flex:1;min-height:288px}
-#itk .lead p{margin:8px 0 16px}
-#itk .lead .go{margin-top:auto;min-height:0;line-height:1.3}
+#itk .lead .tx{flex:1;min-height:208px}
+#itk .lead p{margin-top:8px}
+#itk .lead h3,#itk .lead p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 }
 #itk .stories{display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:1fr;gap:12px}
 #itk .stories button{display:grid;grid-template-columns:minmax(0,1fr) 128px;gap:24px;align-items:center;width:100%;padding:16px 16px 16px 24px;background:#fff;border:1px solid var(--line);border-radius:var(--r-card);transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease;text-align:left;color:inherit}
-#itk .stories strong{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin-top:8px;font-size:18px;font-weight:700;line-height:1.4;text-wrap:balance;transition:color .22s ease}
-#itk .stories em{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin-top:4px;font-size:14px;font-style:normal;line-height:1.5;color:var(--sub);word-break:keep-all}
-@media(min-width:1024px){#itk .stories button{padding-block:8px}
+#itk .stories strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:8px;font-size:18px;font-weight:700;line-height:1.4;transition:color .22s ease}
+#itk .stories em{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:4px;font-size:14px;font-style:normal;line-height:1.5;color:var(--sub)}
+@media(min-width:1024px){#itk .stories button{padding:12px 12px 12px 24px}
 }
 #itk .stories button>span{min-width:0}
 #itk .stories button[hidden]{display:none}
@@ -403,12 +410,17 @@
 #itk #cases,#itk #caseRow{transition:opacity .2s}
 #itk .wait{opacity:.5}
 #itk .cmsg{margin:0 0 16px;text-align:center;font-size:14px;color:var(--sub)}
-@media(min-width:768px) and (max-width:1023px){#itk #caseTabs{flex-wrap:nowrap;gap:4px}
-#itk #caseTabs button{flex:1 1 auto;padding-inline:8px;white-space:nowrap}
+@media(min-width:768px) and (max-width:1023px){#itk #pills{flex-wrap:nowrap}
+#itk #pills button{padding-inline:12px;white-space:nowrap}
+#itk #caseTabs{flex-wrap:nowrap}
+#itk #caseTabs button{flex:none;padding-inline:8px;white-space:nowrap}
 }
 #itk .stories .th{display:block;aspect-ratio:4/3;border-radius:var(--r-btn-s);overflow:hidden}
 #itk .stories img{width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
-@media(hover:hover) and (pointer:fine) and (min-width:1024px){#itk .lead .ph:hover img{transform:scale(1.04)}}
+@media(hover:hover) and (pointer:fine) and (min-width:1024px){#itk .lead:hover img{transform:scale(1.04)}}
+@media(hover:hover) and (pointer:fine) and (min-width:1024px){#itk .lead:hover{border-color:#b2d2ff;box-shadow:0 12px 24px rgba(22,22,22,.12)}}
+@media(hover:hover) and (pointer:fine) and (min-width:1024px){#itk .lead:hover h3{color:var(--blue)}}
+@media(hover:hover) and (pointer:fine) and (min-width:1024px){#itk .lead:hover .ic{transform:translateX(4px)}}
 @media(hover:hover) and (pointer:fine) and (min-width:1024px){#itk .stories button:hover img{transform:scale(1.06)}}
 @media(hover:hover) and (pointer:fine) and (min-width:1024px){#itk .stories button:not([aria-pressed=true]):hover strong{color:var(--blue)}}
 @media(hover:hover) and (pointer:fine) and (min-width:1024px){#itk .stories button:not([aria-pressed=true]):hover{transform:translateY(-2px);border-color:#b2d2ff;box-shadow:0 12px 24px rgba(22,22,22,.12)}}
@@ -424,7 +436,7 @@
 #itk .flow3 li{text-align:center}
 #itk .flow3 svg{display:block;width:100%;height:auto}
 #itk .flow3 svg{overflow:visible}
-@media(min-width:1024px){#itk .flow3 li{container-type:inline-size}
+@media(min-width:768px){#itk .flow3 li{container-type:inline-size}
 #itk .flow3 svg{max-height:200px}
 #itk .flow3 .chev{translate:min(0px,210px - 75cqw)}
 }
@@ -435,6 +447,9 @@
 #itk .flow3 .led{animation:led 1.8s steps(1) infinite}
 #itk .flow3 h3{margin-top:16px;font-size:24px;line-height:1.35;font-weight:700}
 #itk .flow3 p{margin-top:8px;padding-inline:24px;font-size:16px;line-height:1.7;color:var(--sub)}
+@media(min-width:1024px) and (max-width:1279px){#itk .flow3 p{text-wrap:balance}
+#itk .flow3 br{display:none}
+}
 @keyframes graph{0%{stroke-dashoffset:1;opacity:0}3%{opacity:1}55%,86%{stroke-dashoffset:0;opacity:1}97%,100%{stroke-dashoffset:0;opacity:0}}
 @keyframes down{0%{background-position:0 100%}50%,100%{background-position:0 0}}
 @keyframes chev{0%,34%,100%{stroke:#b2d2ff}6%,16%{stroke:#024ad8}}
@@ -549,17 +564,16 @@
 #itk .biz h3{font-size:20px}
 #itk .biz p{font-size:14px}
 }
-@media(min-width:1024px) and (max-width:1279px){#itk .stories button{grid-template-columns:minmax(0,1fr) 112px;gap:16px}
+@media(min-width:1024px) and (max-width:1279px){#itk .stories button{grid-template-columns:minmax(0,1fr) 112px;gap:16px;padding-right:16px}
 #itk .stories strong{font-size:16px}
 }
-@media(min-width:1024px) and (max-width:1279px){#itk .ptop .pills{flex-wrap:nowrap;gap:4px}
-#itk .best .pills button{flex:1 1 auto;padding-inline:8px;font-size:14px;white-space:nowrap}
+@media(min-width:1024px) and (max-width:1279px){#itk .ptop .pills{flex-wrap:nowrap}
 }
 @media(max-width:1023px){#itk .wr{width:calc(100% - 32px)}
 #itk .sec{padding-block:64px}
 #itk .head{margin-bottom:32px}
 #itk .head h2{font-size:24px}
-#itk .head p{font-size:16px}
+#itk .head p{font-size:16px;text-wrap:balance}
 #itk .slide1 h2{font-size:40px}
 #itk .slide1 .acts a{min-height:48px;padding:0 20px}
 #itk .hnav .wr{gap:16px}
@@ -571,7 +585,6 @@
 #itk .pin .track{grid-auto-columns:calc((100% - 12px)/2)}
 #itk .lead .tx{padding:20px 16px 16px}
 #itk .lead p{margin:12px 0 0}
-#itk .lead .go{margin-top:16px}
 #itk .flow3{grid-template-columns:minmax(0,1fr);gap:40px;padding:24px 20px}
 #itk .flow3 li{position:relative;display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);column-gap:16px;align-items:center;text-align:left}
 #itk .flow3 svg{grid-row:1/3}
@@ -603,7 +616,10 @@
 #itk .askbtns a{min-height:48px;padding:0 20px;font-size:16px;white-space:nowrap}
 #itk .qside{padding:20px;border-right:0;border-bottom:1px solid var(--line)}
 #itk .qflow{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 20px}
-#itk .qflow button{flex-direction:column;justify-content:center;gap:2px;padding:4px;line-height:1.3;text-align:center}
+#itk .qflow button{flex-direction:column;justify-content:center;gap:2px;padding:12px 4px;line-height:1.3;text-align:center}
+#itk .qflow span{flex:none;font-size:14px;font-weight:400;color:var(--gray)}
+#itk .qflow [aria-pressed=true] span{color:inherit}
+#itk .qflow b{font-size:24px;line-height:1.25}
 #itk .qflow i{display:none}
 #itk .qmain{padding:20px}
 #itk .qhd{padding-bottom:4px}
@@ -628,6 +644,16 @@
 @media(min-width:768px) and (max-width:1023px){#itk .whybox{--g:24px;column-gap:32px}
 #itk .whynum li{padding-block:12px}
 #itk .whynum strong{font-size:40px}
+}
+@media(min-width:768px) and (max-width:1023px){#itk .flow3{grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding:24px 0 32px}
+#itk .flow3 li{display:block;text-align:center}
+#itk .flow3 .chev{display:inline}
+#itk .flow3 li+li::before{display:none}
+#itk .flow3 h3{margin-top:12px}
+#itk .flow3 p{padding-inline:8px;text-wrap:balance}
+}
+@media(min-width:768px) and (max-width:1023px){@container (max-width:272px){#itk .flow3 .chev path:nth-child(2),#itk .flow3 .chev path:nth-child(6){display:none}
+}
 }
 @media(max-width:767px),(max-width:960px) and (max-height:500px) and (orientation:landscape){#itk .hero{height:560px;min-height:0}
 #itk .slide1::before{background:linear-gradient(0deg,rgba(0,0,0,.85),rgba(0,0,0,.45) 60%,rgba(0,0,0,.25))}
@@ -672,15 +698,17 @@
 #itk .pills.after{--b:48px}
 #itk .pills button{flex:none;min-height:32px;padding:4px 12px;line-height:1.5;white-space:nowrap}
 #itk .logos{--rows:3;--rh:60px;--rg:8px;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:16px}
-#itk .biz{gap:8px}
-#itk .biz a{height:160px;padding:16px}
+#itk .biz a{height:200px;padding:16px}
 #itk .biz .ic{right:16px;top:16px}
 #itk .biz h3{font-size:16px}
 #itk .biz li:first-child h3{font-size:20px}
 #itk .biz p{font-size:14px;line-height:1.5}
+@media(max-width:479px){#itk .biz{gap:8px}
+#itk .biz a{height:160px}
 #itk .biz li:not(:first-child) a{height:112px}
 #itk .biz li:not(:first-child) p{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 #itk .biz li:not(:first-child) a::before{background:linear-gradient(rgba(0,0,0,.08) 30%,rgba(0,0,0,.5) 66%,rgba(0,0,0,.8))}
+}
 #itk .vend{margin-top:32px}
 #itk .whybox h2{font-size:24px}
 #itk .whybox .ds br{display:none}
@@ -696,21 +724,22 @@
 #itk .askbtns a{padding:0 16px;font-size:14px}
 #itk .won{font-size:16px}
 }
-@media(max-width:400px){#itk .stories strong{-webkit-line-clamp:3}
-}
 @media(max-width:1023px){#itk .card.promo .row span{letter-spacing:-.04em;white-space:nowrap}
-#itk .card.promo .put{padding-inline:8px}
+#itk .card.promo .put{padding-inline:12px}
 }
 @media(max-width:1023px){#itk .card.promo .row{flex-wrap:wrap}
 #itk .card.promo .row span{white-space:nowrap}
 #itk .card.promo .put{flex:1 0 auto}
+}
+@media(max-width:1023px){#itk .card.promo .txt{container-type:inline-size}
+@container (min-width:210px){#itk .card.promo .put{flex:none}
+}
 }
 @media(max-width:767px){#itk .card.promo .row span{letter-spacing:-.06em}
 }
 @media(min-width:768px) and (max-width:1023px){#itk .card.promo .nm{font-size:16px}
 #itk .won{font-size:16px}
 #itk .card .row{gap:8px}
-#itk .put{padding-inline:8px}
 #itk .card .txt{padding:16px}
 }
 @media(max-width:389px){#itk .card.promo .row span{font-size:12px;letter-spacing:-.04em}
@@ -729,7 +758,7 @@
 }
 @media(prefers-reduced-motion:reduce){#itk .flow3 .chev path{stroke:#024ad8}
 #itk .flow3 li+li::before{animation:none;background:#024ad8}
-#itk .flow3 .chev path,#itk .flow3 .led,#itk .flow3 .graph,#itk .swap .ph img,#itk .swap .tx,#itk .stories.swap button{animation:none}
+#itk .flow3 .chev path,#itk .flow3 .led,#itk .flow3 .graph,#itk .lead .ph .in,#itk .swap .tx>*,#itk .stories.swap button{animation:none}
 #itk .marq div,#itk .marq ul{width:auto;flex:1;flex-wrap:wrap;justify-content:center}
 #itk .marq ul+ul{display:none}
 #itk .htabs button[aria-current=true] i{transform:none}
@@ -2236,7 +2265,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
   <section class="sec soft" id="itk-about">
     <div class="wr">
-      <div class="head"><div><span class="eb">ABOUT US</span><h2>장비가 아니라 업무 환경을 만듭니다</h2><p>2000년 설립된 아이티스정보통신(주)가 운영하는 HP 공식 파트너. 구성 상담부터 설치·유지보수까지 한 팀이 책임집니다.</p></div></div>
+      <div class="head"><div><span class="eb">ABOUT US</span><h2>장비가 아니라 업무 환경을 만듭니다</h2><p>2000년 설립된 아이티스정보통신(주)&#8288;가 운영하는 HP 공식 파트너. 구성 상담부터 설치·유지보수까지 한 팀이 책임집니다.</p></div></div>
       <ul class="flow3">
         <li><!--art:1--><svg viewBox="0 0 420 300" aria-hidden="true"><path d="M210 92L370.2 184.5L210 277L49.8 184.5Z" fill="#fff"/><path d="M49.8 193.8L210 286.3L210 277L49.8 184.5Z" fill="#b2d2ff"/><path d="M370.2 193.8L210 286.3L210 277L370.2 184.5Z" fill="#c9e0fc"/><path d="M210 105L347.8 184.5L210 264.1L72.2 184.5L210 105" fill="none" stroke="#c9e0fc" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M218 117L248.5 134.6L174.8 177.1L144.3 159.5Z" fill="#0a1d4e" opacity=".1"/><path d="M200.4 126.4L222.8 139.4L194 156L171.5 143.1Z" fill="#fff"/><path d="M171.5 145.7L194 158.6L194 156L171.5 143.1Z" fill="#c9e0fc"/><path d="M222.8 141.9L194 158.6L194 156L222.8 139.4Z" fill="#e4eefa"/><path d="M198.8 115.1L202 117L192.4 122.5L189.2 120.7Z" fill="#c9e0fc"/><path d="M189.2 142.9L192.4 144.7L192.4 122.5L189.2 120.7Z" fill="#8fbaff"/><path d="M202 139.2L192.4 144.7L192.4 122.5L202 117Z" fill="#b2d2ff"/><path d="M230.8 37.4L234.8 39.7L161.1 82.3L157.1 80Z" fill="#fff"/><path d="M157.1 141L161.1 143.3L161.1 82.3L157.1 80Z" fill="#c9e0fc"/><path d="M234.8 100.8L161.1 143.3L161.1 82.3L234.8 39.7Z" fill="#e4eefa"/><path d="M232.3 99.3L163.7 138.9L163.7 83.8L232.3 44.2Z" fill="#024ad8"/><path d="M191.7 85.2L167.7 99L167.7 94.6L191.7 80.7Z" fill="#fff"/><path d="M203 88.9L167.7 109.2L167.7 105.9L203 85.5Z" fill="#72a3ff"/><path d="M194.9 101.8L167.7 117.5L167.7 114.2L194.9 98.5Z" fill="#72a3ff"/><path d="M227 94.4L211 103.7L211 68.5L227 59.3Z" fill="#518cff"/><path d="M251.7 151.2L270.9 162.3L222.8 190.1L203.6 178.9Z" fill="#0a1d4e" opacity=".1"/><path d="M253.3 144.7L272.5 155.8L224.4 183.6L205.2 172.5Z" fill="#c9e0fc"/><path d="M205.2 176.2L224.4 187.3L224.4 183.6L205.2 172.5Z" fill="#8fbaff"/><path d="M272.5 159.5L224.4 187.3L224.4 183.6L272.5 155.8Z" fill="#b2d2ff"/><path d="M253.3 149.4L213.2 172.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M258.9 152.6L218.8 175.7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M264.5 155.8L224.4 179" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M110.7 173.4L168.3 206.7L137.9 224.3L80.2 191Z" fill="#0a1d4e" opacity=".1"/><path d="M110.7 95.7L165.1 127.2L136.3 143.8L81.8 112.4Z" fill="#518cff"/><path d="M81.8 184.5L136.3 215.9L136.3 143.8L81.8 112.4Z" fill="#103fb2"/><path d="M165.1 199.3L136.3 215.9L136.3 143.8L165.1 127.2Z" fill="#024ad8"/><path d="M161.6 193.9L139.8 206.5L139.8 167.7L161.6 155.1Z" fill="#0e3191"/><path d="M157.8 189.7L143.5 197.9" fill="none" stroke="#518cff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M157.8 181.4L143.5 189.6" fill="none" stroke="#518cff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M157.8 173L143.5 181.3" fill="none" stroke="#518cff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M157.8 164.7L143.5 172.9" fill="none" stroke="#518cff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M161 148.1L140.5 159.9L140.5 154.7L161 142.9Z" fill="#72a3ff"/><path d="M145.9 147.5L141.1 150.3L141.1 146.6L145.9 143.8Z" fill="#fff"/><path d="M253.3 191L294.9 215L221.2 257.6L179.6 233.5Z" fill="#0a1d4e" opacity=".1"/><path d="M253.3 165.1L294.9 189.1L221.2 231.7L179.6 207.6Z" fill="#fff"/><path d="M179.6 228L221.2 252L221.2 231.7L179.6 207.6Z" fill="#c9e0fc"/><path d="M294.9 209.5L221.2 252L221.2 231.7L294.9 189.1Z" fill="#e4eefa"/><path d="M290.9 207.7L283.5 212L283.5 199.8L290.9 195.5Z" fill="#024ad8"/><path d="M281.3 213.3L273.9 217.5L273.9 205.3L281.3 201.1Z" fill="#024ad8"/><path d="M271.7 218.8L264.3 223.1L264.3 210.9L271.7 206.6Z" fill="#024ad8"/><path d="M262.1 224.4L254.7 228.6L254.7 216.4L262.1 212.2Z" fill="#024ad8"/><path d="M252.5 229.9L245.1 234.2L245.1 222L252.5 217.7Z" fill="#024ad8"/><path d="M242.8 235.5L235.5 239.7L235.5 227.5L242.8 223.3Z" fill="#024ad8"/><path d="M231.6 238.6L225.9 241.9L225.9 236.4L231.6 233.1Z" fill="#518cff" class="led" style="--on:#518cff"/></svg><!--/art--><h3>인프라 공급</h3><p>HP 워크스테이션부터 HPE·Dell·Lenovo 서버, <br>사무용 PC까지 한 번에 도입합니다.</p></li>
         <li><!--art:2--><svg viewBox="0 0 420 300" aria-hidden="true"><g class="chev"><path class="far" d="M-59.25 174l10.5 10.5l-10.5 10.5" style="animation-delay:0.00s"/><path d="M-41.25 174l10.5 10.5l-10.5 10.5" style="animation-delay:0.14s"/><path d="M-23.25 174l10.5 10.5l-10.5 10.5" style="animation-delay:0.28s"/><path d="M-5.25 174l10.5 10.5l-10.5 10.5" style="animation-delay:0.42s"/><path d="M12.75 174l10.5 10.5l-10.5 10.5" style="animation-delay:0.56s"/><path d="M30.75 174l10.5 10.5l-10.5 10.5" style="animation-delay:0.70s"/><path class="far" d="M48.75 174l10.5 10.5l-10.5 10.5" style="animation-delay:0.84s"/></g><path d="M210 92L370.2 184.5L210 277L49.8 184.5Z" fill="#fff"/><path d="M49.8 193.8L210 286.3L210 277L49.8 184.5Z" fill="#b2d2ff"/><path d="M370.2 193.8L210 286.3L210 277L370.2 184.5Z" fill="#c9e0fc"/><path d="M210 105L347.8 184.5L210 264.1L72.2 184.5L210 105" fill="none" stroke="#c9e0fc" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M229.2 143.8L250.1 131.8L333.4 179.9L267.7 217.8" fill="none" stroke="#8fbaff" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M216.4 123.5L272.5 155.8L226 182.7L169.9 150.3Z" fill="#0a1d4e" opacity=".1"/><path d="M216.4 6.9L264.5 34.7L222.8 58.7L174.8 30.9Z" fill="#103fb2"/><path d="M174.8 141.9L222.8 169.7L222.8 58.7L174.8 30.9Z" fill="#0a1d4e"/><path d="M264.5 145.7L222.8 169.7L222.8 58.7L264.5 34.7Z" fill="#0c2877"/><path d="M261.3 141.9L226 162.3L226 62.4L261.3 42Z" fill="#0a1d4e"/><path d="M259.7 141L227.6 159.5L227.6 148.7L259.7 130.2Z" fill="#0e3191"/><path d="M257.3 139.5L251.8 142.6L251.8 137.7L257.3 134.6Z" fill="#fff" class="led" style="animation-delay:-0.0s"/><path d="M248.5 142.1L230.8 152.3" fill="none" stroke="#518cff" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M259.7 127.3L227.6 145.8L227.6 135L259.7 116.5Z" fill="#024ad8"/><path d="M257.3 125.7L251.8 128.9L251.8 124L257.3 120.8Z" fill="#fff" class="led" style="animation-delay:-0.7s"/><path d="M248.5 128.4L230.8 138.5" fill="none" stroke="#518cff" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M259.7 113.5L227.6 132L227.6 121.3L259.7 102.8Z" fill="#0e3191"/><path d="M257.3 112L251.8 115.1L251.8 110.2L257.3 107.1Z" fill="#fff" class="led" style="animation-delay:-1.4s"/><path d="M248.5 114.6L230.8 124.8" fill="none" stroke="#518cff" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M259.7 99.8L227.6 118.3L227.6 107.5L259.7 89Z" fill="#0e3191"/><path d="M257.3 98.2L251.8 101.4L251.8 96.5L257.3 93.4Z" fill="#fff" class="led" style="animation-delay:-0.3s"/><path d="M248.5 100.9L230.8 111.1" fill="none" stroke="#518cff" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M259.7 86.1L227.6 104.6L227.6 93.8L259.7 75.3Z" fill="#024ad8"/><path d="M257.3 84.5L251.8 87.6L251.8 82.8L257.3 79.6Z" fill="#fff" class="led" style="animation-delay:-1.0s"/><path d="M248.5 87.1L230.8 97.3" fill="none" stroke="#518cff" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M259.7 72.3L227.6 90.8L227.6 80L259.7 61.5Z" fill="#0e3191"/><path d="M257.3 70.7L251.8 73.9L251.8 69L257.3 65.9Z" fill="#fff" class="led" style="animation-delay:-1.7s"/><path d="M248.5 73.4L230.8 83.6" fill="none" stroke="#518cff" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M259.7 58.6L227.6 77.1L227.6 66.3L259.7 47.8Z" fill="#0e3191"/><path d="M257.3 57L251.8 60.1L251.8 55.3L257.3 52.1Z" fill="#fff" class="led" style="animation-delay:-0.6s"/><path d="M248.5 59.7L230.8 69.8" fill="none" stroke="#518cff" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M169.9 150.3L226 182.7L179.6 209.5L123.5 177.1Z" fill="#0a1d4e" opacity=".1"/><path d="M169.9 33.7L218 61.5L176.4 85.5L128.3 57.8Z" fill="#103fb2"/><path d="M128.3 168.8L176.4 196.5L176.4 85.5L128.3 57.8Z" fill="#0a1d4e"/><path d="M218 172.5L176.4 196.5L176.4 85.5L218 61.5Z" fill="#0c2877"/><path d="M214.8 168.8L179.6 189.1L179.6 89.2L214.8 68.9Z" fill="#0a1d4e"/><path d="M213.2 167.8L181.2 186.3L181.2 175.6L213.2 157.1Z" fill="#0e3191"/><path d="M210.8 166.3L205.4 169.4L205.4 164.6L210.8 161.4Z" fill="#fff" class="led" style="animation-delay:-0.0s"/><path d="M202 168.9L184.4 179.1" fill="none" stroke="#518cff" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M213.2 154.1L181.2 172.6L181.2 161.8L213.2 143.3Z" fill="#024ad8"/><path d="M210.8 152.5L205.4 155.7L205.4 150.8L210.8 147.7Z" fill="#fff" class="led" style="animation-delay:-0.7s"/><path d="M202 155.2L184.4 165.4" fill="none" stroke="#518cff" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M213.2 140.4L181.2 158.9L181.2 148.1L213.2 129.6Z" fill="#0e3191"/><path d="M210.8 138.8L205.4 141.9L205.4 137.1L210.8 133.9Z" fill="#fff" class="led" style="animation-delay:-1.4s"/><path d="M202 141.4L184.4 151.6" fill="none" stroke="#518cff" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M213.2 112.9L181.2 131.4L181.2 120.6L213.2 102.1Z" fill="#024ad8"/><path d="M210.8 111.3L205.4 114.5L205.4 109.6L210.8 106.4Z" fill="#fff" class="led" style="animation-delay:-1.0s"/><path d="M202 114L184.4 124.1" fill="none" stroke="#518cff" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M213.2 99.1L181.2 117.6L181.2 106.9L213.2 88.4Z" fill="#0e3191"/><path d="M210.8 97.6L205.4 100.7L205.4 95.8L210.8 92.7Z" fill="#fff" class="led" style="animation-delay:-1.7s"/><path d="M202 100.2L184.4 110.4" fill="none" stroke="#518cff" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M213.2 85.4L181.2 103.9L181.2 93.1L213.2 74.6Z" fill="#0e3191"/><path d="M210.8 83.8L205.4 87L205.4 82.1L210.8 79Z" fill="#fff" class="led" style="animation-delay:-0.6s"/><path d="M202 86.5L184.4 96.7" fill="none" stroke="#518cff" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M222.8 12.8L234 19.3L158.7 62.8L147.5 56.3Z" fill="#c9e0fc"/><path d="M147.5 61.5L158.7 67.9L158.7 62.8L147.5 56.3Z" fill="#8fbaff"/><path d="M234 24.5L158.7 67.9L158.7 62.8L234 19.3Z" fill="#b2d2ff"/><path d="M214 113.7L250.9 135L217.2 154.4L180.4 133.2Z" fill="#fff"/><path d="M180.4 144.6L217.2 165.9L217.2 154.4L180.4 133.2Z" fill="#c9e0fc"/><path d="M250.9 146.5L217.2 165.9L217.2 154.4L250.9 135Z" fill="#e4eefa"/><path d="M247.7 145.7L242.8 148.5L242.8 142.2L247.7 139.5Z" fill="#024ad8"/><path d="M240.9 149.6L236.1 152.4L236.1 146.1L240.9 143.3Z" fill="#024ad8"/><path d="M234.2 153.5L229.4 156.3L229.4 150L234.2 147.2Z" fill="#024ad8"/><path d="M227.5 157.4L222.7 160.2L222.7 153.9L227.5 151.1Z" fill="#024ad8"/><path d="M210 217.8L242 236.3L213.2 252.9L181.2 234.4Z" fill="#0a1d4e" opacity=".1"/><path d="M210 191.9L240.4 209.5L213.2 225.2L182.8 207.6Z" fill="#c9e0fc"/><path d="M182.8 229.8L213.2 247.4L213.2 225.2L182.8 207.6Z" fill="#8fbaff"/><path d="M240.4 231.7L213.2 247.4L213.2 225.2L240.4 209.5Z" fill="#b2d2ff"/><path d="M222 198.8L228.4 202.5L201.2 218.3L194.8 214.6Z" fill="#fff"/><path d="M194.8 214.6L201.2 218.3L201.2 227.5L194.8 223.8Z" fill="#fff"/></svg><!--/art--><h3>구축·통합</h3><p>맞춤 사양 설계와 현장 설치, 데이터 이전, <br>보안·네트워크 구성을 맡습니다.</p></li>
@@ -2521,15 +2550,15 @@ document.addEventListener("DOMContentLoaded", function() {
   function tidy(c){var m = c.title.match(/^\[(.+?)\]\s*(.*)$/); return {sno: (c.url.match(/sno=(\d+)/) || [])[1], cat: m ? m[1] : c.cat || '구축사례', title: m ? m[2] : c.title, date: c.date, img: c.img, url: c.url};}
   var cs = ITK.cases.map(tidy);
   function meta(c){return '<span class="meta"><b>'+esc(c.cat)+'</b>'+esc(c.date)+'</span>';}
-  // 제목 아래에 나오는 요약 (글 번호: 한두 문장). 적지 않아도 되고, 없으면 제목만 나온다. 나머지는 게시글의 분류·제목·날짜·대표 이미지를 그대로 쓴다
+  // 제목 아래에 나오는 요약 (글 번호: 한두 문장, 60자 안팎. PC 큰 카드에서 두 줄을 넘으면 말줄임된다). 적지 않아도 되고, 없으면 제목만 나온다. 나머지는 게시글의 분류·제목·날짜·대표 이미지를 그대로 쓴다
   var SUM = {
     137:'태양광 발전 데이터를 분석하고 시스템을 운영·모니터링하는 업무용으로 HP Z2 Tower G1i 8대를 납품·설치했습니다.',
     136:'공공 사업의 규격과 납기 일정에 맞춰, RTX 5060을 탑재한 워크스테이션 39대를 같은 사양으로 일괄 공급했습니다.',
     135:'송신소 업무용 워크스테이션에 8포트 시리얼 카드를 추가로 장착해 시리얼 통신 장비를 연결할 수 있게 했습니다.',
-    132:'대학교 변전실에 워크스테이션 2대와 서버랙, 네트워크 스위치, KVM을 설치해 건물에너지 통합관제 환경을 갖췄습니다.',
+    132:'대학교 변전실에 워크스테이션 2대와 서버랙, 스위치, KVM을 설치해 건물에너지 관제 환경을 갖췄습니다.',
     129:'핵심 업무 시스템용 서버를 새로 구축하고, RAID1 미러링과 전원 이중화로 데이터 손실과 장애에 대비했습니다.',
     128:'약 21TB 용량의 파일 공유 서버를 구축하고, 기존 데이터를 옮긴 뒤 사용자 그룹별로 접근 권한을 나눴습니다.',
-    127:'NVIDIA H200 NVL을 탑재한 AI 학습·딥러닝 연구용 서버로, 별도 원격 관리망을 두어 24시간 제어할 수 있습니다.',
+    127:'NVIDIA H200 NVL을 탑재한 AI 연구용 서버로, 별도 관리망을 통해 24시간 원격 제어할 수 있습니다.',
     126:'외부의 비인가 접근을 차단하고, 장애 때 바로 진단할 수 있도록 전용 관리 포트까지 확보했습니다.',
     125:'기업 업무 시스템용 서버를 구축하고, 데이터 이중화와 고가용성 구성으로 24시간 운영 환경을 갖췄습니다.',
     124:'AI 연산 서버와 스토리지를 10GbE 이중화 네트워크로 연결해 대용량 바이오 데이터를 공유하게 했습니다.',
@@ -2548,7 +2577,7 @@ document.addEventListener("DOMContentLoaded", function() {
     102:'기존 스토리지의 용량 한계를 해결하기 위해 8베이 NAS를 증설하고, 네트워크 연동과 원격 지원 환경을 갖췄습니다.',
     74:'자동차 산업 정보 보안 인증(TISAX)을 위해 방화벽과 1·2층 내부 네트워크, 모니터링용 PC를 구축했습니다.',
     71:'방화벽을 설치하면서 고정 IP를 설정하고 운영체제를 최신 버전으로 올렸으며, 내부 케이블까지 정리했습니다.',
-    47:'가상 서버를 쓸 수 없는 환경에서, 워크스테이션 한 대로 홈페이지의 WEB·WAS·DB를 함께 운영하도록 구축했습니다.',
+    47:'가상 서버를 쓸 수 없는 환경이라, 워크스테이션 한 대로 홈페이지 WEB·WAS·DB를 함께 운영하게 했습니다.',
     42:'병리학 연구실의 이미지 장비 운용을 위해 산업용 PC와 NAS, 워크스테이션, UPS를 한 번에 구축했습니다.',
     40:'카메라·마이크·스피커가 하나로 된 HP Poly V52를 설치해, 리모델링 없이 화상회의 환경을 갖췄습니다.',
     38:'불법주정차·과속·신호위반 단속과 차량 번호인식 시스템에 맞는 소형 PC HP Elite Mini 800 G9R을 납품했습니다.',
@@ -2601,8 +2630,8 @@ document.addEventListener("DOMContentLoaded", function() {
   var slots = [].slice.call($('cases').querySelectorAll('.stories button'));
   function drawLead(i){
     var c = four[i];
-    $('lead').innerHTML = '<div class="lead"><a class="ph" href="'+c.url+'" tabindex="-1" aria-hidden="true"><img src="'+c.img+'" alt=""></a><div class="tx">'+meta(c)+'<h3>'+esc(c.title)+'</h3>'+
-      (c.sum ? '<p>'+esc(c.sum)+'</p>' : '')+'<a class="go" href="'+c.url+'" aria-label="사례 자세히 보기: '+esc(c.title)+'">사례 자세히 보기<svg class="ic" viewBox="0 0 8 12" aria-hidden="true"><path d="M1.5 1l5 5-5 5"/></svg></a></div></div>';
+    $('lead').innerHTML = '<a class="lead" href="'+c.url+'"><span class="ph"><img src="'+c.img+'" alt=""></span><div class="tx"><div class="top">'+meta(c)+'<svg class="ic" viewBox="0 0 8 12" aria-hidden="true"><path d="M1.5 1l5 5-5 5"/></svg></div><h3 title="'+esc(c.title)+'">'+esc(c.title)+'</h3>'+
+      (c.sum ? '<p>'+esc(c.sum)+'</p>' : '')+'</div></a>';
   }
   function drawSlot(i){
     var c = four[i];
@@ -2610,10 +2639,19 @@ document.addEventListener("DOMContentLoaded", function() {
     slots[i].innerHTML = '<span>'+meta(c)+'<strong title="'+esc(c.title)+'">'+esc(c.title)+'</strong>'+(c.sum ? '<em>'+esc(c.sum)+'</em>' : '')+'</span><span class="th"><img src="'+c.small+'" data-fb="'+esc(c.img)+'" onerror="this.onerror=null;this.src=this.dataset.fb" alt="" loading="lazy"></span>';
   }
   function pick(i){drawLead(i); slots.forEach(function(b, k){b.setAttribute('aria-pressed', k === i);});}
+  // 큰 자리를 바꾼다. 새 사진이 준비될 때까지 앞 사진을 깔아 두고, 준비되면 그 위로 떠오르게 한다
+  function turn(draw){
+    var old = $('lead').querySelector('.ph img:not(.old)').cloneNode(); old.className = 'old'; old.removeAttribute('style');
+    draw(); $('lead').className = 'swap';
+    var img = $('lead').querySelector('.ph img'), go = function(){
+      img.style.visibility = ''; img.className = 'in'; setTimeout(function(){old.remove(); img.className = '';}, 700);
+    };
+    img.style.visibility = 'hidden'; img.parentNode.insertBefore(old, img); img.decode().then(go, go);
+  }
   slots.forEach(function(b, i){
     drawSlot(i);
     b.onclick = function(){
-      if (b.getAttribute('aria-pressed') !== 'true') {$('lead').setAttribute('aria-live', 'polite'); pick(i); $('lead').className = 'swap';}
+      if (b.getAttribute('aria-pressed') !== 'true') {$('lead').setAttribute('aria-live', 'polite'); turn(function(){pick(i);});}
       var y = $('lead').getBoundingClientRect().top;
       if (y < 90) scrollTo({top: scrollY + y - 110, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'});
     };
@@ -2702,8 +2740,8 @@ document.addEventListener("DOMContentLoaded", function() {
       return Promise.race([im.decode().catch(function(){}), new Promise(function(ok){setTimeout(ok, 1500);})]).then(function(){return list;});
     }).then(function(list){
       clearTimeout(slow); if (cwant !== i) return;
-      ctab = i; busy(false); setCases(list);
-      var st = $('cases').querySelector('.stories'); st.classList.remove('swap'); void st.offsetWidth; st.classList.add('swap'); $('lead').className = 'swap';
+      ctab = i; busy(false); turn(function(){setCases(list);});
+      var st = $('cases').querySelector('.stories'); st.classList.remove('swap'); void st.offsetWidth; st.classList.add('swap');
       list.slice(1, 4).forEach(function(c){new Image().src = c.img;});
       // 전체 보기도 고른 분류의 게시판으로 간다 (묶음 탭은 게시판의 caseGroup 주소)
       var n = CTABS[i][0], cs2 = i ? catsOf(i) : [], url = S + LIST + (!i ? '' : cs2.length === 1 ? '&category=' + encodeURIComponent(cs2[0]) : '&caseGroup=' + encodeURIComponent(n));

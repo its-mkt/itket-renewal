@@ -19,7 +19,7 @@ function scope(css) {
     for (; depth; j++) { if (css[j] === '{') depth++; else if (css[j] === '}') depth--; }
     const inner = css.slice(open + 1, j - 1);
     i = j;
-    if (sel.startsWith('@media')) { out += `${sel}{${scope(inner)}}\n`; continue; }
+    if (/^@(media|container)/.test(sel)) { out += `${sel}{${scope(inner)}}\n`; continue; }
     if (/^@(-webkit-)?keyframes/.test(sel)) { out += `${sel}{${inner}}\n`; continue; }
     const list = sel.split(',').map((s) => s.trim())
       .filter((s) => !/^(footer|\.top\b)/.test(s))
