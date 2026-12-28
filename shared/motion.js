@@ -1,10 +1,10 @@
 /* 최종 시안의 스크롤 움직임 (GSAP + ScrollTrigger, 운영 스킨의 3.11.3 파일 그대로). drafts/final.html 스크립트 끝에서 ITKMotion() 으로 켠다.
-   원칙: 등장은 구역마다 한 번만, 화면을 붙잡는 고정(pin)은 쓰지 않는다. 스크롤을 따라 움직이는 깊이감은 901px 이상 PC 에서만.
+   원칙: 등장은 구역마다 한 번만, 화면을 붙잡는 고정(pin)은 쓰지 않는다. 스크롤을 따라 움직이는 깊이감은 1024px 이상 PC 에서만.
    GSAP 를 못 불러왔거나 "동작 줄이기"를 켠 방문자면 false 를 돌려주고, 그때는 부른 쪽이 기존 등장 효과(ITKShop.reveal)를 쓴다 */
 window.ITKMotion = function () {
   if (!window.gsap || !window.ScrollTrigger || matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
   gsap.registerPlugin(ScrollTrigger);
-  var root = document.getElementById('itk'), phone = matchMedia('(max-width:600px)').matches, mouse = matchMedia('(hover:hover) and (pointer:fine) and (min-width:901px)');
+  var root = document.getElementById('itk'), phone = matchMedia('(max-width:767px)').matches, mouse = matchMedia('(hover:hover) and (pointer:fine) and (min-width:1024px)');
   function $(s, el) { return (el || root).querySelector(s); }
   function $$(s, el) { return [].slice.call((el || root).querySelectorAll(s)); }
   // CSS 의 transition 과 겹치면 움직임이 끌리므로 도는 동안만 끄고, 끝나면 넣은 값을 모두 지워 호버가 원래대로 돌게 한다
@@ -71,7 +71,7 @@ window.ITKMotion = function () {
 
   // ── 회사소개: 상담 → 구축 → 관리 순서대로, 그림이 먼저 글이 나중
   var steps = $$('.flow3>li');
-  if (innerWidth > 900) {
+  if (innerWidth > 1023) {
     enter($('.flow3'), $('.flow3'), { y: up });
     enter($('.flow3'), steps.map(function (li) { return $('svg', li); }), { y: 34, scale: .94, duration: .9, stagger: .22, delay: .15 }, 'top 78%');
     enter($('.flow3'), steps.map(function (li) { return $('h3', li); }), { y: 18, duration: .6, stagger: .22, delay: .5 }, 'top 78%');
@@ -83,22 +83,22 @@ window.ITKMotion = function () {
   enter($('#whynum'), $$('#whynum li'), { y: up, scale: .9, duration: .9, stagger: .14 }, 'top 88%');
   enter($('#vend'), $('#vend'), { duration: 1 }, 'top 92%');
 
-  // ── 구축사례: 다른 구역처럼 화면에 들어올 때 한 번. 큰 사진 → 글 → 목록이 한 줄씩 올라온다
-  enter($('#lead'), $('#lead .ph'), { y: up, duration: .9 });
+  // ── 구축사례: 다른 구역처럼 화면에 들어올 때 한 번. 큰 카드 → 글 → 목록이 한 줄씩 올라온다
+  enter($('#lead'), $('#lead .lead'), { y: up, duration: .9 });
   enter($('#lead .tx'), $$('#lead .tx>*'), { y: 20, duration: .7, stagger: .08 }, 'top 92%');
-  if (phone) $$('.stories button').forEach(function (r) { enter(r, r, { y: up }, 'top 92%'); });
+  if (phone) enter($('#caseRow'), $$('#caseRow .track>*'), { y: 36, stagger: .09 });
   else enter($('.stories'), $$('.stories button'), { y: up, stagger: .12, delay: .15 });
-  // 목록에 마우스를 올리면 움직임 없이 내용만 바로 바뀐다 (PC). 휴대폰은 큰 사진·글을 옆으로 밀어도 바뀐다
+  // 사례는 목록을 눌러야 바뀐다 (final.html 의 onclick). 마우스를 올리는 것만으로는 바뀌지 않는다. 태블릿은 큰 사진·글을 옆으로 밀어도 바뀐다. 휴대폰은 카드 줄(#caseRow)이 대신 나온다
   (function () {
     var box = $('#cases'), lead = $('#lead'), rows = $$('.stories button'), n = rows.length; if (!box.pick || n < 2) return;
     function now() { return rows.findIndex(function (r) { return r.getAttribute('aria-pressed') === 'true'; }); }
     // 큰 사진을 미리 받아 두어 처음 바꿀 때도 빈 칸이 보이지 않게
     ScrollTrigger.create({ trigger: box, start: 'top 140%', once: true, onEnter: function () { $$('.stories img').forEach(function (i) { new Image().src = i.dataset.fb; }); } });
-    // loud: 직접 고른 때만 화면 낭독기에 알린다. 새 사진이 준비될 때까지만 앞 사진을 남겨 깜빡임을 막는다
-    function swap(i, loud) {
+    // 새 사진이 준비될 때까지만 앞 사진을 남겨 깜빡임을 막는다
+    function swap(i) {
       if (i === now()) return;
       var old = $('#lead .ph img').cloneNode(); old.className = 'old'; old.removeAttribute('style');
-      lead.setAttribute('aria-live', loud ? 'polite' : 'off'); lead.className = ''; box.pick(i);
+      lead.className = ''; box.pick(i);
       var img = $('#lead .ph img'), done = function () { old.remove(); }; img.parentNode.appendChild(old); img.decode().then(done, done);
     }
     var x0 = null, y0 = 0;
@@ -107,20 +107,8 @@ window.ITKMotion = function () {
       if (x0 === null) return;
       var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0, d = dx < 0 ? 1 : -1; x0 = null;
       if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
-      swap((now() + d + n) % n, true); from([$('#lead .ph')].concat($$('#lead .tx>*')), { x: d * 28, duration: .4 });
+      swap((now() + d + n) % n); from([$('#lead .ph')].concat($$('#lead .tx>*')), { x: d * 28, duration: .4 });
     }, { passive: true });
-    gsap.matchMedia().add('(hover:hover) and (pointer:fine) and (min-width:901px)', function () {
-      var wait, px = -1, py = -1, last = null;
-      // 스크롤 때문에 줄이 마우스 밑으로 지나간 경우는 세지 않는다
-      function move(e) {
-        var r = e.target.closest('.stories button'), real = e.clientX !== px || e.clientY !== py; px = e.clientX; py = e.clientY;
-        if (!real || r === last) return;
-        last = r; clearTimeout(wait); if (r) wait = setTimeout(function () { swap(rows.indexOf(r)); }, 120);
-      }
-      function out() { last = null; clearTimeout(wait); }
-      box.addEventListener('mousemove', move); box.addEventListener('mouseleave', out);
-      return function () { out(); box.removeEventListener('mousemove', move); box.removeEventListener('mouseleave', out); };
-    });
   })();
 
   // ── 고객사: 줄마다 차례로 올라온 뒤, 화면에 다 못 싣는 로고를 3초마다 세 자리씩(휴대폰은 두 자리) 바꿔 보여 준다.
@@ -194,7 +182,7 @@ window.ITKMotion = function () {
 
   // ── 스크롤을 따라 움직이는 깊이감 (PC). 창을 줄이면 저절로 풀린다
   var mm = gsap.matchMedia();
-  mm.add('(min-width:901px)', function () {
+  mm.add('(min-width:1024px)', function () {
     var biz = $('#biz'), why = $('.why');
     biz.classList.add('par'); why.classList.add('par');
     // 타일 사진: 줄마다 같은 속도
@@ -225,13 +213,12 @@ window.ITKMotion = function () {
     }
     new MutationObserver(say).observe(b, { attributes: true, attributeFilter: ['class'], subtree: true }); say();
 
-    mm.add('(min-width:901px)', function () {
-      var st = { trigger: '#hv', start: 'top top', end: 'bottom top', scrub: true };
-      gsap.to(sl, { yPercent: 16, ease: 'none', scrollTrigger: st });
-      gsap.to(slides.map(function (s) { return $('.wr', s); }), { opacity: 0, ease: 'none', scrollTrigger: Object.assign({}, st, { end: '70% top' }) });
+    mm.add('(min-width:1024px)', function () {
+      // 내릴수록 글·버튼·이름표·탭이 함께 투명해진다. 사진과 어두운 배경은 그대로 (쓰는 곳은 banners.css 의 --fade)
+      gsap.fromTo(b, { '--fade': 1 }, { '--fade': 0, ease: 'none', scrollTrigger: { trigger: b, start: 'top top', end: '70% top', scrub: true } });
     });
     // 사진은 그대로 두고 마우스 둘레만 밝힌다 (빛은 banners.css 의 .im::after). 장마다 사진 크기가 달라 자리를 따로 잰다
-    mm.add('(hover:hover) and (pointer:fine) and (min-width:901px)', function () {
+    mm.add('(hover:hover) and (pointer:fine) and (min-width:1024px)', function () {
       var ims = $$('.im', sl), lit = false;
       function move(e) {
         var at = ims.map(function (im) { var r = im.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; });
