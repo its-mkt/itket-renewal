@@ -177,9 +177,22 @@ window.ITKMotion = function () {
     new MutationObserver(function (r) { if (r.some(function (x) { return x.target === ul && x.addedNodes.length > 1; })) ready(); }).observe(ul, { childList: true });
   })();
 
-  // ── 견적 안내 띠: 문구 다음에 버튼
-  enter($('.askband'), $$('.askband h2,.askband p'), { x: phone ? 0 : -30, y: phone ? 20 : 0, stagger: .1 });
-  enter($('.askband'), $$('.askbtns a'), { y: 20, duration: .6, stagger: .1, delay: .25 });
+  // ── 견적 안내 띠(마지막 구역): 남색 띠에서 시작해 아래쪽 가운데에서 파랑이 반원으로 퍼지며 한 번 채워진다. 글과 버튼은 처음부터 끝까지 보인다
+  (function () {
+    var band = $('.askband'); if (!band) return;
+    var ink = document.createElement('div'), o = { r: 0 };
+    ink.style.cssText = 'position:absolute;inset:0;background:#024ad8;clip-path:circle(0px at 50% 100%)';
+    gsap.set(band, { position: 'relative', overflow: 'hidden', backgroundColor: '#0a1d4e' }); gsap.set($('.wr', band), { position: 'relative' });
+    band.insertBefore(ink, band.firstChild);
+    // 아래쪽 가운데에서 위쪽 모서리까지. 도중에 창 크기가 바뀌어도 맞도록 매번 다시 잰다
+    function draw() { ink.style.clipPath = 'circle(' + Math.hypot(band.offsetWidth / 2, band.offsetHeight) * o.r + 'px at 50% 100%)'; }
+    // 위쪽 구역의 높이가 바뀌어도(고객사 전체 보기 등) 어긋나지 않게, 스크롤 위치가 아니라 띠가 실제로 보이는 정도로 시작한다
+    new IntersectionObserver(function (es, io) {
+      if (!es.some(function (e) { return e.isIntersecting; })) return;
+      io.disconnect();
+      gsap.to(o, { r: 1, duration: .8, ease: 'sine.inOut', onUpdate: draw, onComplete: function () { ink.remove(); gsap.set([band, $('.wr', band)], { clearProps: 'position,overflow,backgroundColor' }); } });
+    }, { threshold: .25 }).observe(band);
+  })();
 
   // ── 스크롤을 따라 움직이는 깊이감 (PC). 창을 줄이면 저절로 풀린다
   var mm = gsap.matchMedia();
@@ -191,14 +204,6 @@ window.ITKMotion = function () {
       gsap.fromTo(p, { yPercent: -8 }, { yPercent: 8, ease: 'none', scrollTrigger: { trigger: p.closest('li'), start: 'top bottom', end: 'bottom top', scrub: true } });
     });
     gsap.fromTo($('.why>img'), { yPercent: -8 }, { yPercent: 8, ease: 'none', scrollTrigger: { trigger: why, start: 'top bottom', end: 'bottom top', scrub: true } });
-    // 파란 띠: 짧은 둥근 판이 화면 폭으로 펼쳐진다. 바로 아래가 푸터(약 200)라 띠가 화면 아래에서 120 올라오면 다 펼쳐지게 한다. 글과 버튼은 판 안쪽 여백(48)을 지키도록 함께 모였다가 제자리로 간다
-    var band = $('.askband'), inner = $('.wr', band);
-    function cut() { var w = band.offsetWidth; return Math.max(w * .02, Math.min(w * .05, (w - 920) / 2)); }
-    function pull() { return Math.max(0, cut() + 48 - inner.offsetLeft); }
-    var open = gsap.timeline({ defaults: { ease: 'none', duration: 1 }, scrollTrigger: { trigger: band, start: 'top bottom', end: 'bottom bottom-=120', scrub: true, invalidateOnRefresh: true } });
-    open.fromTo(band, { clipPath: function () { return 'inset(0px ' + cut() + 'px 0px ' + cut() + 'px round 28px)'; } }, { clipPath: 'inset(0px 0px 0px 0px round 0px)' }, 0)
-      .fromTo(inner.firstElementChild, { x: pull }, { x: 0 }, 0)
-      .fromTo($('.askbtns'), { x: function () { return -pull(); } }, { x: 0 }, 0);
     return function () { biz.classList.remove('par'); why.classList.remove('par'); };
   });
 
