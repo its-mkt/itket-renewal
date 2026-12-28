@@ -6,7 +6,7 @@ const ROOT = path.resolve(__dirname, '..');
 const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
 
 // 호버는 마우스를 쓰는 PC 화면에서만. 휴대폰은 누른 뒤에도 호버 모양이 남으므로 :hover 가 든 선택자를 자동으로 이 조건 안에 넣는다
-const HOVER = '(hover:hover) and (pointer:fine) and (min-width:901px)';
+const HOVER = '(hover:hover) and (pointer:fine) and (min-width:1024px)';
 // 시안 CSS 가 헤더·푸터에 번지지 않게 모든 선택자 앞에 #itk 를 붙인다
 function scope(css) {
   css = css.replace(/\/\*[\s\S]*?\*\//g, '');

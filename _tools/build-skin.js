@@ -1,7 +1,7 @@
 // 최종 시안(drafts/final.html)을 고도몰 스킨 파일로 만든다. 기존 메인(main/index.html)은 건드리지 않는 별도 페이지.
 //   사용: node _tools/build-skin.js <스킨 폴더>   예: node _tools/build-skin.js ../itket.com/skin/front
 //   결과: main/renewal.html + _dbook/renewal/  → 주소 /main/html.php?htmid=main/renewal.html
-// 상품·사례는 시안에 담긴 수집 시점 값 그대로다 (고도몰 데이터 연결은 별도 작업). 견적 현황은 스킨에서 운영 견적 목록을 읽어 1분마다 바뀐다.
+// 상품은 시안에 담긴 수집 시점 값 그대로다 (고도몰 데이터 연결은 별도 작업). 구축사례는 게시판 목록의 최근 4건을 읽고, 견적 현황은 스킨에서 운영 견적 목록을 읽어 1분마다 바뀐다.
 const fs = require('fs');
 const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
@@ -53,7 +53,7 @@ const v = new Date().toISOString().replace(/\D/g, '').slice(2, 12);
 const html = live(body).replace(/<script defer src="[^"]*?([\w.]+\.js)"><\/script>/g, `<script defer src="${SKIN}$1?v=${v}"></script>`).replace(/(src|href)="assets\//g, `$1="${SKIN}assets/`).replace(/<script src="shared\/banners\.js"><\/script>/, `<script src="${SKIN}banners.js?v=${v}"></script>`);
 if (/"shared\/|"assets\//.test(html)) throw new Error('바꾸지 못한 경로가 남음');
 fs.writeFileSync(path.join(out, 'main/renewal.html'), `{*** 메인 리뉴얼 시안 (확인용) | main/html.php?htmid=main/renewal.html ***}
-{* its-mkt/itket-renewal 의 _tools/build-skin.js 가 만든 파일. 직접 고치지 않는다. 상품·사례는 수집 시점의 고정 값, 견적 현황은 운영 목록을 읽는다 *}
+{* its-mkt/itket-renewal 의 _tools/build-skin.js 가 만든 파일. 직접 고치지 않는다. 상품은 수집 시점의 고정 값, 구축사례는 게시판 목록, 견적 현황은 운영 목록을 읽는다 *}
 { # header }
 <meta name="robots" content="noindex, nofollow">
 <link type="text/css" rel="stylesheet" href="../_dbook/css/main.css" />
