@@ -24,8 +24,10 @@ window.ITKMotion = function () {
   $$('.sec .head').forEach(function (h) { enter(h, $$('.eb,h2,p', h), { y: up * .7, stagger: .1 }, 'top 88%'); });
 
   // ── 주요 IT 장비: 카드가 왼쪽부터 올라온다. 분류를 바꾸면 짧게 다시
-  enter($('#bestRow'), $$('#bestRow .track>*'), { y: 36, stagger: .09 });
-  $('#pills').addEventListener('click', function (e) { if (e.target.closest('button')) from($$('#bestRow .track>*'), { y: 14, duration: .4, stagger: .04 }); });
+  enter($('#bestRow'), $$('#bestRow>.promos,#bestRow .track>*'), { y: 36, stagger: .09 });
+  // 휴대폰의 미는 칩: 오른쪽에서 밀려 들어와 옆으로 이어지는 줄임을 알린다
+  if (phone) $$('.pills').forEach(function (t) { enter(t, $$('button', t), { x: 64, duration: .7, stagger: .06 }, 'top 92%'); });
+  $('#pills').addEventListener('click', function (e) { if (e.target.closest('button')) from($$('#bestRow>.promos,#bestRow .track>*'), { y: 14, duration: .4, stagger: .04 }); });
 
   // ── 사업영역: 타일이 줄 단위로 차례차례
   var tiles = $$('#biz>li'); gsap.set(tiles, { opacity: 0, y: up });
@@ -90,10 +92,12 @@ window.ITKMotion = function () {
   else enter($('.stories'), $$('.stories button'), { y: up, stagger: .12, delay: .15 });
   // 사례는 목록을 눌러야 바뀐다 (final.html 의 onclick). 마우스를 올리는 것만으로는 바뀌지 않는다. 태블릿은 큰 사진·글을 옆으로 밀어도 바뀐다. 휴대폰은 카드 줄(#caseRow)이 대신 나온다
   (function () {
-    var box = $('#cases'), lead = $('#lead'), rows = $$('.stories button'), n = rows.length; if (!box.pick || n < 2) return;
+    var box = $('#cases'), lead = $('#lead'), rows = $$('.stories button'); if (!box.pick) return;
     function now() { return rows.findIndex(function (r) { return r.getAttribute('aria-pressed') === 'true'; }); }
     // 큰 사진을 미리 받아 두어 처음 바꿀 때도 빈 칸이 보이지 않게
     ScrollTrigger.create({ trigger: box, start: 'top 140%', once: true, onEnter: function () { $$('.stories img').forEach(function (i) { new Image().src = i.dataset.fb; }); } });
+    // 분류마다 글 수가 달라 보이는 줄만 센다
+    function count() { return rows.filter(function (r) { return !r.hidden; }).length; }
     // 새 사진이 준비될 때까지만 앞 사진을 남겨 깜빡임을 막는다
     function swap(i) {
       if (i === now()) return;
@@ -107,6 +111,7 @@ window.ITKMotion = function () {
       if (x0 === null) return;
       var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0, d = dx < 0 ? 1 : -1; x0 = null;
       if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+      var n = count(); if (n < 2) return;
       swap((now() + d + n) % n); from([$('#lead .ph')].concat($$('#lead .tx>*')), { x: d * 28, duration: .4 });
     }, { passive: true });
   })();
@@ -176,10 +181,6 @@ window.ITKMotion = function () {
   enter($('.askband'), $$('.askband h2,.askband p'), { x: phone ? 0 : -30, y: phone ? 20 : 0, stagger: .1 });
   enter($('.askband'), $$('.askbtns a'), { y: 20, duration: .6, stagger: .1, delay: .25 });
 
-  // ── 오시는 길: 참고 정보라 가볍게
-  enter($('.way'), $('.way'), { y: up * .7 }, 'top 90%');
-  enter($('.way'), $$('.winfo dl>div'), { y: 14, duration: .5, stagger: .08, delay: .2 }, 'top 85%');
-
   // ── 스크롤을 따라 움직이는 깊이감 (PC). 창을 줄이면 저절로 풀린다
   var mm = gsap.matchMedia();
   mm.add('(min-width:1024px)', function () {
@@ -190,11 +191,11 @@ window.ITKMotion = function () {
       gsap.fromTo(p, { yPercent: -8 }, { yPercent: 8, ease: 'none', scrollTrigger: { trigger: p.closest('li'), start: 'top bottom', end: 'bottom top', scrub: true } });
     });
     gsap.fromTo($('.why>img'), { yPercent: -8 }, { yPercent: 8, ease: 'none', scrollTrigger: { trigger: why, start: 'top bottom', end: 'bottom top', scrub: true } });
-    // 파란 띠: 짧은 둥근 판이 화면 폭으로 펼쳐진다. 글과 버튼은 판 안쪽 여백(48)을 지키도록 함께 모였다가 제자리로 간다
+    // 파란 띠: 짧은 둥근 판이 화면 폭으로 펼쳐진다. 바로 아래가 푸터(약 200)라 띠가 화면 아래에서 120 올라오면 다 펼쳐지게 한다. 글과 버튼은 판 안쪽 여백(48)을 지키도록 함께 모였다가 제자리로 간다
     var band = $('.askband'), inner = $('.wr', band);
     function cut() { var w = band.offsetWidth; return Math.max(w * .02, Math.min(w * .05, (w - 920) / 2)); }
     function pull() { return Math.max(0, cut() + 48 - inner.offsetLeft); }
-    var open = gsap.timeline({ defaults: { ease: 'none', duration: 1 }, scrollTrigger: { trigger: band, start: 'top bottom', end: 'top 55%', scrub: true, invalidateOnRefresh: true } });
+    var open = gsap.timeline({ defaults: { ease: 'none', duration: 1 }, scrollTrigger: { trigger: band, start: 'top bottom', end: 'bottom bottom-=120', scrub: true, invalidateOnRefresh: true } });
     open.fromTo(band, { clipPath: function () { return 'inset(0px ' + cut() + 'px 0px ' + cut() + 'px round 28px)'; } }, { clipPath: 'inset(0px 0px 0px 0px round 0px)' }, 0)
       .fromTo(inner.firstElementChild, { x: pull }, { x: 0 }, 0)
       .fromTo($('.askbtns'), { x: function () { return -pull(); } }, { x: 0 }, 0);
