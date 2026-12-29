@@ -13,9 +13,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
   var bulk = document.createElement('a');
   bulk.href = LINK; bulk.setAttribute('aria-label', '대량 구매 맞춤 견적');
-  bulk.innerHTML = '<img src="' + 'assets/final/float-bulk.png' + '" alt=""><b>대량<br>구매</b>';
+  bulk.innerHTML = '<img src="' + 'assets/final/float-bulk.png' + '" alt="">';
   pack.setAttribute('aria-label', '우리 회사 맞춤형 IT 패키지'); pack.classList.add('pk');
-  pack.insertAdjacentHTML('beforeend', '<b>패키지</b>');
   box.insertBefore(bulk, pack); box.classList.add('fl2', 'set'); // set: 처음 자리를 잡을 때는 뒤집히는 움직임 없이
 
   // 뒤집기: 대량 구매가 앞면, 패키지가 뒷면. 늘 같은 방향으로 180도씩 더 돈다

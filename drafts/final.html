@@ -370,8 +370,8 @@ button{border:0;background:none;padding:0}
 .wr{width:min(1280px,100% - 76px)}
 }
 @media(max-width:1279px){
-/* 주제가 7개라 칸을 똑같이 나누면 긴 이름이 두 줄이 되므로, 1279 이하는 글자 길이에 맞춰 나눈다 */
-.htabs{grid-template-columns:repeat(7,auto)} .htabs button{white-space:nowrap}
+/* 칸 폭은 모두 같다. 태블릿은 글자를 14 로 줄여 이름 사이를 띄운다 */
+.htabs button{white-space:nowrap}
 .track{grid-auto-columns:calc((100% - 48px)/3)}
 .pin .track{grid-auto-columns:calc((100% - 24px)/2)}
 .arrow.prev{left:-16px}.arrow.next{right:-16px}
@@ -397,8 +397,8 @@ button{border:0;background:none;padding:0}
 /* 배너: 태블릿은 PC 배치(글 왼쪽, 주제 이름 탭)를 한 단계 줄여 쓴다. 휴대폰 배치는 아래 767 이하 묶음. 터치 화면은 올려서 멈출 수 없으므로 멈춤 버튼은 1023 이하 모두 둔다 */
 .slide1 h2{font-size:40px}
 .slide1 .acts a{min-height:48px;padding:0 20px}
-.hnav .wr{gap:0;padding-right:64px}
-.htabs{gap:8px}
+.hnav .wr{gap:0;padding-right:0}
+.htabs{gap:8px} .htabs button{font-size:14px} .htabs button:not([aria-current=true]){color:rgba(255,255,255,.7)}
 /* 멈추면 막대도 그 자리에 서고, 다시 재생하면 남은 만큼 이어서 간다 */
 .hero.hold .htabs button[aria-current=true] i{animation-play-state:paused}
 .hplay{display:grid;place-items:center;flex:none;width:48px;height:48px;color:#fff}
@@ -715,13 +715,13 @@ main>:not(.hv) .wr,main>.wr{width:auto;margin-left:16px;margin-right:96px}
 
   // ── 배너: [짧은 이름, 링크, 사진, 제목, 설명, 버튼]. 1번(AI·회사 소개)과 3번(기업 대량 구매)은 새로 만든 것, 나머지 사진·링크는 운영 메인 그대로
   var HERO = [
-    ['AI 인프라','/company/philosophy.php','assets/final/tag-ai.jpg','IT 인프라 전문 쇼핑몰,<br>아이티스정보통신','2000년 설립된 HP 공식 파트너로, AI 서버부터 PC까지<br>기업에 필요한 IT 장비를 판매하고 설치·유지보수까지 책임집니다.','회사 알아보기'],
-    ['AX 맞춤 견적','/ws/ws_intro.php',B+'slider_511517418/e79e8e575dddcdc560e82232be7b872e_83053.jpg','서버·워크스테이션<br>AX 맞춤 견적 컨설팅','전문 기술팀이 업무 환경에 맞는 최적의 구성을 제안합니다.<br>AI·설계·영상 등 용도와 예산에 맞춰 견적을 드립니다.','제품 살펴보기'],
-    ['기업 대량 구매','/board/list.php?bdId=Constructioncase','assets/final/tag-bulk.jpg','기업 대량 구매,<br>견적부터 납품까지 한 번에','사내 PC 교체부터 신규 입사자·지점 장비까지,<br>필요한 대수와 예산에 맞춰 구성을 제안합니다.','납품 사례 보기'],
-    ['IT 컨설팅/유지보수','/maint/maint_intro.php',B+'slider_511517418/c8dc3b68b8a08f03c9115d2402e17eac_76788.jpg','IT 인프라 컨설팅<br>유지보수·기술 지원','전문 기술팀이 안정적인 IT 환경을 구축하고,<br>기업 규모와 성장 단계에 맞는 인프라를 제안합니다.','유지보수 안내'],
+    ['AI 인프라','/company/philosophy.php','assets/final/tag-ai.jpg','AI 도입의 시작,<br>아이티스정보통신','HP 공식 파트너가 운영하는 IT 장비 전문 쇼핑몰, 아이티켓.<br>AI 서버부터 PC까지 견적·설치·유지보수를 한 번에 해결하세요.','회사 알아보기'],
+    ['AX 맞춤 견적','/ws/ws_intro.php',B+'slider_511517418/e79e8e575dddcdc560e82232be7b872e_83053.jpg','서버·워크스테이션<br>AX 맞춤 견적 컨설팅','업무 환경에 맞는 최적의 구성을 제안합니다.<br>AI·설계·영상 등 용도와 예산에 맞춰 견적을 드립니다.','제품 살펴보기'],
+    ['기업 대량 구매','/board/list.php?bdId=Constructioncase','assets/final/tag-bulk.jpg','기업 대량 구매,<br>견적부터 납품까지 한 번에','사내 PC 교체부터 기업 IT 인프라 구축, 대량 구매까지<br>필요한 대수와 예산에 맞춰 구성을 제안합니다.','납품 사례 보기'],
+    ['IT 유지보수','/maint/maint_intro.php',B+'slider_511517418/c8dc3b68b8a08f03c9115d2402e17eac_76788.jpg','IT 인프라 컨설팅<br>유지보수·기술 지원','기업 규모와 성장 단계에 맞는 IT 환경을 구축하고,<br>안정적으로 운영되도록 꾸준히 관리합니다.','유지보수 안내'],
     ['IT 솔루션','/sol/sol_intro.php',B+'slider_511517418/45a463188fe65476c4775acc48843075_87372.jpg','안정성과 보안을 갖춘<br>기업용 IT 솔루션','화상회의·이중화·방화벽까지,<br>기업 환경에 최적화된 인프라를 구축합니다.','솔루션 살펴보기'],
     ['데모 장비 지원','/demo/demo_intro.php','assets/final/hero-demo.jpg','HP AI 워크스테이션<br>데모 장비 지원','도입 전 실사용 테스트로<br>성능과 호환성을 검증하세요.','데모 신청 안내'],
-    ['HP 인증','/board/view.php?bdId=notice&sno=6',B+'slider_511517418/048a89bc7fd5c20882af6b8c5ab8aa5d_62339.jpg','HP가 인증한 최고 등급의<br>ESG 우수 파트너','HP Amplify Impact FY26에 선정된 HP 공식 파트너로서,<br>지속가능한 IT 장비 도입을 제안합니다.','인증 내용 보기']
+    ['HP 파트너','/board/view.php?bdId=notice&sno=6',B+'slider_511517418/048a89bc7fd5c20882af6b8c5ab8aa5d_62339.jpg','HP가 인증한 최고 등급의<br>ESG 우수 파트너','HP Amplify Impact FY26에 선정된 HP 공식 파트너로서,<br>지속가능한 IT 장비 도입을 제안합니다.','인증 내용 보기']
   ];
   var hero = $('hero'), htabs = $('htabs');
   $('slides').innerHTML = each(HERO, function(h, i){
