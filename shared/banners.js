@@ -62,10 +62,10 @@ document.addEventListener('DOMContentLoaded', function () {
     { name: '펼침 패널', cls: 'b4', make: function (el) {
       var P = [
         ['AX 맞춤 견적', '/ws/ws_intro.php', B + 'e79e8e575dddcdc560e82232be7b872e_83053.jpg', '서버·워크스테이션<br>AX 맞춤 견적 컨설팅', '업무 환경에 맞는 최적의 구성을 제안합니다.', '제품 살펴보기'],
-        ['대량 구매', '/board/list.php?bdId=Constructioncase', F + 'tag-bulk.jpg', '여러 대도 한 번에,<br>대량 구매 맞춤 견적', '필요한 대수와 예산에 맞춰 구성을 제안합니다.', '납품 사례 보기'],
-        ['인프라 컨설팅', '/maint/maint_intro.php', B + 'c8dc3b68b8a08f03c9115d2402e17eac_76788.jpg', 'IT 인프라 컨설팅<br>유지보수·기술 지원', '기업 규모와 성장 단계에 맞는 인프라를 제안합니다.', '유지보수 안내'],
+        ['기업 대량 구매', '/board/list.php?bdId=Constructioncase', F + 'tag-bulk.jpg', '기업 대량 구매,<br>견적부터 납품까지 한 번에', '회사에 필요한 대수와 예산에 맞춰 구성을 제안합니다.', '납품 사례 보기'],
+        ['IT 컨설팅/유지보수', '/maint/maint_intro.php', B + 'c8dc3b68b8a08f03c9115d2402e17eac_76788.jpg', 'IT 인프라 컨설팅<br>유지보수·기술 지원', '기업 규모와 성장 단계에 맞는 인프라를 제안합니다.', '유지보수 안내'],
         ['IT 솔루션', '/sol/sol_intro.php', B + '45a463188fe65476c4775acc48843075_87372.jpg', '안정성과 보안을 갖춘<br>기업용 IT 솔루션', '화상회의·이중화·방화벽까지 구축합니다.', '솔루션 살펴보기'],
-        ['데모 장비', '/demo/demo_intro.php', F + 'hero-demo.jpg', 'HP AI 워크스테이션<br>데모 장비 지원', '도입 전 실사용 테스트로 성능을 검증하세요.', '데모 신청 안내']
+        ['데모 장비 지원', '/demo/demo_intro.php', F + 'hero-demo.jpg', 'HP AI 워크스테이션<br>데모 장비 지원', '도입 전 실사용 테스트로 성능을 검증하세요.', '데모 신청 안내']
       ];
       el.innerHTML = each(P, function (p) {
         return '<div class="pn"><img src="' + p[2] + '" alt=""><button type="button" class="tb">' + p[0] + '</button><div class="bd"><h2>' + p[3] + '</h2><p class="tx">' + p[4] + '</p>' + acts('p', [p[1], p[5]]) + '</div></div>';
@@ -111,7 +111,7 @@ document.addEventListener('DOMContentLoaded', function () {
       // [사진(assets/final, _tools/banner-photos.js 로 만듦), 이름표 [이름, 링크, 점의 가로 %, 세로 %, (767 이하에서 쓸 가로 %, 세로 %)]]. 좁은 화면은 사진이 일부만 보이고 제목이 바로 아래라 자리를 따로 잡는다. HP 인증은 우리 회사 인증 마크가 든 사진이라 그대로 둔다
       var L = '/goods/goods_list.php?cateCd=', G = '/goods/goods_view.php?goodsNo=';
       var T = [
-        ['tag-ai', [['GPU 서버', L + '029', 70, 80]]],
+        ['tag-ai', [['GPU 서버', L + '029', 60.5, 72.5]]],
         ['tag-ws', [['워크스테이션', L + '018002', 59, 68], ['전문가용 모니터', L + '018010', 81, 44]]],
         ['tag-bulk', [['모니터', L + '019015', 70, 34], ['데스크탑', L + '019013', 56, 60]]],
         ['tag-server', [['서버', L + '021001', 45, 66], ['유지보수·기술 지원', '/maint/maint_intro.php', 66, 77]]],
