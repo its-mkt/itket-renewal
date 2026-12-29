@@ -32,7 +32,7 @@ async (page) => {
       };
       const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d'); x.imageSmoothingQuality = 'high';
       if (arg.src) {
-        const im = await load(S + arg.src), w = im.width * H / im.height, L = arg.left, cut = arg.cut || 0; // cut: 사진 왼쪽에서 버리는 폭
+        const im = await load(arg.src[0] === '/' ? arg.src : S + arg.src), w = im.width * H / im.height, L = arg.left, cut = arg.cut || 0; // cut: 사진 왼쪽에서 버리는 폭
         // 왼쪽: 사진의 왼쪽 끝을 축으로 뒤집은 것 (맞닿는 곳이 이어진다)
         const scene = (g) => { g.save(); g.translate(L, 0); g.scale(-1, 1); g.drawImage(im, -cut, 0, w, H); g.restore(); g.save(); g.beginPath(); g.rect(L, 0, W, H); g.clip(); g.drawImage(im, L - cut, 0, w, H); g.restore(); };
         x.filter = 'blur(38px)'; x.save(); x.translate(-60, -40); x.scale(1.06, 1.085); scene(x); x.restore(); x.filter = 'none';
@@ -90,8 +90,10 @@ async (page) => {
     }, { name, arg })]);
     await d.saveAs(ROOT + 'assets/final/' + name); out.push(name);
   };
+  await make('tag-ai.jpg', { src: '34ba8b6edb202572288b2092339650b6_31385.png', left: 620, cut: 203 }); // 1번 AI 인프라·회사 소개
   await make('tag-ws.jpg', { src: '1dbb8bfa393b7d1f29233fa6268eba2a_96820.png', left: 620 });
   await make('tag-office.jpg', { src: '88b2be1ee95d3a87468d4f833dabda30_88441.png', left: 640, cut: 140 });
+  await make('tag-bulk.jpg', { src: '/assets/final/room-class.jpg', left: 620, cut: 217 }); // 2번 대량 구매 (tag-office 는 예전 2번 파트너십)
   await make('tag-server.jpg', { src: 'b78448b67da18864780a16605948bb8b_61690.jpg', left: 440 });
   await make('tag-sol.jpg', { rack: 11265 });
   await make('tag-demo.jpg', { items: [[11282, 1480, 745, 490, true], [11234, 1090, 760, 520], [11012, 880, 800, 170]] });

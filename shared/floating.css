@@ -1,0 +1,25 @@
+/* 오른쪽에 떠 있는 버튼: 운영 패키지 그림 자리에 대량 구매를 번갈아 보여준다 (shared/floating.js). 운영 푸터의 .sticky-button 을 고치지 않고 덧댄다 */
+/* 앞뒷면처럼 세로축으로 뒤집힌다. 각도는 floating.js 가 준다. 그림이 칸 오른쪽으로 치우쳐 있어(left:15%) 축도 그림 가운데인 65% */
+.sticky-button .carbon_footprint:not(.fl2){visibility:hidden} /* 준비되기 전에 패키지가 먼저 보이지 않게 */
+.sticky-button .carbon_footprint.fl2{perspective:600px}
+.sticky-button .carbon_footprint.fl2.set a{transition:none}
+.sticky-button .carbon_footprint.fl2 a{position:absolute;inset:0;visibility:hidden;transform-origin:65% 50%;backface-visibility:hidden;transition:transform .7s cubic-bezier(.4,0,.2,1),visibility .7s}
+.sticky-button .carbon_footprint.fl2 a.on{visibility:visible}
+.sticky-button .carbon_footprint.fl2 a b{display:none}
+.sticky-button .carbon_footprint.fl2 a:focus-visible{outline:2px solid #024ad8;outline-offset:4px}
+/* 태블릿·휴대폰: 그림 대신 56px 동그라미로 접어 본문을 덜 가린다. 아래에서부터 상담 → 이것 → Quick, 사이 8px */
+@media(max-width:1023px){
+.sticky-button .carbon_footprint.fl2{width:56px;height:56px;bottom:84px}
+.sticky-button .carbon_footprint.fl2 a{transform-origin:50% 50%}
+.sticky-button .carbon_footprint.fl2 a img{display:none}
+.sticky-button .carbon_footprint.fl2 a b{display:flex;align-items:center;justify-content:center;height:100%;border-radius:50%;background:#024ad8;box-shadow:0 0 10px rgba(0,0,0,.2);font-size:14px;font-weight:700;line-height:1.2;letter-spacing:-.02em;text-align:center;color:#fff}
+.sticky-button .carbon_footprint.fl2 a.pk b{background:#c9e0fc;color:#0e3191}
+.sticky-button:has(.fl2) p.q_menu_btn{bottom:148px}
+.sticky-button:has(.fl2) .q_menu{bottom:212px}
+}
+@media(max-width:768px){
+.sticky-button .carbon_footprint.fl2{bottom:74px}
+.sticky-button:has(.fl2) p.q_menu_btn{bottom:138px}
+.sticky-button:has(.fl2) .q_menu{bottom:202px}
+}
+@media(prefers-reduced-motion:reduce){.sticky-button .carbon_footprint.fl2 a{transition:none}.sticky-button .carbon_footprint.fl2 img{animation:none}}

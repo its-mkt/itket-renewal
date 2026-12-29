@@ -123,7 +123,7 @@
 #itk .b9{background:#111;color:#fff}
 #itk .b9 .slide1 .wr{padding-bottom:128px}
 #itk .b9 .bot{position:absolute;z-index:3;left:0;right:0;bottom:28px}
-#itk .b9 .pk{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+#itk .b9 .pk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
 /* 창이 좁으면 오른쪽 끝을 사이트 퀵메뉴가 덮으므로 그만큼 비운다 */
 @media(max-width:1599px){#itk .b9 .pk{padding-right:80px}}
 @media(min-width:1024px){#itk .b9 .wr{width:min(1280px,100% - 76px)}}
@@ -242,9 +242,9 @@
 
 @media(max-width:1279px){
 #itk .b10 .slide1{--x:.7}
-#itk .b10 .slide1:nth-child(2){--x:.55}
-#itk .b10 .slide1:nth-child(3){--x:.4}
-#itk .b10 .slide1:nth-child(4){--x:.5}
+#itk .b10 .slide1:nth-child(3){--x:.55}
+#itk .b10 .slide1:nth-child(4){--x:.4}
+#itk .b10 .slide1:nth-child(5){--x:.5}
 #itk .bn h2,#itk .b5 h2{font-size:46px}
 #itk .b9 .pk button{flex-direction:column;justify-content:center;gap:4px;padding:8px 4px}
 #itk .b9 .pk img{height:42px;padding:3px}
@@ -342,25 +342,25 @@
 }
 /* 배너 9번. 태블릿: 글이 왼쪽이라 이름표가 글 오른쪽에 오도록 사진과 점 자리를 옮긴다. 가로로 눕힌 휴대폰(높이 500 이하)은 뺀다 */
 @media(min-width:768px) and (max-width:1023px) and (min-height:501px){
-#itk .b10 .slide1:nth-child(1){--x:.66}
-#itk .b10 .slide1:nth-child(2){--x:.5}
-#itk .b10 .slide1:nth-child(3){--x:.55}
-#itk .b10 .slide1:nth-child(4){--x:.7}
-#itk .b10 .slide1:nth-child(5){--x:.65}
-#itk .b10 .slide1:is(:nth-child(2),:nth-child(5)) .im a{left:var(--ml);top:var(--mt)}
-#itk .b10 .slide1:nth-child(1) .im a:nth-of-type(1){left:62%}
-#itk .b10 .slide1:nth-child(1) .im a:nth-of-type(2){left:78%}
-#itk .b10 .slide1:nth-child(3) .im a:nth-of-type(1){left:55%;top:45%}
-#itk .b10 .slide1:nth-child(4) .im a:nth-of-type(1){left:74%}
-#itk .b10 .slide1:nth-child(4) .im a:nth-of-type(2){left:62%}
+#itk .b10 .slide1:nth-child(2){--x:.66}
+#itk .b10 .slide1:nth-child(3){--x:.5}
+#itk .b10 .slide1:nth-child(4){--x:.55}
+#itk .b10 .slide1:nth-child(5){--x:.7}
+#itk .b10 .slide1:nth-child(6){--x:.65}
+#itk .b10 .slide1:is(:nth-child(3),:nth-child(6)) .im a{left:var(--ml);top:var(--mt)}
+#itk .b10 .slide1:nth-child(2) .im a:nth-of-type(1){left:62%}
+#itk .b10 .slide1:nth-child(2) .im a:nth-of-type(2){left:78%}
+#itk .b10 .slide1:nth-child(4) .im a:nth-of-type(1){left:55%;top:45%}
+#itk .b10 .slide1:nth-child(5) .im a:nth-of-type(1){left:74%}
+#itk .b10 .slide1:nth-child(5) .im a:nth-of-type(2){left:62%}
 }
 @media(max-width:767px),(max-width:960px) and (max-height:500px) and (orientation:landscape){
 /* 문구가 아래로 내려오므로 사진은 위쪽에 두고 아래를 검게 흐린다 */
 #itk .b10 .slide1:nth-child(n){--x:.85}
-#itk .b10 .slide1:nth-child(2){--x:.75}
-#itk .b10 .slide1:nth-child(3){--x:.7}
-#itk .b10 .slide1:nth-child(5){--x:.81}
-#itk .b10 .slide1:nth-child(6){--x:.62}
+#itk .b10 .slide1:nth-child(3){--x:.75}
+#itk .b10 .slide1:nth-child(4){--x:.7}
+#itk .b10 .slide1:nth-child(6){--x:.81}
+#itk .b10 .slide1:nth-child(7){--x:.62}
 #itk .b10 .im{--w:max(100cqw,112cqh);top:-20px;transform:none;overflow:clip}
 #itk .b10 .im a{left:var(--ml);top:var(--mt)}
 #itk .b10 .im::before{background:linear-gradient(0deg,#111,rgba(17,17,17,.55) 45%,rgba(17,17,17,.1))}
@@ -383,13 +383,13 @@
 #itk .hvt .slide1 .wr{justify-content:flex-start;padding-top:calc(var(--top) + 24px)}
 #itk .b4 .bd{top:24px;bottom:auto}
 #itk .b10 .slide1:nth-child(n){--x:.9}
-#itk .b10 .slide1:nth-child(1){--x:.84}
-#itk .b10 .slide1:is(:nth-child(2),:nth-child(3),:nth-child(6)){--x:.5}
-#itk .b10 .slide1:nth-child(2){--x:.25}
-#itk .b10 .slide1:nth-child(4){--x:.7}
+#itk .b10 .slide1:nth-child(2){--x:.84}
+#itk .b10 .slide1:is(:nth-child(3),:nth-child(4),:nth-child(7)){--x:.5}
+#itk .b10 .slide1:nth-child(3){--x:.5}
+#itk .b10 .slide1:nth-child(5){--x:.7}
 #itk .b10 .im{--w:max(100cqw,210.53cqh);top:0}
 #itk .b10 .im a{left:var(--l);top:var(--t)}
-#itk .b10 .slide1:nth-child(2) .im a:first-of-type{left:var(--ml);top:var(--mt)}
+#itk .b10 .slide1:nth-child(3) .im a:first-of-type{left:var(--ml);top:var(--mt)}
 #itk .b10 .im::before{background:linear-gradient(90deg,rgba(0,0,0,.78),rgba(0,0,0,.5) 45%,rgba(0,0,0,.08) 80%)}
 #itk .b8 .rm{top:var(--top);left:50%;bottom:auto;height:400px;border-radius:var(--r-panel) 0 0 var(--r-panel)}
 #itk .b8 .in{padding-top:calc(var(--top) + 24px)}
