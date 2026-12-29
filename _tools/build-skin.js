@@ -23,10 +23,11 @@ const script = page.match(/<script>(document\.addEventListener\('DOMContentLoade
 
 const LIB = 'assets/www.itket.com/data/skin/front/designbook_air_RES/_dbook/js/lib/';
 const files = {
-  'renewal.css': read('shared/base.css') + css + read('shared/banners.css'),
+  'renewal.css': read('shared/base.css') + css + read('shared/banners.css') + read('shared/floating.css'),
   'data.js': js(read('shared/data.js'), '"'),
   'shop.js': read('shared/shop.js'),
   'banners.js': js(read('shared/banners.js'), "'"),
+  'floating.js': js(read('shared/floating.js'), "'"),
   'final.js': js(script, "'"),
   'motion.js': read('shared/motion.js'),
   // 운영 스킨의 GSAP 파일. 테스트 스킨에 없을 수 있어 함께 넣는다
@@ -50,7 +51,7 @@ copy('assets/products', (n) => all.includes(`products/${n}`));
 copy('assets/products/cut', (n) => new RegExp(`\\b${n.replace(/\.png$/, '')}\\b`).test(files['banners.js']));
 
 const v = new Date().toISOString().replace(/\D/g, '').slice(2, 12);
-const html = live(body).replace(/<script defer src="[^"]*?([\w.]+\.js)"><\/script>/g, `<script defer src="${SKIN}$1?v=${v}"></script>`).replace(/(src|href)="assets\//g, `$1="${SKIN}assets/`).replace(/<script src="shared\/banners\.js"><\/script>/, `<script src="${SKIN}banners.js?v=${v}"></script>`);
+const html = live(body).replace(/<script defer src="[^"]*?([\w.]+\.js)"><\/script>/g, `<script defer src="${SKIN}$1?v=${v}"></script>`).replace(/(src|href)="assets\//g, `$1="${SKIN}assets/`).replace(/<script src="shared\/(banners|floating)\.js"><\/script>/g, `<script src="${SKIN}$1.js?v=${v}"></script>`);
 if (/"shared\/|"assets\//.test(html)) throw new Error('바꾸지 못한 경로가 남음');
 fs.writeFileSync(path.join(out, 'main/renewal.html'), `{*** 메인 리뉴얼 시안 (확인용) | main/html.php?htmid=main/renewal.html ***}
 {* its-mkt/itket-renewal 의 _tools/build-skin.js 가 만든 파일. 직접 고치지 않는다. 상품은 수집 시점의 고정 값, 구축사례는 게시판 목록, 견적 현황은 운영 목록을 읽는다 *}

@@ -237,6 +237,7 @@
 })();
 </script>
 <link rel="stylesheet" href="shared/banners.css">
+<link rel="stylesheet" href="shared/floating.css">
 <link rel="stylesheet" href="shared/base.css">
 <style>
 #itk{--ink:#000;--sub:#454545;--gray:#666;--line:#e3e3e3;--soft:#f5f6f8;--blue:#024ad8;--blue-d:#0e3191;--navy:#0a1d4e;--ease:cubic-bezier(.2,.7,.2,1);--r-panel:20px;--r-card:12px;--r-btn:12px;--r-btn-s:8px;--r-tag:4px;}
@@ -298,7 +299,7 @@
 #itk .hero :focus-visible{outline-color:#fff}
 #itk .hnav{position:absolute;left:0;right:0;bottom:0;z-index:3}
 #itk .hnav .wr{display:flex;align-items:center;gap:24px;padding-bottom:24px;padding-right:80px}
-#itk .htabs{flex:1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+#itk .htabs{flex:1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:16px}
 #itk .htabs button{position:relative;min-height:48px;padding-top:16px;text-align:left;font-size:16px;font-weight:600;color:rgba(255,255,255,.5);transition:color .2s}
 #itk .htabs button::before,#itk .htabs i{content:"";position:absolute;left:0;top:0;width:100%;height:4px;border-radius:4px;background:rgba(255,255,255,.18)}
 #itk .htabs i{background:#fff;transform:scaleX(0);transform-origin:left}
@@ -577,6 +578,8 @@
 #itk .slide1 h2{font-size:40px}
 #itk .slide1 .acts a{min-height:48px;padding:0 20px}
 #itk .hnav .wr{gap:16px}
+#itk .htabs{grid-template-columns:repeat(7,auto)}
+#itk .htabs button{white-space:nowrap}
 #itk .hero.hold .htabs button[aria-current=true] i{animation-play-state:paused}
 #itk .hplay{display:grid;place-items:center;flex:none;width:48px;height:48px;color:#fff}
 #itk .hplay svg{width:16px;height:16px;fill:currentColor}
@@ -663,8 +666,8 @@
 #itk .slide1 p br{display:none}
 #itk .slide1 .acts{margin-top:24px}
 #itk .slide1 .acts a{min-height:48px;padding:0 20px;font-size:16px}
-#itk .hnav .wr{align-items:center;justify-content:center;gap:0;padding-right:0;padding-bottom:16px}
-#itk .htabs{flex:none;display:flex;gap:0;margin-left:8px}
+#itk .hnav .wr{align-items:center;justify-content:flex-start;gap:0;padding-right:0;padding-bottom:16px}
+#itk .htabs{flex:none;display:flex;gap:0;margin-left:calc(min(50vw - 120px,100vw - 312px) - 16px)}
 #itk .htabs button{flex:none;width:24px;min-height:48px;padding:0;font-size:0;transition:width .3s var(--ease)}
 #itk .htabs button[aria-current=true]{width:48px}
 #itk .htabs button::before,#itk .htabs i{left:8px;right:8px;top:calc(50% - 4px);width:auto;height:8px;border-radius:8px}
@@ -2230,6 +2233,7 @@ document.addEventListener("DOMContentLoaded", function() {
   </section>
   </div></div>
   <script src="shared/banners.js"></script>
+  <script src="shared/floating.js"></script>
 
   <section class="wr sec best">
     <div class="head"><span class="eb">PRODUCTS</span><h2>주요 IT 장비</h2></div>
@@ -2345,11 +2349,12 @@ document.addEventListener("DOMContentLoaded", function() {
   }
   // 누를 때마다 멈춤/재생을 바꾸는 버튼. 멈춘 동안 box 에 stop 을 붙인다
 
-  // ── 배너: [짧은 이름, 링크, 사진, 제목, 설명, 버튼]. 사진·링크는 운영 메인 6종 그대로
+  // ── 배너: [짧은 이름, 링크, 사진, 제목, 설명, 버튼]. 1번(AI·회사 소개)과 3번(대량 구매)은 새로 만든 것, 나머지 사진·링크는 운영 메인 그대로
   var HERO = [
-    ['맞춤 견적','/ws/ws_intro.php',B+'slider_511517418/e79e8e575dddcdc560e82232be7b872e_83053.jpg','서버·워크스테이션<br>맞춤 견적 컨설팅','전문 기술팀이 업무 환경에 맞는 최적의 구성을 제안하고,<br>장비 선택부터 견적까지 안내합니다.','제품 살펴보기'],
-    ['파트너십','/company/philosophy.php',B+'slider_511517418/d273aeb9bc161c8f588bb6eb08f126c9_82688.jpg','고객의 성장과 함께하는<br>IT 인프라 파트너','풍부한 현장 경험으로 최적의 솔루션을 설계하고,<br>도입 기획부터 유지관리까지 기술력으로 지원합니다.','회사 알아보기'],
-    ['유지보수','/maint/maint_intro.php',B+'slider_511517418/c8dc3b68b8a08f03c9115d2402e17eac_76788.jpg','IT 인프라 컨설팅<br>유지보수·기술 지원','전문 기술팀이 안정적인 IT 환경을 구축하고,<br>기업 규모와 성장 단계에 맞는 인프라를 제안합니다.','유지보수 안내'],
+    ['AI 인프라','/company/philosophy.php','assets/final/tag-ai.jpg','AI 도입의 시작,<br>아이티스정보통신','2000년 설립된 HP 공식 파트너로,<br>AI 장비의 구성 상담부터 설치·유지보수까지 책임집니다.','회사 알아보기'],
+    ['AX 맞춤 견적','/ws/ws_intro.php',B+'slider_511517418/e79e8e575dddcdc560e82232be7b872e_83053.jpg','서버·워크스테이션<br>AX 맞춤 견적 컨설팅','전문 기술팀이 업무 환경에 맞는 최적의 구성을 제안하고,<br>장비 선택부터 견적까지 안내합니다.','제품 살펴보기'],
+    ['대량 구매','/board/list.php?bdId=Constructioncase','assets/final/tag-bulk.jpg','여러 대도 한 번에,<br>대량 구매 맞춤 견적','필요한 대수와 예산에 맞춰 구성을 제안하고,<br>견적부터 납품까지 한 팀이 함께합니다.','납품 사례 보기'],
+    ['인프라 컨설팅','/maint/maint_intro.php',B+'slider_511517418/c8dc3b68b8a08f03c9115d2402e17eac_76788.jpg','IT 인프라 컨설팅<br>유지보수·기술 지원','전문 기술팀이 안정적인 IT 환경을 구축하고,<br>기업 규모와 성장 단계에 맞는 인프라를 제안합니다.','유지보수 안내'],
     ['IT 솔루션','/sol/sol_intro.php',B+'slider_511517418/45a463188fe65476c4775acc48843075_87372.jpg','안정성과 보안을 갖춘<br>기업용 IT 솔루션','화상회의·이중화·방화벽까지,<br>기업 환경에 최적화된 인프라를 구축합니다.','솔루션 살펴보기'],
     ['데모 장비','/demo/demo_intro.php','assets/final/hero-demo.jpg','HP AI 워크스테이션<br>데모 장비 지원','도입 전 실사용 테스트로<br>성능과 호환성을 검증하세요.','데모 신청 안내'],
     ['HP 인증','/board/view.php?bdId=notice&sno=6',B+'slider_511517418/048a89bc7fd5c20882af6b8c5ab8aa5d_62339.jpg','HP가 인증한 최고 등급의<br>ESG 우수 파트너','HP Amplify Impact FY26에 선정된 HP 공식 파트너로서,<br>지속가능한 IT 장비 도입을 제안합니다.','인증 내용 보기']

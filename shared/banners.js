@@ -61,9 +61,9 @@ document.addEventListener('DOMContentLoaded', function () {
     } },
     { name: '펼침 패널', cls: 'b4', make: function (el) {
       var P = [
-        ['맞춤 견적', '/ws/ws_intro.php', B + 'e79e8e575dddcdc560e82232be7b872e_83053.jpg', '서버·워크스테이션<br>맞춤 견적 컨설팅', '업무 환경에 맞는 최적의 구성을 제안합니다.', '제품 살펴보기'],
-        ['파트너십', '/company/philosophy.php', B + 'd273aeb9bc161c8f588bb6eb08f126c9_82688.jpg', '고객의 성장과 함께하는<br>IT 인프라 파트너', '도입 기획부터 유지관리까지 지원합니다.', '회사 알아보기'],
-        ['유지보수', '/maint/maint_intro.php', B + 'c8dc3b68b8a08f03c9115d2402e17eac_76788.jpg', 'IT 인프라 컨설팅<br>유지보수·기술 지원', '기업 규모와 성장 단계에 맞는 인프라를 제안합니다.', '유지보수 안내'],
+        ['AX 맞춤 견적', '/ws/ws_intro.php', B + 'e79e8e575dddcdc560e82232be7b872e_83053.jpg', '서버·워크스테이션<br>AX 맞춤 견적 컨설팅', '업무 환경에 맞는 최적의 구성을 제안합니다.', '제품 살펴보기'],
+        ['대량 구매', '/board/list.php?bdId=Constructioncase', F + 'tag-bulk.jpg', '여러 대도 한 번에,<br>대량 구매 맞춤 견적', '필요한 대수와 예산에 맞춰 구성을 제안합니다.', '납품 사례 보기'],
+        ['인프라 컨설팅', '/maint/maint_intro.php', B + 'c8dc3b68b8a08f03c9115d2402e17eac_76788.jpg', 'IT 인프라 컨설팅<br>유지보수·기술 지원', '기업 규모와 성장 단계에 맞는 인프라를 제안합니다.', '유지보수 안내'],
         ['IT 솔루션', '/sol/sol_intro.php', B + '45a463188fe65476c4775acc48843075_87372.jpg', '안정성과 보안을 갖춘<br>기업용 IT 솔루션', '화상회의·이중화·방화벽까지 구축합니다.', '솔루션 살펴보기'],
         ['데모 장비', '/demo/demo_intro.php', F + 'hero-demo.jpg', 'HP AI 워크스테이션<br>데모 장비 지원', '도입 전 실사용 테스트로 성능을 검증하세요.', '데모 신청 안내']
       ];
@@ -76,8 +76,8 @@ document.addEventListener('DOMContentLoaded', function () {
       el.onclick = function (e) { var x = e.target.closest('.pn'); if (x && !x.classList.contains('cur')) pick([].indexOf.call(pn, x)); };
     } },
     { name: '사진 + 제품 카드', cls: 'b9', make: function (el) {
-      // 사진·문구·버튼은 풀스크린 사진(#hero)의 6장을 그대로 옮겨 쓴다. 순서대로 [카드에 넣을 상품, 카드 둘째 줄]
-      var P = [[11234, '서버·PC 구성'], [10968, 'IT 인프라 구축'], [10896, '점검·기술 지원'], [11265, '이중화·방화벽'], [11012, '도입 전 테스트'], [11297, 'ESG 최고 등급']];
+      // 사진·문구·버튼은 풀스크린 사진(#hero)의 7장을 그대로 옮겨 쓴다. 순서대로 [카드에 넣을 상품, 카드 둘째 줄]
+      var P = [[11282, 'AI 장비 도입'], [11234, '서버·PC 구성'], [11297, '여러 대 한 번에'], [10896, '점검·기술 지원'], [11265, '이중화·방화벽'], [11012, '도입 전 테스트'], [10968, 'ESG 최고 등급']];
       var tabs = document.getElementById('htabs').children;
       el.innerHTML = '<div class="sl">' + document.getElementById('slides').innerHTML + '</div><div class="wr bot"><div class="pk" role="group" aria-label="안내 고르기">' + each(P, function (p, i) { return '<button type="button"><img src="' + CUT + p[0] + '.png" alt=""><span><b>' + tabs[i].textContent + '</b>' + p[1] + '</span></button>'; }) + '</div></div>';
       var sl = el.querySelector('.sl').children, pk = el.querySelector('.pk');
@@ -111,8 +111,9 @@ document.addEventListener('DOMContentLoaded', function () {
       // [사진(assets/final, _tools/banner-photos.js 로 만듦), 이름표 [이름, 링크, 점의 가로 %, 세로 %, (767 이하에서 쓸 가로 %, 세로 %)]]. 좁은 화면은 사진이 일부만 보이고 제목이 바로 아래라 자리를 따로 잡는다. HP 인증은 우리 회사 인증 마크가 든 사진이라 그대로 둔다
       var L = '/goods/goods_list.php?cateCd=', G = '/goods/goods_view.php?goodsNo=';
       var T = [
+        ['tag-ai', [['GPU 서버', L + '029', 70, 80]]],
         ['tag-ws', [['워크스테이션', L + '018002', 59, 68], ['전문가용 모니터', L + '018010', 81, 44]]],
-        ['tag-office', [['모니터', L + '019015', 71.4, 51.3, 62, 40], ['비즈니스 노트북', L + '019014', 52.5, 81.5, 55, 78.5]]],
+        ['tag-bulk', [['모니터', L + '019015', 70, 34], ['데스크탑', L + '019013', 56, 60]]],
         ['tag-server', [['서버', L + '021001', 45, 66], ['유지보수·기술 지원', '/maint/maint_intro.php', 66, 77]]],
         ['tag-sol', [['방화벽', '/sol/sol_intro.php', 78, 49], ['HPE 랙서버', L + '021001', 56, 69]]],
         ['tag-demo', [['HP ZGX Nano', G + '11012', 52, 74, 54.5, 74], ['HP Z8 Fury', G + '11234', 64, 44, 62, 40], ['HP ZGX Fury', G + '11282', 84, 50, 79.5, 56]]],
