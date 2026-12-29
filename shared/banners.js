@@ -63,7 +63,7 @@ document.addEventListener('DOMContentLoaded', function () {
       var P = [
         ['AX 맞춤 견적', '/ws/ws_intro.php', B + 'e79e8e575dddcdc560e82232be7b872e_83053.jpg', '서버·워크스테이션<br>AX 맞춤 견적 컨설팅', '업무 환경에 맞는 최적의 구성을 제안합니다.', '제품 살펴보기'],
         ['기업 대량 구매', '/board/list.php?bdId=Constructioncase', F + 'tag-bulk.jpg', '기업 대량 구매,<br>견적부터 납품까지 한 번에', '회사에 필요한 대수와 예산에 맞춰 구성을 제안합니다.', '납품 사례 보기'],
-        ['IT 컨설팅/유지보수', '/maint/maint_intro.php', B + 'c8dc3b68b8a08f03c9115d2402e17eac_76788.jpg', 'IT 인프라 컨설팅<br>유지보수·기술 지원', '기업 규모와 성장 단계에 맞는 인프라를 제안합니다.', '유지보수 안내'],
+        ['IT 유지보수', '/maint/maint_intro.php', B + 'c8dc3b68b8a08f03c9115d2402e17eac_76788.jpg', 'IT 인프라 컨설팅<br>유지보수·기술 지원', '기업 규모와 성장 단계에 맞는 인프라를 제안합니다.', '유지보수 안내'],
         ['IT 솔루션', '/sol/sol_intro.php', B + '45a463188fe65476c4775acc48843075_87372.jpg', '안정성과 보안을 갖춘<br>기업용 IT 솔루션', '화상회의·이중화·방화벽까지 구축합니다.', '솔루션 살펴보기'],
         ['데모 장비 지원', '/demo/demo_intro.php', F + 'hero-demo.jpg', 'HP AI 워크스테이션<br>데모 장비 지원', '도입 전 실사용 테스트로 성능을 검증하세요.', '데모 신청 안내']
       ];
