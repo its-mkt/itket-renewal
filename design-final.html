@@ -2339,6 +2339,8 @@ document.addEventListener("DOMContentLoaded", function() {
   var esc = ITKShop.esc, P = ITK.products, S = ITKShop.LIVE;
   var EST = S + '/dbk/dbk_estimate_list.php?page=1&amp;ptype=e';
   var B = 'assets/cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/';
+  // 운영 페이지를 같은 도메인에서 읽을 수 있는 곳: 고도몰 스킨과 로컬 미리보기
+  var live = !!window.ITK_SKIN || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
   var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   function $(id){return document.getElementById(id);}
   function each(a, f){return a.map(f).join('');}
@@ -2461,31 +2463,40 @@ document.addEventListener("DOMContentLoaded", function() {
 
   // ── 주요 IT 장비: [묶음, 이름, 운영 분류 코드]
   var CATS = [['','베스트'],['ai','AI Station','018011'],['gpu','GPU 서버','029'],['ws','워크스테이션','018002'],['mws','모바일 워크스테이션','018003'],['server','서버','021001'],['pc','데스크탑·노트북','019014']];
-  function of(g){return P.filter(function(p){return p.group === g;});}
-  function card(p){
-    return '<article class="card"><a class="pic" href="'+p.url+'" tabindex="-1" aria-hidden="true"><img src="'+p.img+'" alt="" loading="lazy"></a>'+
-      '<div class="txt"><span class="badge">'+esc(p.groupLabel)+'</span><a class="nm" href="'+p.url+'">'+esc(p.name)+'</a><p class="sub">'+esc(p.spec[0] || '')+'</p>'+
-      '<div class="row"><span class="won'+(/원$/.test(p.price) ? '' : ' ask')+'">'+esc(/원$/.test(p.price) ? p.price : '견적요청')+'</span><button type="button" class="put" data-add="'+p.no+'" data-off="담기"></button></div></div></article>';
+  // 고도몰 스킨과 로컬에서는 아래 「상품·프로모션 실시간 연동」이 운영 목록을 읽어 바꾼다. goods[묶음] = 읽은 상품, false = 읽지 못함, 없음 = 읽는 중
+  var goods = {}, tab = 0;
+  function of(g){return goods[g] || P.filter(function(p){return p.group === g;});}
+  // 가격: 저장된 값은 옛 가격일 수 있어 연동하는 곳에서는 적지 않는다. 읽는 중에는 비워 두고, 읽지 못하면 견적요청
+  function won(p){return live && !p.live ? (goods[p.group] === false ? '견적요청' : '\u00a0') : p.soldout ? '품절' : /원$/.test(p.price) ? p.price : '견적요청';}
+  function inner(p){
+    var w = won(p);
+    return '<a class="pic" href="'+esc(p.url)+'" tabindex="-1" aria-hidden="true"><img src="'+esc(p.img)+'" alt="" loading="lazy"></a>'+
+      '<div class="txt"><span class="badge">'+esc(p.groupLabel)+'</span><a class="nm" href="'+esc(p.url)+'">'+esc(p.name)+'</a><p class="sub">'+esc(p.spec[0] || '')+'</p>'+
+      '<div class="row"><span class="won'+(/원$/.test(w) ? '' : ' ask')+'">'+esc(w)+'</span><button type="button" class="put" data-add="'+esc(p.no)+'" data-off="담기"></button></div></div>';
   }
-  // 진행 중 프로모션: 관리자가 이벤트 게시판에 글만 올리면 되도록 게시판 목록에 있는 값만 쓴다. [사진(글 썸네일 626x500), 글 번호, 글 제목 그대로, 이벤트 기간의 시작일, 끝나는 날]. 끝나는 날이 지나면 저절로 빠진다 (2026-12-24 확인. 게시판 자동 연결은 아직 안 함)
-  var PROMO = [
-    ['hpe-huawei',56,'HPE와 Huawei가 만났다!✨아이티켓에서만 만나볼 수 있는 올플래시 패키지 특별전 놓치지 마세요!','2026-12-01','2026-12-31'],
-    ['zbook',52,'[커피증정] 사무용 노트북에 독보적인 성능을 더하다!','2026-07-01','2026-12-31']
-  ].filter(function(p){return new Date() < new Date(p[4] + 'T23:59:59+09:00');});
-  function promo(p){
-    var u = S + '/board/view.php?period=current&amp;bdId=event&amp;sno=' + p[1];
+  function card(p, i){return '<article class="card" data-i="'+i+'">'+inner(p)+'</article>';}
+  // 진행 중 프로모션: 관리자가 이벤트 게시판에 글만 올리면 되도록 게시판 목록에 있는 값만 쓴다. 아래는 게시판을 읽지 못할 때 쓰는 저장된 값(2026-12-30 확인)으로, 끝나는 날이 지나면 저절로 빠진다.
+  // 게시판 목록은 긴 제목을 자르고 썸네일이 없는 글도 있어, 같은 글 번호가 여기 있으면 전체 제목과 사진을 가져다 쓴다
+  var SAVED = [
+    {no:'58', img:'assets/final/promo-ai-pc.jpg', title:'HP 차세대 AI PC 2주 무료 데모 체험 이벤트, 선착순 HP 400 무선 마우스 & 스타벅스 쿠폰 증정!', from:'2026-12-29', to:'2027-01-31'},
+    {no:'56', img:'assets/final/promo-hpe-huawei.jpg', title:'HPE와 Huawei가 만났다!✨아이티켓에서만 만나볼 수 있는 올플래시 패키지 특별전 놓치지 마세요!', from:'2026-12-01', to:'2026-12-31'},
+    {no:'52', img:'assets/final/promo-zbook.jpg', title:'[커피증정] 사무용 노트북에 독보적인 성능을 더하다!', from:'2026-07-01', to:'2026-12-31'}
+  ];
+  var PROMO = SAVED.filter(function(p){return new Date() < new Date(p.to + 'T23:59:59+09:00');});
+  function promo(p, i){
+    var u = S + '/board/view.php?period=current&amp;bdId=event&amp;sno=' + p.no;
     // 기간은 2026.12.01 ~ 12.31. 해를 넘기는 행사만 끝나는 날에도 연도를 적는다
-    var term = (p[3] + ' ~ ' + (p[3].slice(0, 4) === p[4].slice(0, 4) ? p[4].slice(5) : p[4])).replace(/-/g, '.');
-    return '<article class="card promo"><a class="pic" href="'+u+'" tabindex="-1" aria-hidden="true"><img src="assets/final/promo-'+p[0]+'.jpg" alt="" loading="lazy"></a>'+
-      '<div class="txt"><span class="badge">프로모션</span><a class="nm" href="'+u+'">'+esc(p[2])+'</a>'+
+    var term = (p.from + ' ~ ' + (p.from.slice(0, 4) === p.to.slice(0, 4) ? p.to.slice(5) : p.to)).replace(/-/g, '.');
+    return '<article class="card promo'+(i ? '' : ' on')+'">'+(p.img ? '<a class="pic" href="'+u+'" tabindex="-1" aria-hidden="true"><img src="'+esc(p.img)+'" alt="" loading="lazy"></a>' : '')+
+      '<div class="txt"><span class="badge">프로모션</span><a class="nm" href="'+u+'">'+esc(p.title)+'</a>'+
       '<div class="row"><span>'+term+'</span><a class="put" href="'+S+'/board/list.php?bdId=event&amp;period=current" aria-label="프로모션 전체 보기">전체 보기</a></div></div></article>';
   }
   // 프로모션은 베스트 탭의 맨 앞 한 자리 (게시판 글에 상품 분류가 없어 분류 탭에는 넣지 않는다). 점은 2건부터 건수만큼
-  function promos(list){
-    if (!list.length) return '';
-    return '<div class="promos">'+list.map(function(p, i){return promo(p).replace('card promo', 'card promo' + (i ? '' : ' on'));}).join('')+
-      (list.length < 2 ? '' : '<div class="dots" role="group" aria-label="프로모션 선택">'+list.map(function(p, i){return '<button type="button" aria-label="'+esc(p[2])+'" aria-current="'+!i+'"></button>';}).join('')+'</div>')+'</div>';
+  function promoIn(list){
+    return list.map(promo).join('')+
+      (list.length < 2 ? '' : '<div class="dots" role="group" aria-label="프로모션 선택">'+list.map(function(p, i){return '<button type="button" aria-label="'+esc(p.title)+'" aria-current="'+!i+'"></button>';}).join('')+'</div>');
   }
+  function promos(list){return list.length ? '<div class="promos">'+promoIn(list)+'</div>' : '';}
   function pickPromo(box, at){
     [].forEach.call(box.querySelectorAll('.dots button'), function(b, i){b.setAttribute('aria-current', i === at);});
     [].forEach.call(box.querySelectorAll('.card'), function(c, i){c.classList.toggle('on', i === at);});
@@ -2508,13 +2519,11 @@ document.addEventListener("DOMContentLoaded", function() {
     pickPromo(box, ([].indexOf.call(cards, box.querySelector('.card.on')) + 1) % cards.length);
     promoDue = Date.now() + 4000;
   }, 250);
-  function row(g){
-    var a = (g ? of(g) : CATS.slice(1).map(function(x){return of(x[0])[0];})).map(card);
-    return (g ? '' : promos(PROMO)) + a.join('');
-  }
+  function items(g){return g ? of(g) : CATS.slice(1).map(function(x){return of(x[0])[0];});}
+  function row(g){return (g ? '' : promos(PROMO)) + items(g).map(card).join('');}
   function best(i){
     var c = CATS[i], more = $('bestMore'), end = $('bestEnd');
-    press($('pills'), i);
+    tab = i; press($('pills'), i);
     slider($('bestRow'), row(c[0]));
     more.hidden = end.hidden = !c[2];
     if (c[2]) { more.href = S + '/goods/goods_list.php?cateCd=' + c[2]; more.setAttribute('aria-label', c[1] + ' 전체 보기'); end.href = more.href; end.firstElementChild.textContent = c[1] + ' 전체 보기'; }
@@ -2523,6 +2532,70 @@ document.addEventListener("DOMContentLoaded", function() {
   $('pills').innerHTML = each(CATS, function(c){return '<button type="button">'+c[1]+'</button>';});
   $('pills').onclick = function(e){var i = [].indexOf.call(this.children, e.target); if (i >= 0) best(i);};
   best(0);
+
+  // ── 상품·프로모션 실시간 연동 (고도몰 스킨과 로컬 미리보기에서만: 같은 도메인이라야 읽힌다. 로컬은 _tools/serve.js 가 대신 읽어 준다)
+  // 상품은 분류별 상품 목록 1쪽을 관리자가 정한 진열 순서 그대로 앞에서부터 쓴다. 품절은 뒤로 보내 자리가 남을 때만 나온다. 베스트는 분류마다 첫 상품
+  function readGoods(html, base, c, max){
+    var doc = new DOMParser().parseFromString(html, 'text/html');
+    var all = [].map.call(doc.querySelectorAll('.goods_list_cont .item_cont'), function(k){
+      function txt(q){var e = k.querySelector(q); return e ? e.textContent.replace(/\s+/g, ' ').trim() : '';}
+      var a = k.querySelector('a[href*="goodsNo="]'), im = k.querySelector('.item_photo_box img'), no = a && (a.getAttribute('href').match(/goodsNo=(\d+)/) || [])[1];
+      if (!no || !im || !im.getAttribute('src') || !txt('.item_name')) return null;
+      // 사양은 줄바꿈으로 나뉜 첫 줄만 쓴다
+      var sp = k.querySelector('.item-spec .pc'); if (sp) [].forEach.call(sp.querySelectorAll('br'), function(b){b.replaceWith('\n');});
+      var spec = sp ? sp.textContent.split('\n').map(function(s){return s.replace(/\s+/g, ' ').trim();}).filter(Boolean) : [];
+      var price = txt('.item_price');
+      return {no:no, group:c[0], groupLabel:c[1], name:txt('.item_name'), spec:spec.slice(0, 1), price:price, img:new URL(im.getAttribute('src'), base).href.replace(/^http:/, 'https:'), url:S + '/goods/goods_view.php?goodsNo=' + no, live:true,
+        soldout:/품절/.test(price) || !!k.querySelector('[class*="soldout"],[class*="sold_out"],.item_photo_box img[src*="soldout"],.item_icon_box img[src*="soldout"],.item_icon_box img[alt*="품절"]')};
+    }).filter(Boolean);
+    if (!all.length) throw new Error('상품 목록이 비었거나 모양이 바뀜');
+    return all.filter(function(p){return !p.soldout;}).concat(all.filter(function(p){return p.soldout;})).slice(0, max);
+  }
+  function readPromo(html, base){
+    var doc = new DOMParser().parseFromString(html, 'text/html');
+    // 진행 중인 글이 없는 것과 읽지 못한 것을 구분한다: 목록 틀이 있으면 0건도 맞는 값
+    if (!doc.querySelector('.board_list_event .event_list')) throw new Error('이벤트 게시판 모양이 바뀜');
+    return [].map.call(doc.querySelectorAll('.event_list .event_cont'), function(k){
+      function txt(q){var e = k.querySelector(q); return e ? e.textContent.replace(/\s+/g, ' ').trim() : '';}
+      var a = k.querySelector('.board_tit a') || k.querySelector('a'), v = a ? (a.getAttribute('href') || '') + ' ' + (a.getAttribute('onclick') || '') : '';
+      var no = (v.match(/[?&]sno=(\d+)/) || v.match(/gd_btn_view\(\s*['"][^'"]*['"]\s*,\s*['"]?(\d+)/) || [])[1];
+      var day = txt('.board_event_day').match(/20\d\d\.\d\d\.\d\d/g) || [], title = txt('.board_tit strong'), im = k.querySelector('.board_img img'), src = im && im.getAttribute('src') || '';
+      if (!no || !title || day.length < 2) return null;
+      var was = SAVED.filter(function(p){return p.no === no;})[0], head = title.replace(/\s*(\.\.\.|…)$/, '');
+      // 잘린 앞부분이 그대로일 때만 저장된 전체 제목을 쓴다 (관리자가 제목을 고쳤으면 게시판 것)
+      if (head !== title) title = was && was.title.indexOf(head) === 0 ? was.title : head + '…';
+      return {no:no, title:title, from:day[0].replace(/\./g, '-'), to:day[1].replace(/\./g, '-'), img:src && !/noimg/i.test(src) ? new URL(src, base).href.replace(/^http:/, 'https:') : was ? was.img : ''};
+    }).filter(Boolean).slice(0, 5);
+  }
+  function page(u){return fetch(u, {credentials:'same-origin'}).then(function(r){if (!r.ok) throw new Error(r.status); return r.text();});}
+  // 읽은 값으로 보고 있는 줄을 바꾼다. 카드 칸은 그대로 두고 안쪽만 바꿔 자리·움직임이 끊기지 않게 하고, 개수가 달라졌을 때만 줄을 새로 만든다
+  function fresh(g){
+    if (tab && CATS[tab][0] !== g) return;
+    var list = items(CATS[tab][0]), now = $('bestRow').querySelectorAll('.card[data-i]');
+    if (now.length !== list.length) return best(tab);
+    [].forEach.call(now, function(el){var i = +el.getAttribute('data-i'); if (tab || CATS[i + 1][0] === g) el.innerHTML = inner(list[i]);});
+    ITKShop.paint();
+  }
+  function setGoods(g, list){goods[g] = list; if (list) ITKShop.know(list); fresh(g);}
+  // 한 번 읽은 상품은 10분 동안 다시 읽지 않는다 (메인을 오갈 때마다 목록 6쪽을 부르지 않게)
+  var KEEP = 'itk-goods-1';
+  function kept(){try { var k = JSON.parse(sessionStorage.getItem(KEEP)); return k && Date.now() - k.at < 6e5 ? k.goods : null; } catch (e) { return null; }}
+  if (live) {
+    var old = kept();
+    if (old) CATS.slice(1).forEach(function(c){setGoods(c[0], old[c[0]]);});
+    else Promise.all(CATS.slice(1).map(function(c){
+      var u = '/goods/goods_list.php?cateCd=' + c[2];
+      return page(u).then(function(h){setGoods(c[0], readGoods(h, new URL(u, location.href).href, c, c[0] === 'ws' ? 6 : 4)); return true;})
+        .catch(function(e){setGoods(c[0], false); console.warn(c[1] + ' 상품을 읽지 못해 저장된 상품을 가격 없이 보여 줍니다:', e.message);});
+    })).then(function(ok){if (ok.every(Boolean)) try { sessionStorage.setItem(KEEP, JSON.stringify({at:Date.now(), goods:goods})); } catch (e) {}});
+    var ev = '/board/list.php?bdId=event&period=current';
+    page(ev).then(function(h){
+      var had = PROMO.length; PROMO = readPromo(h, new URL(ev, location.href).href);
+      if (tab) return;
+      if (!had || !PROMO.length) return had === PROMO.length ? 0 : best(0);
+      $('bestRow').querySelector('.promos').innerHTML = promoIn(PROMO);
+    }).catch(function(e){console.warn('프로모션을 읽지 못해 저장된 값을 보여 줍니다:', e.message);});
+  }
 
   // ── 사업영역: [사진, 링크, 이름, 설명]
   $('biz').innerHTML = each([
@@ -2814,7 +2887,7 @@ document.addEventListener("DOMContentLoaded", function() {
   // 위 목록과 아래 건수(최근 30일)는 2026-12-24 에 센 값. 고도몰 스킨에서는 아래 qLive 가 운영 견적 목록을 읽어 바꾼다. 못 읽으면 이 값이 기준 날짜와 함께 남는다
   var MONTH = {'접수완료':0,'견적진행':10,'발송완료':129}, qDay = '2026-12-24';
   // 고도몰 스킨과 로컬에서는 페이지를 열자마자 오늘 값을 읽는다. 읽기 전에는 날짜를 비워 두고, 세 번 연달아 못 읽었을 때만 저장된 값의 날짜를 적는다 (옛 건수에 오늘이라고 적지 않는다)
-  var qOn = !!window.ITK_SKIN || /^(localhost|127\.0\.0\.1)$/.test(location.hostname), qDone = false, qFail = 0;
+  var qOn = live, qDone = false, qFail = 0;
   function qToday(){return new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);} // 한국 날짜
   function qAt(){return qOn && !qDone && qFail < 3 ? '' : qDay.slice(5).replace('-', '.') + ' 기준';}
   var STEPS = [['접수완료','s1'],['견적진행','s2'],['발송완료','s3']], rows;

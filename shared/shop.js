@@ -96,6 +96,6 @@
     });
   }
 
-  window.ITKShop = { LIVE: LIVE, esc: esc, estimate: estimate, paint: paint, reveal: reveal, get: function () { return []; }, product: function (n) { return byNo[n]; } };
+  window.ITKShop = { LIVE: LIVE, esc: esc, estimate: estimate, paint: paint, reveal: reveal, get: function () { return []; }, product: function (n) { return byNo[n]; }, know: function (list) { list.forEach(function (p) { byNo[p.no] = p; }); } };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
