@@ -262,7 +262,7 @@
 #itk .bn .in,#itk .hvbar .in{width:calc(100% - 32px)}
 #itk .bn h2,#itk .b5 h2{font-size:34px}
 #itk .bn .tx{margin-top:10px;font-size:15px;line-height:1.6}
-#itk .bn .tx br{display:none}
+#itk .bn .tx br:not(.keep){display:none}
 #itk .bn .acts{margin-top:18px}
 #itk .bn .bt{min-height:48px;padding:0 22px;font-size:15px}
 #itk .b2::before{left:40%;width:46%}
