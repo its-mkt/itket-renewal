@@ -5,7 +5,7 @@ description: 아이티켓 메인 리뉴얼 클론(itket-renewal) 로컬 개발 �
 
 # 아이티켓 리뉴얼 로컬 미리보기 (`/preview`)
 
-정적 사이트(HTML·CSS·JS)라 빌드 없이 `_tools/serve.js` 로 바로 띄운다. 견적 현황은 이 서버가 운영 견적 목록을 읽어 와 실시간으로 바뀐다 (`http-server` 로 켜면 안 바뀐다).
+정적 사이트(HTML·CSS·JS)라 빌드 없이 `_tools/serve.js` 로 바로 띄운다. 견적 현황과 최종 시안의 상품·프로모션은 이 서버가 운영 목록을 읽어 와 실시간으로 바뀐다 (`http-server` 로 켜면 안 바뀐다).
 
 - 프로젝트 폴더: `C:\0.Project\itket-renewal`
 - 주소: `http://localhost:7000/` (포트 7000 고정 — 전역 CLAUDE.md 포트 표 기준, 바꾸지 않는다)
