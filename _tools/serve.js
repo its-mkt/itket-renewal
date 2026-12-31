@@ -1,5 +1,5 @@
 // 로컬 미리보기 서버: node _tools/serve.js [--open] → http://localhost:7000/
-// 파일을 캐시 없이 그대로 주고, 견적 목록·분류별 상품 목록·진행 중 이벤트 목록만 운영 사이트에서 읽어 전한다 (브라우저는 다른 도메인을 직접 못 읽는다)
+// 파일을 캐시 없이 그대로 주고, 견적 목록·분류별 상품 목록·진행 중 이벤트 목록·구축사례와 이벤트 글만 운영 사이트에서 읽어 전한다 (브라우저는 다른 도메인을 직접 못 읽는다)
 const http = require('http'), fs = require('fs'), path = require('path');
 const PORT = +process.env.PORT || 7000, ROOT = path.resolve(__dirname, '..');
 const LIST = '/dbk/dbk_estimate_list.php', LIVE = 'https://www.itket.com';
@@ -17,9 +17,10 @@ http.createServer(async function (req, res) {
       const r = await fetch(LIVE + LIST + '?page=1&ptype=e&pageNum=' + size, {signal: AbortSignal.timeout(20000)});
       return send(res, r.status, TYPES.html, await r.text());
     }
-    const cate = url.searchParams.get('cateCd') || '';
+    const cate = url.searchParams.get('cateCd') || '', bd = url.searchParams.get('bdId') || '', sno = url.searchParams.get('sno') || '';
     const pass = name === '/goods/goods_list.php' && /^\d{3,12}$/.test(cate) ? '?cateCd=' + cate
-      : name === '/board/list.php' && url.searchParams.get('bdId') === 'event' ? '?bdId=event&period=current' : '';
+      : name === '/board/list.php' && bd === 'event' ? '?bdId=event&period=current'
+      : name === '/board/view.php' && /^(event|Constructioncase)$/.test(bd) && /^\d{1,8}$/.test(sno) ? '?bdId=' + bd + '&sno=' + sno : '';
     if (pass) {
       const r = await fetch(LIVE + name + pass, {signal: AbortSignal.timeout(20000)});
       return send(res, r.status, TYPES.html, await r.text());
