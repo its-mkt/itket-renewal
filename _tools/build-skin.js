@@ -10,6 +10,8 @@ if (!out || !fs.existsSync(path.join(out, 'main/index.html'))) throw new Error('
 const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const DIR = path.join(out, '_dbook/renewal');
 const SKIN = '{=c.PATH_SKIN}_dbook/renewal/';
+// 태그의 src·href 는 ../ 로 적는다. {=c.PATH_SKIN} 으로 시작하면 고도몰이 상대 주소로 보고 앞에 스킨 주소를 한 번 더 붙인다 (2026-12-31 테스트 스킨에서 확인)
+const REL = '../_dbook/renewal/';
 
 // 운영 서버에 이미 있는 이미지는 원래 주소로, 새로 만든 이미지(assets/final·products)는 스킨 폴더로
 const live = (s) => s.replace(/assets\/((?:itketweb\.hgodo|cdn-pro-web)[^/]*\/)/g, 'https://$1');
@@ -22,8 +24,10 @@ const body = page.match(/<div id="itk" class="itk-final">([\s\S]*?)<\/div>\n<scr
 const script = page.match(/<script>(document\.addEventListener\('DOMContentLoaded', function \(\) \{[\s\S]*?\}\);)<\/script>/)[1];
 
 const LIB = 'assets/www.itket.com/data/skin/front/designbook_air_RES/_dbook/js/lib/';
+// 헤더의 흰 로고는 main/index 에서만 나온다. 별도 페이지(body-renewal)에서도 배너 위 로고가 보이게 한다. 메인으로 바꾸면 필요 없음
+const LOGO = '\n.body-renewal #header:not(.fixed) .top-logo .pc-view img{content:url(https://cdn-pro-web-223-233.cdn-nhncommerce.com/itketwtr0939_godomall_com/data/skin/front/designbook_air_RES/img/banner/fcdb2a27e95cb5a9f7a8bc61af44a58a_24415.png)}\n';
 const files = {
-  'renewal.css': read('shared/base.css') + css + read('shared/banners.css') + read('shared/floating.css'),
+  'renewal.css': read('shared/base.css') + css + read('shared/banners.css') + read('shared/floating.css') + LOGO,
   'data.js': js(read('shared/data.js'), '"'),
   'shop.js': read('shared/shop.js'),
   'banners.js': js(read('shared/banners.js'), "'"),
@@ -51,19 +55,19 @@ copy('assets/products', (n) => all.includes(`products/${n}`));
 copy('assets/products/cut', (n) => new RegExp(`\\b${n.replace(/\.png$/, '')}\\b`).test(files['banners.js']));
 
 const v = new Date().toISOString().replace(/\D/g, '').slice(2, 12);
-const html = live(body).replace(/<script defer src="[^"]*?([\w.]+\.js)"><\/script>/g, `<script defer src="${SKIN}$1?v=${v}"></script>`).replace(/(src|href)="assets\//g, `$1="${SKIN}assets/`).replace(/<script src="shared\/(banners|floating)\.js"><\/script>/g, `<script src="${SKIN}$1.js?v=${v}"></script>`);
+const html = live(body).replace(/<script defer src="[^"]*?([\w.]+\.js)"><\/script>/g, `<script defer src="${REL}$1?v=${v}"></script>`).replace(/(src|href)="assets\//g, `$1="${REL}assets/`).replace(/<script src="shared\/(banners|floating)\.js"><\/script>/g, `<script src="${REL}$1.js?v=${v}"></script>`);
 if (/"shared\/|"assets\//.test(html)) throw new Error('바꾸지 못한 경로가 남음');
 fs.writeFileSync(path.join(out, 'main/renewal.html'), `{*** 메인 리뉴얼 시안 (확인용) | main/html.php?htmid=main/renewal.html ***}
 {* its-mkt/itket-renewal 의 _tools/build-skin.js 가 만든 파일. 직접 고치지 않는다. 상품·프로모션·구축사례·견적 현황은 운영 목록을 읽는다 *}
 { # header }
 <meta name="robots" content="noindex, nofollow">
 <link type="text/css" rel="stylesheet" href="../_dbook/css/main.css" />
-<link type="text/css" rel="stylesheet" href="${SKIN}renewal.css?v=${v}" />
+<link type="text/css" rel="stylesheet" href="${REL}renewal.css?v=${v}" />
 <script>window.ITK_SKIN = true; window.ITK_BASE = '${SKIN}';</script>
 <div id="itk" class="itk-final">${html}</div>
-<script src="${SKIN}data.js?v=${v}"></script>
-<script src="${SKIN}shop.js?v=${v}"></script>
-<script src="${SKIN}final.js?v=${v}"></script>
+<script src="${REL}data.js?v=${v}"></script>
+<script src="${REL}shop.js?v=${v}"></script>
+<script src="${REL}final.js?v=${v}"></script>
 { # footer }
 `);
 console.log('만듦: main/renewal.html, _dbook/renewal/ (이미지 ' + used.size + '개)');
