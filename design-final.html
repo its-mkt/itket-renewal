@@ -2568,6 +2568,42 @@ document.addEventListener("DOMContentLoaded", function() {
     }).filter(Boolean).slice(0, 5);
   }
   function page(u){return fetch(u, {credentials:'same-origin'}).then(function(r){if (!r.ok) throw new Error(r.status); return r.text();});}
+  // 게시글 읽기: 목록에는 긴 제목이 잘리고 요약이 없어, 저장된 값이 없는 글만 본문에서 {t: 전체 제목, s: 요약} 을 읽는다.
+  // 읽을 때마다 글 조회수가 1 올라가므로 이 브라우저에 하루 동안 보관한다. 2.5초 안에 못 읽으면 목록에 있는 값으로 보여 준다
+  var POSTS = 'itk-posts-1', DAY = 864e5, asked = {};
+  function posts(){try { return JSON.parse(localStorage.getItem(POSTS)) || {}; } catch (e) { return {}; }}
+  function readPost(html){
+    var doc = new DOMParser().parseFromString(html, 'text/html'), h = doc.querySelector('.board_view_tit h1, .board_view_tit h3'), box = doc.querySelector('.board_view_content');
+    if (!h || !box) throw new Error('게시글 모양이 바뀜');
+    function flat(t){return t.replace(/[\s\u200b]+/g, ' ').trim();}
+    [].forEach.call(h.querySelectorAll('.board_category'), function(e){e.remove();});
+    [].forEach.call(box.querySelectorAll('script,style'), function(e){e.remove();});
+    // 본문을 화면에 보이는 줄로 나눈다. 제목(h1·h2) 줄은 요약으로 쓰지 않게 뺀다
+    var head = box.querySelector('h1,h2'), top = head ? flat(head.textContent) : '';
+    [].forEach.call(box.querySelectorAll('p,div,h1,h2,h3,h4,li,td,th,tr,br'), function(e){e.parentNode.insertBefore(doc.createTextNode('\n'), e.nextSibling); if (e !== box) e.parentNode.insertBefore(doc.createTextNode('\n'), e);});
+    var lines = box.textContent.split('\n').map(flat).filter(Boolean);
+    function good(t){return t.length >= 12 && t.length <= 140 && /[가-힣]/.test(t) && !/보러 ?가기|하러 가기|전체 보기|^구축사례 ?\//.test(t) && top.indexOf(t) < 0;}
+    // 1) 제목과 '고객사' 사이의 소개 문장  2) 없으면 '구축 목적'·'고객 요구사항' 의 첫 문장
+    var who = lines.indexOf('고객사'), s = who > 0 ? lines.slice(0, who).filter(good).pop() : '';
+    if (!s) {var at = lines.findIndex(function(t){return /^(구축|도입|납품) ?(목적|배경|개요) ?[A-Z ]*$|^고객 ?요구 ?사항 ?[A-Z ]*$/.test(t);}); s = at < 0 ? '' : lines.slice(at + 1, at + 7).filter(good)[0];}
+    return {t: flat(h.textContent), s: s || ''};
+  }
+  function post(id, no){
+    var key = id + no, had = posts()[key];
+    if (had && Date.now() - had.at < DAY) return Promise.resolve(had);
+    if (!asked[key]) {
+      asked[key] = page('/board/view.php?bdId=' + id + '&sno=' + no).then(function(h){
+        var p = readPost(h), all = posts(); p.at = Date.now();
+        Object.keys(all).forEach(function(k){if (!(p.at - all[k].at < DAY)) delete all[k];}); all[key] = p;
+        try { localStorage.setItem(POSTS, JSON.stringify(all)); } catch (e) {}
+        return p;
+      });
+      asked[key].catch(function(){delete asked[key];});
+    }
+    return Promise.race([asked[key], new Promise(function(ok, no){setTimeout(function(){no(new Error('시간 초과'));}, 2500);})]);
+  }
+  // 잘린 제목의 앞부분이 게시글 제목과 같을 때만 바꾼다
+  function whole(cut, full){var h = cut.replace(/\s*(\.\.\.|…)$/, ''), at = h === cut ? -1 : full.indexOf(h); return at < 0 ? cut : full.slice(at);}
   // 읽은 값으로 보고 있는 줄을 바꾼다. 카드 칸은 그대로 두고 안쪽만 바꿔 자리·움직임이 끊기지 않게 하고, 개수가 달라졌을 때만 줄을 새로 만든다
   function fresh(g){
     if (tab && CATS[tab][0] !== g) return;
@@ -2590,7 +2626,11 @@ document.addEventListener("DOMContentLoaded", function() {
     })).then(function(ok){if (ok.every(Boolean)) try { sessionStorage.setItem(KEEP, JSON.stringify({at:Date.now(), goods:goods})); } catch (e) {}});
     var ev = '/board/list.php?bdId=event&period=current';
     page(ev).then(function(h){
-      var had = PROMO.length; PROMO = readPromo(h, new URL(ev, location.href).href);
+      return Promise.all(readPromo(h, new URL(ev, location.href).href).map(function(p){
+        return !/…$/.test(p.title) ? p : post('event', p.no).then(function(d){p.title = whole(p.title, d.t); return p;}).catch(function(){return p;});
+      }));
+    }).then(function(list){
+      var had = PROMO.length; PROMO = list;
       if (tab) return;
       if (!had || !PROMO.length) return had === PROMO.length ? 0 : best(0);
       $('bestRow').querySelector('.promos').innerHTML = promoIn(PROMO);
@@ -2704,7 +2744,7 @@ document.addEventListener("DOMContentLoaded", function() {
   };
   // 목록의 작은 사진은 글씨 없는 현장 사진(게시글 본문 사진을 줄인 case-게시글번호.jpg, 없으면 대표 이미지), 큰 자리는 게시글 대표 이미지
   // 목록은 최근 4건으로 고정. 누른 사례를 큰 자리에서 보여 주고, 목록에는 보고 있는 사례를 표시한다(aria-pressed)
-  function top4(list){return list.slice(0, 4).map(function(c){c.sum = SUM[c.sno] || ''; c.small = 'assets/final/case-'+c.sno+'.jpg'; return c;});}
+  function top4(list){return list.slice(0, 4).map(function(c){c.sum = SUM[c.sno] || c.sum || ''; c.small = 'assets/final/case-'+c.sno+'.jpg'; return c;});}
   var four = top4(cs);
   $('cases').innerHTML = '<div id="lead" aria-live="polite"></div><div class="stories">'+each(four, function(){return '<button type="button"></button>';})+'</div>';
   var slots = [].slice.call($('cases').querySelectorAll('.stories button'));
@@ -2807,13 +2847,20 @@ document.addEventListener("DOMContentLoaded", function() {
       });
     });
   }
+  // 화면에 나오는 4건 중 제목이 잘렸거나 요약이 없는 글은 게시글에서 채운다
+  function fill(list){
+    return Promise.all(list.slice(0, 4).map(function(c){
+      if ((SUM[c.sno] || c.sum) && !/…$/.test(c.title)) return;
+      return post('Constructioncase', c.sno).then(function(d){c.title = whole(c.title, d.t); c.sum = c.sum || d.s;}).catch(function(e){console.warn('구축사례 ' + c.sno + '번 글을 읽지 못해 목록에 있는 값만 보여 줍니다:', e.message);});
+    })).then(function(){return list;});
+  }
   function setCases(list){four = top4(list); slots.forEach(function(b, i){drawSlot(i);}); pick(0); deck();}
   function busy(on){$('cases').classList.toggle('wait', on); $('caseRow').classList.toggle('wait', on);}
   function say(t){$('caseMsg').textContent = t; $('caseMsg').hidden = !t;}
   function goTab(i){
     cwant = i; press(ctabs, i); say('');
     var slow = setTimeout(function(){busy(true);}, 150);
-    readTab(i).then(function(list){
+    readTab(i).then(fill).then(function(list){
       if (!list.length) throw new Error('글 없음');
       // 큰 사진이 준비된 뒤에 바꿔 빈 칸이 보이지 않게 한다 (늦어도 1.5초)
       var im = new Image(); im.src = list[0].img;
@@ -2835,7 +2882,7 @@ document.addEventListener("DOMContentLoaded", function() {
   }
   ctabs.innerHTML = each(CTABS, function(t, i){return '<button type="button" aria-pressed="'+!i+'">'+esc(t[0])+'</button>';});
   ctabs.onclick = function(e){var i = [].indexOf.call(ctabs.children, e.target); if (i >= 0 && i !== cwant) goTab(i);};
-  readList('').then(function(list){
+  readList('').then(fill).then(function(list){
     function sign(a){return a.map(function(c){return [c.sno, c.cat, c.title, c.date, decodeURI(new URL(c.img, location.href).href)].join();}).join('|');}
     if (cwant || list.length < 4 || sign(list.slice(0, 4)) === sign(four)) return;
     setCases(list);
